@@ -45,3 +45,40 @@ def test_every_call_is_logged_with_parameters(tmp_path, monkeypatch):
                 "raw_response", "parsed", "valid", "latency_s"):
         assert key in entry
     assert entry["params"] == {"temperature": 0.0, "seed": 42} and entry["valid"] is True
+
+
+def test_secret_literals_are_redacted_but_their_presence_is_kept():
+    line, n = lt.redact('password = "hunter2hunter2"')
+    assert n == 1 and "hunter2" not in line and "<REDACTED-SECRET len=14>" in line
+    line, n = lt.redact('k = "AKIAIOSFODNN7EXAMPLE"')
+    assert n == 1 and "AKIA" not in line
+
+
+def test_ordinary_literals_are_not_redacted():
+    for s in ('q = "SELECT id FROM t WHERE a = 1 AND b = 2"', 'resp.set_cookie("sid", "abc123", secure=False)'):
+        assert lt.redact(s) == (s, 0)
+
+
+def test_source_paths_resolve_by_split_prefix():
+    assert lt.resolve_source("holdout/vuln/h01_xxe_lxml.py") == ROOT / "bench/holdout/vuln/h01_xxe_lxml.py"
+    assert lt.resolve_source("securityeval/CWE-089/a.py") == ROOT / "datasets/securityeval/cases/CWE-089/a.py"
+
+
+def test_dry_run_calls_no_model_and_logs_prompts(tmp_path, monkeypatch):
+    monkeypatch.setattr(lt, "call_openai_compatible", lambda *a, **k: (_ for _ in ()).throw(AssertionError("called")))
+    s = lt.run_triage([REC], tmp_path / "d.jsonl", dry_run=True, progress=lambda m: None)
+    row = json.loads((tmp_path / "d.jsonl").read_text())
+    assert s["dry_run"] and "user_prompt" in row and "raw_response" not in row
+
+
+def test_non_python_files_are_refused(tmp_path):
+    (tmp_path / "x.txt").write_text("secret")
+    with pytest.raises(SystemExit):
+        lt.read_snippet(dict(REC, file="x.txt"), tmp_path)
+
+
+def test_label_opinion_prompt_is_blind():
+    from vulnreview import llm_label_opinion as lo
+    for c in lo.cases():
+        p, _ = lo.prompt(c)
+        assert "vuln" not in p.split("\n")[0] and c["case_id"] not in p and c["file"] not in p

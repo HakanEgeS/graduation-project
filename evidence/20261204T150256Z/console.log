@@ -1,0 +1,101 @@
+vulnreview 0.3.0 run 20261204T150256Z
+  repo_commit: 112aa40edef590d19a7fd11327cf1903f6d9bdba
+  bandit: bandit 1.9.4
+  semgrep: 1.182.1
+  codeql: 2.27.4
+startup bandit        mean 0.22s sd 0.03
+startup semgrep       mean 4.98s sd 0.05
+startup semgrep_full  mean 29.97s sd 6.96
+startup codeql        mean 26.91s sd 7.02
+
+=== split: dev  (18 labelled cases)  target=bench/dev
+bandit          16 raw,   0 without CWE,   2 CWE-corrected | total 0.19±0.03s (n=5), scan-only ≈0.00s, deterministic=True
+semgrep         14 raw,   0 without CWE,   0 CWE-corrected | total 5.17±0.18s (n=5), scan-only ≈0.19s, deterministic=True
+semgrep_full    17 raw,   3 without CWE,   0 CWE-corrected | total 22.44±0.55s (n=5), scan-only ≈0.00s, deterministic=True
+codeql           4 raw,   0 without CWE,   0 CWE-corrected | total 23.27±0.72s (n=3), scan-only ≈0.00s, deterministic=True
+
+ENGINE                       RECALL [95% CI]        CWE-EXACT  E/R/I/M      REC-PREC  OFF  SAFE
+bandit                       0.833 [0.55-0.95]     0.583      7/2/1/2        0.733    2   1/6
+semgrep                      0.750 [0.47-0.91]     0.667      8/1/0/3        1.000    0   0/6
+semgrep_full                 0.750 [0.47-0.91]     0.667      8/1/0/3        1.000    0   0/6
+codeql                       0.333 [0.14-0.61]     0.333      4/0/0/8        1.000    0   0/6
+union(bandit+semgrep+codeql) 1.000 [0.76-1.00]     0.833      10/2/0/0        0.789    2   1/6
+SARIF 2.1.0 schema validation (dev): PASS
+Flow-level (record on any labelled flow line):
+  bandit                     recall 0.833 [0.55-0.95]  CWE E/R/I/M 7/2/1/2  record precision 0.733
+  semgrep                    recall 0.750 [0.47-0.91]  CWE E/R/I/M 8/1/0/3  record precision 1.000
+  semgrep_full               recall 0.750 [0.47-0.91]  CWE E/R/I/M 8/1/0/3  record precision 1.000
+  codeql                     recall 0.333 [0.14-0.61]  CWE E/R/I/M 4/0/0/8  record precision 1.000
+  union(bandit+semgrep+codeql) recall 1.000 [0.76-1.00]  CWE E/R/I/M 10/2/0/0  record precision 0.789
+CWE corrections (union, flow level): exact 10 -> 10, related 2 -> 2, incorrect 0 -> 0
+  bandit        exact 5 -> 7, related 2 -> 2, incorrect 3 -> 1
+
+=== split: holdout  (26 labelled cases)  target=bench/holdout
+bandit           9 raw,   0 without CWE,   1 CWE-corrected | total 0.18±0.02s (n=5), scan-only ≈0.00s, deterministic=True
+semgrep         25 raw,   0 without CWE,   2 CWE-corrected | total 4.92±0.18s (n=5), scan-only ≈0.00s, deterministic=True
+semgrep_full    28 raw,   4 without CWE,   0 CWE-corrected | total 22.22±0.53s (n=5), scan-only ≈0.00s, deterministic=True
+codeql          15 raw,   0 without CWE,   0 CWE-corrected | total 26.44±1.65s (n=3), scan-only ≈0.00s, deterministic=True
+
+ENGINE                       RECALL [95% CI]        CWE-EXACT  E/R/I/M      REC-PREC  OFF  SAFE
+bandit                       0.353 [0.17-0.59]     0.294      5/1/0/11       0.667    3   0/9
+semgrep                      0.588 [0.36-0.78]     0.412      7/3/0/7        0.556    7   1/9
+semgrep_full                 0.529 [0.31-0.74]     0.353      6/3/0/8        0.500    8   1/9
+codeql                       0.706 [0.47-0.87]     0.647      11/1/0/5        0.857    2   0/9
+union(bandit+semgrep+codeql) 0.882 [0.66-0.97]     0.824      14/1/0/2        0.571   11   1/9
+SARIF 2.1.0 schema validation (holdout): PASS
+Flow-level (record on any labelled flow line):
+  bandit                     recall 0.412 [0.22-0.64]  CWE E/R/I/M 6/1/0/10  record precision 0.778
+  semgrep                    recall 0.647 [0.41-0.83]  CWE E/R/I/M 8/3/0/6  record precision 0.944
+  semgrep_full               recall 0.588 [0.36-0.78]  CWE E/R/I/M 7/3/0/7  record precision 0.944
+  codeql                     recall 0.765 [0.53-0.90]  CWE E/R/I/M 12/1/0/4  record precision 0.929
+  union(bandit+semgrep+codeql) recall 0.882 [0.66-0.97]  CWE E/R/I/M 14/1/0/2  record precision 0.857
+CWE corrections (union, flow level): exact 14 -> 14, related 1 -> 1, incorrect 0 -> 0
+  bandit        exact 6 -> 6, related 0 -> 1, incorrect 1 -> 0
+  semgrep       exact 8 -> 8, related 3 -> 3, incorrect 0 -> 0
+
+=== split: holdout_renamed  (26 labelled cases)  target=bench/holdout_renamed
+bandit           9 raw,   0 without CWE,   1 CWE-corrected | total 0.21±0.03s (n=5), scan-only ≈0.00s, deterministic=True
+semgrep         25 raw,   0 without CWE,   2 CWE-corrected | total 5.12±0.26s (n=5), scan-only ≈0.14s, deterministic=True
+semgrep_full    28 raw,   4 without CWE,   0 CWE-corrected | total 21.59±0.48s (n=5), scan-only ≈0.00s, deterministic=True
+codeql          15 raw,   0 without CWE,   0 CWE-corrected | total 24.76±0.24s (n=3), scan-only ≈0.00s, deterministic=True
+
+ENGINE                       RECALL [95% CI]        CWE-EXACT  E/R/I/M      REC-PREC  OFF  SAFE
+bandit                       0.353 [0.17-0.59]     0.294      5/1/0/11       0.667    3   0/9
+semgrep                      0.588 [0.36-0.78]     0.412      7/3/0/7        0.556    7   1/9
+semgrep_full                 0.529 [0.31-0.74]     0.353      6/3/0/8        0.500    8   1/9
+codeql                       0.706 [0.47-0.87]     0.647      11/1/0/5        0.857    2   0/9
+union(bandit+semgrep+codeql) 0.882 [0.66-0.97]     0.824      14/1/0/2        0.571   11   1/9
+SARIF 2.1.0 schema validation (holdout_renamed): PASS
+Flow-level (record on any labelled flow line):
+  bandit                     recall 0.412 [0.22-0.64]  CWE E/R/I/M 6/1/0/10  record precision 0.778
+  semgrep                    recall 0.647 [0.41-0.83]  CWE E/R/I/M 8/3/0/6  record precision 0.944
+  semgrep_full               recall 0.588 [0.36-0.78]  CWE E/R/I/M 7/3/0/7  record precision 0.944
+  codeql                     recall 0.765 [0.53-0.90]  CWE E/R/I/M 12/1/0/4  record precision 0.929
+  union(bandit+semgrep+codeql) recall 0.882 [0.66-0.97]  CWE E/R/I/M 14/1/0/2  record precision 0.857
+CWE corrections (union, flow level): exact 14 -> 14, related 1 -> 1, incorrect 0 -> 0
+  bandit        exact 6 -> 6, related 0 -> 1, incorrect 1 -> 0
+  semgrep       exact 8 -> 8, related 3 -> 3, incorrect 0 -> 0
+
+=== split: securityeval  (121 labelled cases)  target=datasets/securityeval/cases
+bandit          67 raw,   0 without CWE,  13 CWE-corrected | total 0.30±0.07s (n=5), scan-only ≈0.08s, deterministic=True
+semgrep         72 raw,   0 without CWE,   0 CWE-corrected | total 5.65±0.27s (n=5), scan-only ≈0.67s, deterministic=True
+semgrep_full    99 raw,  29 without CWE,   0 CWE-corrected | total 22.59±0.31s (n=5), scan-only ≈0.00s, deterministic=True
+codeql          59 raw,   0 without CWE,   0 CWE-corrected | total 28.59±0.70s (n=3), scan-only ≈1.68s, deterministic=True
+
+ENGINE                       RECALL [95% CI]        CWE-EXACT  E/R/I/M      REC-PREC  OFF  SAFE
+bandit                       0.405 [0.32-0.49]     0.198      24/9/16/72         nan    -   0/0
+semgrep                      0.413 [0.33-0.50]     0.215      26/8/16/71         nan    -   0/0
+semgrep_full                 0.397 [0.31-0.49]     0.207      25/7/16/73         nan    -   0/0
+codeql                       0.421 [0.34-0.51]     0.306      37/7/7/70         nan    -   0/0
+union(bandit+semgrep+codeql) 0.661 [0.57-0.74]     0.438      53/11/16/41         nan    -   0/0
+SARIF 2.1.0 schema validation (securityeval): PASS
+Flow-level (record on any labelled flow line):
+  bandit                     recall 0.405 [0.32-0.49]  CWE E/R/I/M 24/9/16/72  record precision nan
+  semgrep                    recall 0.413 [0.33-0.50]  CWE E/R/I/M 26/8/16/71  record precision nan
+  semgrep_full               recall 0.397 [0.31-0.49]  CWE E/R/I/M 25/7/16/73  record precision nan
+  codeql                     recall 0.421 [0.34-0.51]  CWE E/R/I/M 37/7/7/70  record precision nan
+  union(bandit+semgrep+codeql) recall 0.661 [0.57-0.74]  CWE E/R/I/M 53/11/16/41  record precision nan
+CWE corrections (union, flow level): exact 55 -> 53, related 11 -> 11, incorrect 14 -> 16
+  bandit        exact 23 -> 24, related 7 -> 9, incorrect 19 -> 16
+
+Evidence written to /home/claude/repo/evidence/20261204T150256Z (SHA256SUMS covers outputs and inputs)

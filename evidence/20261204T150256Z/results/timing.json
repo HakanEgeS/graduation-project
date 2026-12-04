@@ -1,0 +1,310 @@
+{
+ "startup": {
+  "bandit": {
+   "n": 3,
+   "mean": 0.217,
+   "sd": 0.029,
+   "min": 0.184,
+   "max": 0.237,
+   "runs": [
+    0.237,
+    0.229,
+    0.184
+   ]
+  },
+  "semgrep": {
+   "n": 3,
+   "mean": 4.981,
+   "sd": 0.054,
+   "min": 4.927,
+   "max": 5.035,
+   "runs": [
+    5.035,
+    4.927,
+    4.982
+   ]
+  },
+  "semgrep_full": {
+   "n": 3,
+   "mean": 29.974,
+   "sd": 6.955,
+   "min": 22.063,
+   "max": 35.126,
+   "runs": [
+    32.734,
+    35.126,
+    22.063
+   ]
+  },
+  "codeql": {
+   "n": 3,
+   "mean": 26.91,
+   "sd": 7.016,
+   "min": 20.258,
+   "max": 34.241,
+   "runs": [
+    34.241,
+    26.23,
+    20.258
+   ]
+  }
+ },
+ "splits": {
+  "dev": {
+   "bandit": {
+    "n": 5,
+    "mean": 0.19,
+    "sd": 0.033,
+    "min": 0.152,
+    "max": 0.225,
+    "runs": [
+     0.161,
+     0.152,
+     0.221,
+     0.225,
+     0.192
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "semgrep": {
+    "n": 5,
+    "mean": 5.171,
+    "sd": 0.179,
+    "min": 5.012,
+    "max": 5.468,
+    "runs": [
+     5.189,
+     5.012,
+     5.062,
+     5.123,
+     5.468
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.19
+   },
+   "semgrep_full": {
+    "n": 5,
+    "mean": 22.436,
+    "sd": 0.551,
+    "min": 21.784,
+    "max": 23.112,
+    "runs": [
+     22.593,
+     23.112,
+     21.784,
+     22.726,
+     21.964
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "codeql": {
+    "n": 3,
+    "mean": 23.273,
+    "sd": 0.717,
+    "min": 22.445,
+    "max": 23.702,
+    "runs": [
+     22.445,
+     23.673,
+     23.702
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   }
+  },
+  "holdout": {
+   "bandit": {
+    "n": 5,
+    "mean": 0.185,
+    "sd": 0.02,
+    "min": 0.165,
+    "max": 0.209,
+    "runs": [
+     0.165,
+     0.209,
+     0.204,
+     0.172,
+     0.174
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "semgrep": {
+    "n": 5,
+    "mean": 4.922,
+    "sd": 0.178,
+    "min": 4.703,
+    "max": 5.141,
+    "runs": [
+     4.703,
+     5.04,
+     4.931,
+     5.141,
+     4.792
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "semgrep_full": {
+    "n": 5,
+    "mean": 22.218,
+    "sd": 0.528,
+    "min": 21.65,
+    "max": 22.979,
+    "runs": [
+     21.905,
+     22.043,
+     22.512,
+     21.65,
+     22.979
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "codeql": {
+    "n": 3,
+    "mean": 26.441,
+    "sd": 1.646,
+    "min": 24.739,
+    "max": 28.024,
+    "runs": [
+     26.559,
+     24.739,
+     28.024
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   }
+  },
+  "holdout_renamed": {
+   "bandit": {
+    "n": 5,
+    "mean": 0.209,
+    "sd": 0.026,
+    "min": 0.181,
+    "max": 0.241,
+    "runs": [
+     0.241,
+     0.225,
+     0.214,
+     0.181,
+     0.183
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "semgrep": {
+    "n": 5,
+    "mean": 5.123,
+    "sd": 0.257,
+    "min": 4.678,
+    "max": 5.327,
+    "runs": [
+     5.265,
+     5.175,
+     5.173,
+     5.327,
+     4.678
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.142
+   },
+   "semgrep_full": {
+    "n": 5,
+    "mean": 21.593,
+    "sd": 0.482,
+    "min": 20.795,
+    "max": 21.982,
+    "runs": [
+     21.982,
+     21.663,
+     21.567,
+     20.795,
+     21.96
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "codeql": {
+    "n": 3,
+    "mean": 24.757,
+    "sd": 0.24,
+    "min": 24.486,
+    "max": 24.944,
+    "runs": [
+     24.486,
+     24.944,
+     24.841
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   }
+  },
+  "securityeval": {
+   "bandit": {
+    "n": 5,
+    "mean": 0.3,
+    "sd": 0.069,
+    "min": 0.236,
+    "max": 0.379,
+    "runs": [
+     0.236,
+     0.25,
+     0.379,
+     0.371,
+     0.266
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.083
+   },
+   "semgrep": {
+    "n": 5,
+    "mean": 5.652,
+    "sd": 0.265,
+    "min": 5.417,
+    "max": 6.08,
+    "runs": [
+     6.08,
+     5.457,
+     5.607,
+     5.699,
+     5.417
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.671
+   },
+   "semgrep_full": {
+    "n": 5,
+    "mean": 22.591,
+    "sd": 0.313,
+    "min": 22.089,
+    "max": 22.879,
+    "runs": [
+     22.752,
+     22.089,
+     22.879,
+     22.74,
+     22.493
+    ],
+    "deterministic": true,
+    "scan_only_mean": 0.0
+   },
+   "codeql": {
+    "n": 3,
+    "mean": 28.587,
+    "sd": 0.704,
+    "min": 28.113,
+    "max": 29.396,
+    "runs": [
+     28.251,
+     29.396,
+     28.113
+    ],
+    "deterministic": true,
+    "scan_only_mean": 1.677
+   }
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "dev": {
+  "without_corrections": {
+   "cwe_agreement": {
+    "exact": 10,
+    "related": 2,
+    "incorrect": 0,
+    "missed": 0
+   },
+   "cwe_exact_recall": [
+    0.833,
+    0.552,
+    0.953
+   ],
+   "recall": [
+    1.0,
+    0.757,
+    1.0
+   ]
+  },
+  "with_corrections": {
+   "cwe_agreement": {
+    "exact": 10,
+    "related": 2,
+    "incorrect": 0,
+    "missed": 0
+   },
+   "cwe_exact_recall": [
+    0.833,
+    0.552,
+    0.953
+   ],
+   "recall": [
+    1.0,
+    0.757,
+    1.0
+   ]
+  },
+  "findings_corrected": {
+   "bandit": 2,
+   "semgrep": 0,
+   "semgrep_full": 0,
+   "codeql": 0
+  },
+  "per_engine": {
+   "bandit": {
+    "before": {
+     "exact": 5,
+     "related": 2,
+     "incorrect": 3,
+     "missed": 2
+    },
+    "after": {
+     "exact": 7,
+     "related": 2,
+     "incorrect": 1,
+     "missed": 2
+    }
+   }
+  }
+ },
+ "holdout": {
+  "without_corrections": {
+   "cwe_agreement": {
+    "exact": 14,
+    "related": 1,
+    "incorrect": 0,
+    "missed": 2
+   },
+   "cwe_exact_recall": [
+    0.824,
+    0.59,
+    0.938
+   ],
+   "recall": [
+    0.882,
+    0.657,
+    0.967
+   ]
+  },
+  "with_corrections": {
+   "cwe_agreement": {
+    "exact": 14,
+    "related": 1,
+    "incorrect": 0,
+    "missed": 2
+   },
+   "cwe_exact_recall": [
+    0.824,
+    0.59,
+    0.938
+   ],
+   "recall": [
+    0.882,
+    0.657,
+    0.967
+   ]
+  },
+  "findings_corrected": {
+   "bandit": 1,
+   "semgrep": 2,
+   "semgrep_full": 0,
+   "codeql": 0
+  },
+  "per_engine": {
+   "bandit": {
+    "before": {
+     "exact": 6,
+     "related": 0,
+     "incorrect": 1,
+     "missed": 10
+    },
+    "after": {
+     "exact": 6,
+     "related": 1,
+     "incorrect": 0,
+     "missed": 10
+    }
+   },
+   "semgrep": {
+    "before": {
+     "exact": 8,
+     "related": 3,
+     "incorrect": 0,
+     "missed": 6
+    },
+    "after": {
+     "exact": 8,
+     "related": 3,
+     "incorrect": 0,
+     "missed": 6
+    }
+   }
+  }
+ },
+ "holdout_renamed": {
+  "without_corrections": {
+   "cwe_agreement": {
+    "exact": 14,
+    "related": 1,
+    "incorrect": 0,
+    "missed": 2
+   },
+   "cwe_exact_recall": [
+    0.824,
+    0.59,
+    0.938
+   ],
+   "recall": [
+    0.882,
+    0.657,
+    0.967
+   ]
+  },
+  "with_corrections": {
+   "cwe_agreement": {
+    "exact": 14,
+    "related": 1,
+    "incorrect": 0,
+    "missed": 2
+   },
+   "cwe_exact_recall": [
+    0.824,
+    0.59,
+    0.938
+   ],
+   "recall": [
+    0.882,
+    0.657,
+    0.967
+   ]
+  },
+  "findings_corrected": {
+   "bandit": 1,
+   "semgrep": 2,
+   "semgrep_full": 0,
+   "codeql": 0
+  },
+  "per_engine": {
+   "bandit": {
+    "before": {
+     "exact": 6,
+     "related": 0,
+     "incorrect": 1,
+     "missed": 10
+    },
+    "after": {
+     "exact": 6,
+     "related": 1,
+     "incorrect": 0,
+     "missed": 10
+    }
+   },
+   "semgrep": {
+    "before": {
+     "exact": 8,
+     "related": 3,
+     "incorrect": 0,
+     "missed": 6
+    },
+    "after": {
+     "exact": 8,
+     "related": 3,
+     "incorrect": 0,
+     "missed": 6
+    }
+   }
+  }
+ },
+ "securityeval": {
+  "without_corrections": {
+   "cwe_agreement": {
+    "exact": 55,
+    "related": 11,
+    "incorrect": 14,
+    "missed": 41
+   },
+   "cwe_exact_recall": [
+    0.455,
+    0.369,
+    0.543
+   ],
+   "recall": [
+    0.661,
+    0.573,
+    0.739
+   ]
+  },
+  "with_corrections": {
+   "cwe_agreement": {
+    "exact": 53,
+    "related": 11,
+    "incorrect": 16,
+    "missed": 41
+   },
+   "cwe_exact_recall": [
+    0.438,
+    0.353,
+    0.527
+   ],
+   "recall": [
+    0.661,
+    0.573,
+    0.739
+   ]
+  },
+  "findings_corrected": {
+   "bandit": 13,
+   "semgrep": 0,
+   "semgrep_full": 0,
+   "codeql": 0
+  },
+  "per_engine": {
+   "bandit": {
+    "before": {
+     "exact": 23,
+     "related": 7,
+     "incorrect": 19,
+     "missed": 72
+    },
+    "after": {
+     "exact": 24,
+     "related": 9,
+     "incorrect": 16,
+     "missed": 72
+    }
+   }
+  }
+ }
+}
