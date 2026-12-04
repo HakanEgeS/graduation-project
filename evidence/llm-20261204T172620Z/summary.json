@@ -1,0 +1,108 @@
+{
+ "runs": {
+  "dev_t0_s42": {
+   "run_label": "dev_t0_s42",
+   "records": 19,
+   "valid": 19,
+   "invalid_attempts": 0,
+   "model_seconds": 47.21,
+   "redactions": 1,
+   "dry_run": false,
+   "log": "dev_t0_s42.jsonl",
+   "split": "dev",
+   "wall_seconds": 47.3
+  },
+  "holdout_t0_s42": {
+   "run_label": "holdout_t0_s42",
+   "records": 28,
+   "valid": 28,
+   "invalid_attempts": 0,
+   "model_seconds": 76.22,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_t0_s42.jsonl",
+   "split": "holdout",
+   "wall_seconds": 76.3
+  },
+  "holdout_t0_s42_repeat": {
+   "run_label": "holdout_t0_s42_repeat",
+   "records": 28,
+   "valid": 28,
+   "invalid_attempts": 0,
+   "model_seconds": 75.06,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_t0_s42_repeat.jsonl",
+   "split": "holdout",
+   "wall_seconds": 75.1
+  },
+  "holdout_renamed_t0_s42": {
+   "run_label": "holdout_renamed_t0_s42",
+   "records": 28,
+   "valid": 28,
+   "invalid_attempts": 0,
+   "model_seconds": 78.7,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_renamed_t0_s42.jsonl",
+   "split": "holdout_renamed",
+   "wall_seconds": 78.8
+  },
+  "securityeval_t0_s42": {
+   "run_label": "securityeval_t0_s42",
+   "records": 129,
+   "valid": 128,
+   "invalid_attempts": 2,
+   "model_seconds": 382.07,
+   "redactions": 2,
+   "dry_run": false,
+   "log": "securityeval_t0_s42.jsonl",
+   "split": "securityeval",
+   "wall_seconds": 390.8
+  },
+  "holdout_t07_s1": {
+   "run_label": "holdout_t07_s1",
+   "records": 28,
+   "valid": 26,
+   "invalid_attempts": 4,
+   "model_seconds": 87.7,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_t07_s1.jsonl",
+   "split": "holdout",
+   "wall_seconds": 87.8
+  },
+  "holdout_t07_s2": {
+   "run_label": "holdout_t07_s2",
+   "records": 28,
+   "valid": 28,
+   "invalid_attempts": 0,
+   "model_seconds": 80.08,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_t07_s2.jsonl",
+   "split": "holdout",
+   "wall_seconds": 80.1
+  },
+  "holdout_t07_s3": {
+   "run_label": "holdout_t07_s3",
+   "records": 28,
+   "valid": 27,
+   "invalid_attempts": 2,
+   "model_seconds": 85.02,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_t07_s3.jsonl",
+   "split": "holdout",
+   "wall_seconds": 85.1
+  },
+  "label_opinion": {
+   "run_label": "label_opinion",
+   "records": 44,
+   "valid": 44,
+   "log": "label_opinion.jsonl",
+   "wall_seconds": 64.9
+  }
+ },
+ "finished_utc": "2026-12-04T17:42:47.647656+00:00"
+}

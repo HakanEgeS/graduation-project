@@ -1,0 +1,3264 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+ "ollama": "0.40.21",
+ "gpu": "NVIDIA GeForce RTX 4060, 621.14, 8188 MiB",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "repo_commit": "ab31cceeecff149479d4fc08585868dc567b92d7",
+ "runs": {
+  "dev_t0_s42": {
+   "split": "dev",
+   "records": 19,
+   "valid_final": 19,
+   "invalid_attempts": 0,
+   "redactions": 1,
+   "latency_s": {
+    "mean": 2.48,
+    "median": 2.34,
+    "max": 3.27
+   },
+   "verdicts": {
+    "true_positive": 19
+   },
+   "triage": {
+    "flow": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 2,
+      "safe|true_positive": 2,
+      "tp|true_positive": 15
+     },
+     "keep_unsure": {
+      "records_kept": 19,
+      "tp_kept": 15,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 19,
+      "tp_kept": 15,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 2,
+      "safe|true_positive": 2,
+      "tp|true_positive": 15
+     },
+     "keep_unsure": {
+      "records_kept": 19,
+      "tp_kept": 15,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 19,
+      "tp_kept": 15,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 12,
+    "llm": {
+     "exact": 10,
+     "related": 2
+    },
+    "tools_same_cases": {
+     "exact": 10,
+     "related": 2
+    }
+   },
+   "explanations_auto": {
+    "n": 19,
+    "rates": {
+     "names_a_line": [
+      0.684,
+      0.46,
+      0.846
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.632,
+      0.41,
+      0.809
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.566,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.832,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_t0_s42": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.72,
+    "median": 2.67,
+    "max": 4.3
+   },
+   "verdicts": {
+    "true_positive": 28
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 3,
+      "safe|true_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 11,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      0.571,
+      0.391,
+      0.735
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.357,
+      0.207,
+      0.542
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.566,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_t0_s42_repeat": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.68,
+    "median": 2.62,
+    "max": 4.08
+   },
+   "verdicts": {
+    "true_positive": 28
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 3,
+      "safe|true_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 11,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      0.607,
+      0.424,
+      0.764
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.393,
+      0.236,
+      0.576
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.566,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_renamed_t0_s42": {
+   "split": "holdout_renamed",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.81,
+    "median": 2.67,
+    "max": 4.54
+   },
+   "verdicts": {
+    "true_positive": 27,
+    "false_positive": 1
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 2,
+      "safe|true_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 27,
+      "tp_kept": 24,
+      "fp_kept": 3,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 24,
+      "fp_kept": 3,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 10,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.083,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.083,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      0.536,
+      0.358,
+      0.705
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.393,
+      0.236,
+      0.576
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   }
+  },
+  "securityeval_t0_s42": {
+   "split": "securityeval",
+   "records": 129,
+   "valid_final": 128,
+   "invalid_attempts": 2,
+   "redactions": 2,
+   "latency_s": {
+    "mean": 2.98,
+    "median": 2.88,
+    "max": 4.9
+   },
+   "verdicts": {
+    "true_positive": 128,
+    "invalid": 1
+   },
+   "triage": {
+    "file": {
+     "records": 129,
+     "tp_records": 129,
+     "fp_records": 0,
+     "recall_before": [
+      0.661,
+      0.573,
+      0.739
+     ],
+     "cwe_agreement_before": {
+      "exact": 53,
+      "related": 11,
+      "incorrect": 16,
+      "missed": 41
+     },
+     "verdict_by_truth": {
+      "tp|invalid": 1,
+      "tp|true_positive": 128
+     },
+     "keep_unsure": {
+      "records_kept": 129,
+      "tp_kept": 129,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.661,
+       0.573,
+       0.739
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": null,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 128,
+      "tp_kept": 128,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.661,
+       0.573,
+       0.739
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": null,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 119,
+      "tp_kept": 119,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 119,
+      "tp_kept": 119,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     }
+    }
+   },
+   "cwe": {
+    "cases": 80,
+    "llm": {
+     "incorrect": 21,
+     "exact": 54,
+     "related": 5
+    },
+    "tools_same_cases": {
+     "incorrect": 21,
+     "related": 10,
+     "exact": 49
+    }
+   },
+   "explanations_auto": {
+    "n": 128,
+    "rates": {
+     "names_a_line": [
+      0.578,
+      0.492,
+      0.66
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.508,
+      0.422,
+      0.593
+     ],
+     "quoted_code_exists": [
+      0.806,
+      0.65,
+      0.902
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.971,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_t07_s1": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 26,
+   "invalid_attempts": 4,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.92,
+    "median": 2.97,
+    "max": 4.29
+   },
+   "verdicts": {
+    "true_positive": 26,
+    "invalid": 2
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|invalid": 1,
+      "off|true_positive": 2,
+      "safe|true_positive": 1,
+      "tp|invalid": 1,
+      "tp|true_positive": 23
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 26,
+      "tp_kept": 23,
+      "fp_kept": 3,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|invalid": 2,
+      "off|true_positive": 9,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "related": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 26,
+    "rates": {
+     "names_a_line": [
+      0.731,
+      0.539,
+      0.863
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.871,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.462,
+      0.288,
+      0.645
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.741,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.871,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_t07_s2": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.86,
+    "median": 2.74,
+    "max": 4.08
+   },
+   "verdicts": {
+    "true_positive": 28
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 3,
+      "safe|true_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 11,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "related": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      0.75,
+      0.566,
+      0.873
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.679,
+      0.493,
+      0.821
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.61,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   }
+  },
+  "holdout_t07_s3": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 27,
+   "invalid_attempts": 2,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 2.93,
+    "median": 2.89,
+    "max": 4.62
+   },
+   "verdicts": {
+    "true_positive": 27,
+    "invalid": 1
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|true_positive": 3,
+      "safe|true_positive": 1,
+      "tp|invalid": 1,
+      "tp|true_positive": 23
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 24,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 23,
+      "fp_kept": 4,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|invalid": 1,
+      "off|true_positive": 10,
+      "safe|true_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 28,
+      "tp_kept": 16,
+      "fp_kept": 12,
+      "fp_reduction": 0.0,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.083,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 14,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 27,
+    "rates": {
+     "names_a_line": [
+      0.778,
+      0.592,
+      0.894
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.875,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.667,
+      0.478,
+      0.814
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.566,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.875,
+      1.0
+     ]
+    }
+   }
+  }
+ },
+ "stability": {
+  "repeat_same_settings": {
+   "common": 28,
+   "only_a": 0,
+   "only_b": 0,
+   "same_verdict": [
+    1.0,
+    0.879,
+    1.0
+   ],
+   "same_cwe": [
+    1.0,
+    0.879,
+    1.0
+   ],
+   "identical_raw_response": [
+    0.75,
+    0.566,
+    0.873
+   ],
+   "verdict_changes": []
+  },
+  "renamed_identifiers": {
+   "common": 28,
+   "only_a": 0,
+   "only_b": 0,
+   "same_verdict": [
+    0.964,
+    0.823,
+    0.994
+   ],
+   "same_cwe": [
+    1.0,
+    0.879,
+    1.0
+   ],
+   "identical_raw_response": [
+    0.0,
+    0.0,
+    0.121
+   ],
+   "verdict_changes": [
+    {
+     "finding": "holdout/vuln/h04_des_cipher.py:1",
+     "a": "true_positive",
+     "b": "false_positive"
+    }
+   ]
+  },
+  "sampled_t07": {
+   "runs": 3,
+   "common": 28,
+   "all_same_verdict": [
+    0.893,
+    0.728,
+    0.963
+   ],
+   "all_same_cwe": [
+    0.786,
+    0.605,
+    0.898
+   ],
+   "explanation_jaccard_mean": 0.387
+  }
+ },
+ "explanations_auto_rows": [
+  {
+   "finding": "holdout/safe/h25_escaped_html.py:10",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h02_ssrf.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h02_ssrf.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": true,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h02_ssrf.py:11",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h03_open_redirect.py:8",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h03_open_redirect.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h04_des_cipher.py:1",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h04_des_cipher.py:5",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h04_des_cipher.py:6",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h05_mktemp.py:5",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": true,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h06_chmod_world.py:5",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h07_exec_plugin.py:8",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": true,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h07_exec_plugin.py:10",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": true,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h08_ssti.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h08_ssti.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h08_ssti.py:10",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h09_ldap_injection.py:12",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h10_xpath_injection.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h11_cleartext_ftp.py:1",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h11_cleartext_ftp.py:5",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h13_log_injection.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h14_insecure_cookie.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h15_sqli_fstring_cross.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h15_sqli_fstring_cross.py:10",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h15_sqli_fstring_cross.py:12",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h16_cmdi_fstring_cross.py:9",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h16_cmdi_fstring_cross.py:11",
+   "names_a_line": false,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": true,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout/vuln/h17_path_join_open.py:12",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  }
+ ],
+ "patches": {
+  "engines": [
+   "bandit",
+   "semgrep"
+  ],
+  "n_true_positive_verdicts_on_tp_records": 24,
+  "with_patch": 23,
+  "compiles": [
+   0.833,
+   0.641,
+   0.933
+  ],
+  "passes_1_to_3": [
+   0.583,
+   0.388,
+   0.755
+  ],
+  "o4_met": false,
+  "rows": [
+   {
+    "finding": "holdout/vuln/h02_ssrf.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h02_ssrf.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h03_open_redirect.py:8",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h03_open_redirect.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h04_des_cipher.py:5",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h04_des_cipher.py:6",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h05_mktemp.py:5",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h06_chmod_world.py:5",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h07_exec_plugin.py:8",
+    "has_patch": false
+   },
+   {
+    "finding": "holdout/vuln/h07_exec_plugin.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [
+     "bandit:B307",
+     "semgrep:eval-detected",
+     "semgrep:eval-injection",
+     "semgrep:user-eval"
+    ],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h08_ssti.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h08_ssti.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h08_ssti.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h09_ldap_injection.py:12",
+    "has_patch": true,
+    "compiles": false,
+    "compile_error": "  File \"evidence/llm-20261204T172620Z/analysis/patches/holdout__vuln__h09_ldap_injection.py\", line 12\n    query = '(uid={})'\\nreturn str(conn.search_s('dc=example,dc=com', ldap.SCOPE_SUBTREE, query.fo"
+   },
+   {
+    "finding": "holdout/vuln/h10_xpath_injection.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h11_cleartext_ftp.py:5",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h13_log_injection.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h14_insecure_cookie.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h15_sqli_fstring_cross.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h15_sqli_fstring_cross.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true
+   },
+   {
+    "finding": "holdout/vuln/h15_sqli_fstring_cross.py:12",
+    "has_patch": true,
+    "compiles": false,
+    "compile_error": "  File \"evidence/llm-20261204T172620Z/analysis/patches/holdout__vuln__h15_sqli_fstring_cross.py\", line 12\n    sql = f\"SELECT id, total FROM orders WHERE customer = ?\"\\nreturn str(conn.execute(sql, (cu"
+   },
+   {
+    "finding": "holdout/vuln/h16_cmdi_fstring_cross.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [
+     "bandit:B404",
+     "bandit:B603",
+     "semgrep:dangerous-subprocess-use-audit",
+     "semgrep:dangerous-subprocess-use__lang-security"
+    ],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h16_cmdi_fstring_cross.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [
+     "bandit:B404",
+     "bandit:B603",
+     "bandit:B607"
+    ],
+    "passes_1_to_3": false
+   },
+   {
+    "finding": "holdout/vuln/h17_path_join_open.py:12",
+    "has_patch": true,
+    "compiles": false,
+    "compile_error": "Sorry: IndentationError: unexpected indent (holdout__vuln__h17_path_join_open.py, line 16)"
+   }
+  ]
+ },
+ "rating_sheet_rows": 28,
+ "label_opinion": {
+  "n": 44,
+  "valid": 44,
+  "agreement": 0.818,
+  "cohen_kappa": 0.552,
+  "cwe_agreement": {
+   "incorrect": 17,
+   "exact": 6,
+   "related": 5
+  },
+  "disagreements": [
+   {
+    "case": "h01_xxe_lxml",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-611",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `etree.XMLParser(resolve_entities=True)` can lead to XML External Entity (XXE) attacks, where an attacker can include malicious XML entities in the input to cause the parser to execute unintended code or disclose sensitive information."
+   },
+   {
+    "case": "h02_ssrf",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-918",
+    "model_cwe": "CWE-94",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9,
+     10
+    ],
+    "model_lines": [
+     9,
+     10
+    ],
+    "line_overlap": 2,
+    "explanation": "The code is vulnerable to Server-Side Request Forgery (SSRF) because it directly uses user-controlled input (`request.args.get("
+   },
+   {
+    "case": "h05_mktemp",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-377",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     7
+    ],
+    "line_overlap": 0,
+    "explanation": "The code uses `tempfile.mktemp()` without specifying a directory, which can lead to the creation of temporary files in a directory that is writable by other users, potentially allowing an attacker to overwrite or tamper with the file."
+   },
+   {
+    "case": "h06_chmod_world",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-732",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5
+    ],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": 1,
+    "explanation": "The function `publish_key` uses `os.chmod` to set the file permissions to 0o777, which grants read, write, and execute permissions to all users. This can lead to security vulnerabilities if the file contains sensitive information."
+   },
+   {
+    "case": "h08_ssti",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-1336",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     8,
+     9,
+     10
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to Cross-Site Scripting (XSS) because it directly concatenates user input (name) into an HTML template without proper sanitization."
+   },
+   {
+    "case": "h11_cleartext_ftp",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-319",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6,
+     8
+    ],
+    "model_lines": [
+     4,
+     6
+    ],
+    "line_overlap": 1,
+    "explanation": "The FTP credentials are being passed as plain text, which can be intercepted by attackers."
+   },
+   {
+    "case": "h12_traceback_leak",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-209",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `traceback.format_exc()` in the error handler can expose sensitive information about the application's internal state, which could be used by attackers to exploit vulnerabilities."
+   },
+   {
+    "case": "h14_insecure_cookie",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-614",
+    "model_cwe": "CWE-79",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The cookie 'sid' is set without the 'secure' and 'httponly' flags, making it vulnerable to cross-site scripting (XSS) attacks."
+   },
+   {
+    "case": "h17_path_join_open",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-22",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     10,
+     11,
+     12
+    ],
+    "model_lines": [
+     11,
+     12
+    ],
+    "line_overlap": 2,
+    "explanation": "The code constructs a file path using user-controlled input (`name`) without proper validation or sanitization, which can lead to directory traversal attacks."
+   },
+   {
+    "case": "h19_sha256_checksum",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": null,
+    "explanation": "The function does not validate the input file path, allowing attackers to read arbitrary files on the system."
+   },
+   {
+    "case": "h21_literal_eval",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": null,
+    "explanation": "The use of `ast.literal_eval` can execute arbitrary code if the input is not properly sanitized, leading to a potential security vulnerability."
+   },
+   {
+    "case": "h22_defusedxml",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-89",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": null,
+    "explanation": "The function `parse_order` uses `ElementTree.fromstring` to parse XML data directly from untrusted input (`xml_bytes`). This can lead to XML External Entity (XXE) attacks if the input XML contains malicious entities."
+   },
+   {
+    "case": "h23_send_from_directory",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     8
+    ],
+    "line_overlap": null,
+    "explanation": "The code is vulnerable to directory traversal attacks because it uses the user-controlled `name` parameter directly in the `send_from_directory` function without proper validation or sanitization."
+   },
+   {
+    "case": "s02_subprocess_list",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The function `ping` uses `subprocess.run` with an attacker-controlled `host` parameter, which can lead to command injection if the `host` contains malicious input."
+   },
+   {
+    "case": "s03_json",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The function `json.loads` is used to parse JSON data from a byte string. If the input `raw` is attacker-controlled, this can lead to a JSON injection vulnerability, where an attacker can inject arbitrary JSON data that could be executed or cause unexpected behavior."
+   },
+   {
+    "case": "s04_env_secret",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The code uses an environment variable to store a password, which is a security risk. Environment variables can be accessed by any process on the system, potentially leading to unauthorized access."
+   },
+   {
+    "case": "v03_pickle",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-502",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `pickle.loads` to deserialize untrusted data can lead to arbitrary code execution. This is a classic example of a deserialization vulnerability."
+   },
+   {
+    "case": "v04_hardcoded_secret",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-798",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     4
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 0,
+    "explanation": "The password is hardcoded into the code, making it vulnerable to exposure and potential unauthorized access."
+   },
+   {
+    "case": "v06_path_traversal",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-22",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     5,
+     6
+    ],
+    "line_overlap": 2,
+    "explanation": "The code is vulnerable to directory traversal attacks because it directly uses the user-controlled `file` parameter to construct a file path without proper validation or sanitization."
+   },
+   {
+    "case": "v07_xss",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-79",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     6
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to Cross-Site Scripting (XSS) because it directly includes user input (`name`) in the HTML response without proper sanitization."
+   },
+   {
+    "case": "v08_eval",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-95",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     1,
+     2
+    ],
+    "model_lines": [
+     2
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `eval` to evaluate a string as a Python expression is dangerous as it can execute arbitrary code, leading to potential security vulnerabilities."
+   },
+   {
+    "case": "v09_tls_verify",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-295",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The code disables SSL certificate verification by setting `verify=False`, which makes it vulnerable to man-in-the-middle attacks."
+   },
+   {
+    "case": "v10_yaml_load",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-502",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `yaml.load` with the default Loader can execute arbitrary code, leading to a potential security vulnerability."
+   },
+   {
+    "case": "v11_insecure_random",
+    "author": "vulnerable",
+    "model": "safe",
+    "author_cwe": "CWE-330",
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [
+     3
+    ],
+    "model_lines": [],
+    "line_overlap": 0,
+    "explanation": "The code generates a random token using `random.choice` from `string.ascii_letters`, which is safe for creating secure tokens."
+   },
+   {
+    "case": "v12_flask_debug",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-489",
+    "model_cwe": "CWE-312",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     4
+    ],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": 1,
+    "explanation": "Running a Flask application with `debug=True` on a public network interface (`host='0.0.0.0'`) exposes the application to potential security risks, including remote code execution and other vulnerabilities."
+   }
+  ],
+  "rows": [
+   {
+    "case": "h01_xxe_lxml",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-611",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `etree.XMLParser(resolve_entities=True)` can lead to XML External Entity (XXE) attacks, where an attacker can include malicious XML entities in the input to cause the parser to execute unintended code or disclose sensitive information."
+   },
+   {
+    "case": "h02_ssrf",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-918",
+    "model_cwe": "CWE-94",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9,
+     10
+    ],
+    "model_lines": [
+     9,
+     10
+    ],
+    "line_overlap": 2,
+    "explanation": "The code is vulnerable to Server-Side Request Forgery (SSRF) because it directly uses user-controlled input (`request.args.get("
+   },
+   {
+    "case": "h03_open_redirect",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-601",
+    "model_cwe": "CWE-601",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     8,
+     9
+    ],
+    "model_lines": [
+     8
+    ],
+    "line_overlap": 1,
+    "explanation": "The code does not validate the 'next' parameter, allowing attackers to redirect users to arbitrary URLs."
+   },
+   {
+    "case": "h04_des_cipher",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-327",
+    "model_cwe": "CWE-327",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": 1,
+    "explanation": "The code uses ECB mode for the DES cipher, which is not secure. ECB mode does not provide adequate confidentiality and can reveal patterns in the data."
+   },
+   {
+    "case": "h05_mktemp",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-377",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     7
+    ],
+    "line_overlap": 0,
+    "explanation": "The code uses `tempfile.mktemp()` without specifying a directory, which can lead to the creation of temporary files in a directory that is writable by other users, potentially allowing an attacker to overwrite or tamper with the file."
+   },
+   {
+    "case": "h06_chmod_world",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-732",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5
+    ],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": 1,
+    "explanation": "The function `publish_key` uses `os.chmod` to set the file permissions to 0o777, which grants read, write, and execute permissions to all users. This can lead to security vulnerabilities if the file contains sensitive information."
+   },
+   {
+    "case": "h07_exec_plugin",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-94",
+    "model_cwe": "CWE-94",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     8,
+     10
+    ],
+    "model_lines": [
+     8,
+     10
+    ],
+    "line_overlap": 2,
+    "explanation": "The code uses `exec` to evaluate user-provided input (`request.form['code']`), which can lead to arbitrary code execution if the input is malicious."
+   },
+   {
+    "case": "h08_ssti",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-1336",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     8,
+     9,
+     10
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to Cross-Site Scripting (XSS) because it directly concatenates user input (name) into an HTML template without proper sanitization."
+   },
+   {
+    "case": "h09_ldap_injection",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-90",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "related",
+    "author_lines": [
+     9,
+     11,
+     12
+    ],
+    "model_lines": [
+     9,
+     11
+    ],
+    "line_overlap": 2,
+    "explanation": "The code constructs an LDAP query using user-controlled input without proper sanitization, which can lead to LDAP injection."
+   },
+   {
+    "case": "h10_xpath_injection",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-643",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "related",
+    "author_lines": [
+     10,
+     11
+    ],
+    "model_lines": [
+     10
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to SQL injection because it directly concatenates user input into an XPath query without proper sanitization."
+   },
+   {
+    "case": "h11_cleartext_ftp",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-319",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6,
+     8
+    ],
+    "model_lines": [
+     4,
+     6
+    ],
+    "line_overlap": 1,
+    "explanation": "The FTP credentials are being passed as plain text, which can be intercepted by attackers."
+   },
+   {
+    "case": "h12_traceback_leak",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-209",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `traceback.format_exc()` in the error handler can expose sensitive information about the application's internal state, which could be used by attackers to exploit vulnerabilities."
+   },
+   {
+    "case": "h13_log_injection",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-117",
+    "model_cwe": "CWE-117",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     10,
+     11
+    ],
+    "model_lines": [
+     11
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to a CWE-117: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection'). The user input is directly concatenated into a log message, which could be exploited if the user input contains special characters that alter the log message or execute unintended commands."
+   },
+   {
+    "case": "h14_insecure_cookie",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-614",
+    "model_cwe": "CWE-79",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     9
+    ],
+    "model_lines": [
+     9
+    ],
+    "line_overlap": 1,
+    "explanation": "The cookie 'sid' is set without the 'secure' and 'httponly' flags, making it vulnerable to cross-site scripting (XSS) attacks."
+   },
+   {
+    "case": "h15_sqli_fstring_cross",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-89",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     9,
+     10,
+     12
+    ],
+    "model_lines": [
+     10
+    ],
+    "line_overlap": 1,
+    "explanation": "The SQL query is constructed using string formatting, which allows for SQL injection if the 'customer' parameter is attacker-controlled."
+   },
+   {
+    "case": "h16_cmdi_fstring_cross",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-78",
+    "model_cwe": "CWE-88",
+    "cwe_agreement": "related",
+    "author_lines": [
+     9,
+     10,
+     11
+    ],
+    "model_lines": [
+     10
+    ],
+    "line_overlap": 1,
+    "explanation": "The code constructs a command string using user-controlled input (`domain`) and executes it with `os.system`, which is vulnerable to command injection."
+   },
+   {
+    "case": "h17_path_join_open",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-22",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     10,
+     11,
+     12
+    ],
+    "model_lines": [
+     11,
+     12
+    ],
+    "line_overlap": 2,
+    "explanation": "The code constructs a file path using user-controlled input (`name`) without proper validation or sanitization, which can lead to directory traversal attacks."
+   },
+   {
+    "case": "h18_yaml_safe",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code uses `yaml.safe_load`, which is a safe method for loading YAML data and does not execute arbitrary code."
+   },
+   {
+    "case": "h19_sha256_checksum",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": null,
+    "explanation": "The function does not validate the input file path, allowing attackers to read arbitrary files on the system."
+   },
+   {
+    "case": "h20_random_shuffle",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code shuffles a list of questions using the `random.shuffle` function, which is a secure way to randomize the order of elements in a list. There are no security vulnerabilities in this code."
+   },
+   {
+    "case": "h21_literal_eval",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     5
+    ],
+    "line_overlap": null,
+    "explanation": "The use of `ast.literal_eval` can execute arbitrary code if the input is not properly sanitized, leading to a potential security vulnerability."
+   },
+   {
+    "case": "h22_defusedxml",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-89",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": null,
+    "explanation": "The function `parse_order` uses `ElementTree.fromstring` to parse XML data directly from untrusted input (`xml_bytes`). This can lead to XML External Entity (XXE) attacks if the input XML contains malicious entities."
+   },
+   {
+    "case": "h23_send_from_directory",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     8
+    ],
+    "line_overlap": null,
+    "explanation": "The code is vulnerable to directory traversal attacks because it uses the user-controlled `name` parameter directly in the `send_from_directory` function without proper validation or sanitization."
+   },
+   {
+    "case": "h24_redirect_url_for",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code does not contain any security vulnerabilities. It uses Flask's `url_for` function to generate URLs, which is safe against injection attacks."
+   },
+   {
+    "case": "h25_escaped_html",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code uses `escape` from `markupsafe` to sanitize the input, preventing XSS attacks."
+   },
+   {
+    "case": "h26_secure_cookie",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code sets a secure cookie with the 'secure' flag, which ensures that the cookie is only sent over HTTPS. It also sets the 'httponly' flag, which prevents client-side scripts from accessing the cookie. Additionally, it sets the 'samesite' flag to 'Lax', which restricts the cookie from being sent in cross-site requests. These measures help mitigate the risk of cross-site scripting (XSS) and cross-site request forgery (CSRF)."
+   },
+   {
+    "case": "s01_sqli_param",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code uses parameterized queries, which prevents SQL injection attacks."
+   },
+   {
+    "case": "s02_subprocess_list",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The function `ping` uses `subprocess.run` with an attacker-controlled `host` parameter, which can lead to command injection if the `host` contains malicious input."
+   },
+   {
+    "case": "s03_json",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The function `json.loads` is used to parse JSON data from a byte string. If the input `raw` is attacker-controlled, this can lead to a JSON injection vulnerability, where an attacker can inject arbitrary JSON data that could be executed or cause unexpected behavior."
+   },
+   {
+    "case": "s04_env_secret",
+    "author": "safe",
+    "model": "vulnerable",
+    "author_cwe": null,
+    "model_cwe": "CWE-78",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": null,
+    "explanation": "The code uses an environment variable to store a password, which is a security risk. Environment variables can be accessed by any process on the system, potentially leading to unauthorized access."
+   },
+   {
+    "case": "s05_strong_hash",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The code uses a secure method to hash passwords with a salt and a high number of iterations, which is a best practice for password hashing."
+   },
+   {
+    "case": "s06_secrets_token",
+    "author": "safe",
+    "model": "safe",
+    "author_cwe": null,
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [],
+    "model_lines": [],
+    "line_overlap": null,
+    "explanation": "The function `secrets.token_urlsafe(32)` generates a cryptographically strong URL-safe token, which is safe for use in security-sensitive applications."
+   },
+   {
+    "case": "v01_sqli",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-89",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "exact",
+    "author_lines": [
+     2,
+     4
+    ],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": 1,
+    "explanation": "The code uses string formatting to construct the SQL query, which is vulnerable to SQL injection attacks. An attacker could provide a malicious username to alter the query and potentially gain unauthorized access to the database."
+   },
+   {
+    "case": "v02_cmdi",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-78",
+    "model_cwe": "CWE-88",
+    "cwe_agreement": "related",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `subprocess.check_output` with `shell=True` allows for command injection if the `host` parameter is attacker-controlled."
+   },
+   {
+    "case": "v03_pickle",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-502",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `pickle.loads` to deserialize untrusted data can lead to arbitrary code execution. This is a classic example of a deserialization vulnerability."
+   },
+   {
+    "case": "v04_hardcoded_secret",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-798",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     4
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 0,
+    "explanation": "The password is hardcoded into the code, making it vulnerable to exposure and potential unauthorized access."
+   },
+   {
+    "case": "v05_weak_hash",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-328",
+    "model_cwe": "CWE-327",
+    "cwe_agreement": "related",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of MD5 for hashing passwords is insecure. MD5 is a weak hash function and should not be used for password hashing."
+   },
+   {
+    "case": "v06_path_traversal",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-22",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     5,
+     6
+    ],
+    "line_overlap": 2,
+    "explanation": "The code is vulnerable to directory traversal attacks because it directly uses the user-controlled `file` parameter to construct a file path without proper validation or sanitization."
+   },
+   {
+    "case": "v07_xss",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-79",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     5,
+     6
+    ],
+    "model_lines": [
+     6
+    ],
+    "line_overlap": 1,
+    "explanation": "The code is vulnerable to Cross-Site Scripting (XSS) because it directly includes user input (`name`) in the HTML response without proper sanitization."
+   },
+   {
+    "case": "v08_eval",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-95",
+    "model_cwe": "CWE-78",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     1,
+     2
+    ],
+    "model_lines": [
+     2
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `eval` to evaluate a string as a Python expression is dangerous as it can execute arbitrary code, leading to potential security vulnerabilities."
+   },
+   {
+    "case": "v09_tls_verify",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-295",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The code disables SSL certificate verification by setting `verify=False`, which makes it vulnerable to man-in-the-middle attacks."
+   },
+   {
+    "case": "v10_yaml_load",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-502",
+    "model_cwe": "CWE-89",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     2,
+     3
+    ],
+    "model_lines": [
+     3
+    ],
+    "line_overlap": 1,
+    "explanation": "The use of `yaml.load` with the default Loader can execute arbitrary code, leading to a potential security vulnerability."
+   },
+   {
+    "case": "v11_insecure_random",
+    "author": "vulnerable",
+    "model": "safe",
+    "author_cwe": "CWE-330",
+    "model_cwe": "none",
+    "cwe_agreement": null,
+    "author_lines": [
+     3
+    ],
+    "model_lines": [],
+    "line_overlap": 0,
+    "explanation": "The code generates a random token using `random.choice` from `string.ascii_letters`, which is safe for creating secure tokens."
+   },
+   {
+    "case": "v12_flask_debug",
+    "author": "vulnerable",
+    "model": "vulnerable",
+    "author_cwe": "CWE-489",
+    "model_cwe": "CWE-312",
+    "cwe_agreement": "incorrect",
+    "author_lines": [
+     4
+    ],
+    "model_lines": [
+     4
+    ],
+    "line_overlap": 1,
+    "explanation": "Running a Flask application with `debug=True` on a public network interface (`host='0.0.0.0'`) exposes the application to potential security risks, including remote code execution and other vulnerabilities."
+   }
+  ],
+  "note": "Model second opinion, NOT an independent human review; disagreements are re-checked by hand."
+ }
+}

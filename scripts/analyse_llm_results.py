@@ -353,6 +353,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
     ap.add_argument("--patch-engines", nargs="+", default=["bandit", "semgrep"])
+    ap.add_argument("--compare-v1", type=Path, help="v1 evidence folder, to compare verdicts with a v2 run")
     a = ap.parse_args()
     logs = a.folder / "logs"
     out = a.folder / "analysis"
@@ -386,15 +387,34 @@ def main() -> int:
     if "holdout_t0_s42" in calls and "holdout_renamed_t0_s42" in calls:
         st["renamed_identifiers"] = compare_runs(calls["holdout_t0_s42"], calls["holdout_renamed_t0_s42"],
                                                  rename=("holdout", "holdout_renamed"))
+    if "holdout_v2_t0_s42" in calls and "holdout_renamed_v2_t0_s42" in calls:
+        st["renamed_identifiers_v2"] = compare_runs(calls["holdout_v2_t0_s42"], calls["holdout_renamed_v2_t0_s42"],
+                                                    rename=("holdout", "holdout_renamed"))
+    if a.compare_v1:   # v1 folder given: verdict changes between the two prompts on the same records
+        v1 = a.compare_v1 / "logs"
+        for sp in ("dev", "holdout", "securityeval"):
+            f1, n2 = v1 / f"{sp}_t0_s42.jsonl", f"{sp}_v2_t0_s42"
+            if f1.exists() and n2 in calls:
+                st[f"v1_vs_v2_{sp}"] = compare_runs(final_calls(f1)[0], calls[n2])
     samp = [calls[n] for n in ("holdout_t07_s1", "holdout_t07_s2", "holdout_t07_s3") if n in calls]
     if len(samp) >= 2:
         st["sampled_t07"] = sampled_consistency(samp)
     res["stability"] = st
-    if "holdout_t0_s42" in calls:
-        res["explanations_auto_rows"] = explanation_checks(calls["holdout_t0_s42"])["rows"]
-        res["patches"] = patch_eval(calls["holdout_t0_s42"], rec["holdout"], "holdout", a.patch_engines, out / "patches")
-        res["rating_sheet_rows"] = rating_sheet(calls["holdout_t0_s42"], rec["holdout"], "holdout",
+    main = next((n for n in ("holdout_v2_t0_s42", "holdout_t0_s42") if n in calls), None)
+    if main:
+        res["main_run"] = main
+        res["explanations_auto_rows"] = explanation_checks(calls[main])["rows"]
+        res["patches"] = patch_eval(calls[main], rec["holdout"], "holdout", a.patch_engines, out / "patches")
+        res["rating_sheet_rows"] = rating_sheet(calls[main], rec["holdout"], "holdout",
                                                 out / "explanation_rating.xlsx")
+    for name in calls:      # v2 only: how the model described the flagged line, by record truth
+        if calls[name] and "flagged_line_role" in (calls[name][0]["parsed"] or {}):
+            sp = res["runs"][name]["split"]
+            mode = "flow" if sp != "securityeval" else "sink"
+            tr = {fl(t): t["truth"] for t in record_truth(rec[sp], load_labels(LABELS[sp], mode=mode))}
+            cnt = Counter(f"{tr.get(fl(c), '?')}|{(c['parsed'] or {}).get('flagged_line_role')}|"
+                          f"{(c['parsed'] or {}).get('untrusted_input')}" for c in calls[name])
+            res["runs"][name]["v2_fields_by_truth"] = dict(sorted(cnt.items()))
     if (logs / "label_opinion.jsonl").exists():
         res["label_opinion"] = label_opinion(logs / "label_opinion.jsonl")
     (out / "llm_analysis.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -414,7 +434,7 @@ def main() -> int:
                                                   for k, v in st.items()}, indent=1), "```"]
     if "patches" in res:
         p = res["patches"]
-        md += ["", f"## Patches (holdout): {p['n_true_positive_verdicts_on_tp_records']} TP verdicts, compiles "
+        md += ["", f"## Patches ({res['main_run']}): {p['n_true_positive_verdicts_on_tp_records']} TP verdicts, compiles "
                    f"{p['compiles']}, pass (1)-(3) {p['passes_1_to_3']}, O4 met {p['o4_met']}"]
     if "label_opinion" in res:
         lo = res["label_opinion"]

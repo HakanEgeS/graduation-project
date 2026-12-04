@@ -5,6 +5,7 @@ Run from the repository root, with Ollama running and the model pulled:
     ollama pull qwen2.5-coder:7b
     python scripts/run_llm_experiments.py            # full experiment (about 30-60 min on a 8 GB GPU)
     python scripts/run_llm_experiments.py --quick    # 2 findings per run, to check the set-up first
+    python scripts/run_llm_experiments.py --prompt v2   # second, pre-registered prompt (about 10 min)
 
 If it is interrupted, continue with:  python scripts/run_llm_experiments.py --resume evidence/llm-<id>
 
@@ -48,6 +49,11 @@ PLAN = [("dev_t0_s42",             "dev",             0.0, 42),   # development 
         ("holdout_t07_s1",         "holdout",         0.7, 1),    # sampled runs: explanation consistency
         ("holdout_t07_s2",         "holdout",         0.7, 2),
         ("holdout_t07_s3",         "holdout",         0.7, 3)]
+# Prompt v2 (docs/llm_prompt_v2.md): one pass per split, same inputs and settings, no sampled runs.
+PLAN_V2 = [("dev_v2_t0_s42",             "dev",             0.0, 42),
+           ("holdout_v2_t0_s42",         "holdout",         0.0, 42),
+           ("holdout_renamed_v2_t0_s42", "holdout_renamed", 0.0, 42),
+           ("securityeval_v2_t0_s42",    "securityeval",    0.0, 42)]
 
 
 def say(log, *parts):
@@ -148,12 +154,15 @@ def main() -> int:
     ap.add_argument("--resume", type=Path, help="evidence/llm-<id> folder of an interrupted run")
     ap.add_argument("--skip-securityeval", action="store_true")
     ap.add_argument("--skip-label-opinion", action="store_true")
+    ap.add_argument("--prompt", choices=["v1", "v2"], default="v1",
+                    help="v2 = pre-registered second prompt (docs/llm_prompt_v2.md); runs PLAN_V2 only")
     a = ap.parse_args()
 
     from vulnreview import llm_label_opinion, llm_triage
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = (ROOT / a.resume).resolve() if a.resume else ROOT / "evidence" / f"llm-{run_id}{'-quick' if a.quick else ''}"
+    out = (ROOT / a.resume).resolve() if a.resume else \
+        ROOT / "evidence" / f"llm-{run_id}{'-v2' if a.prompt == 'v2' else ''}{'-quick' if a.quick else ''}"
     logs = out / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     console = (out / "console.log").open("a", encoding="utf-8")
@@ -172,7 +181,9 @@ def main() -> int:
 
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {"runs": {}}
-    plan = [p for p in PLAN if not (a.skip_securityeval and p[1] == "securityeval")]
+    plan = [p for p in (PLAN_V2 if a.prompt == "v2" else PLAN) if not (a.skip_securityeval and p[1] == "securityeval")]
+    if a.prompt == "v2":
+        a.skip_label_opinion = True
     try:
         for name, split, temp, seed in plan:
             if (logs / f"{name}.done").exists():
@@ -185,7 +196,7 @@ def main() -> int:
             t = time.perf_counter()
             s = llm_triage.run_triage(records, logs / f"{name}.jsonl", endpoint=a.endpoint, model=a.model,
                                       params={"temperature": temp, "seed": seed}, run_label=name,
-                                      progress=lambda m: say(console, m))
+                                      progress=lambda m: say(console, m), prompt_version=a.prompt)
             s.update({"split": split, "wall_seconds": round(time.perf_counter() - t, 1)})
             summary["runs"][name] = s
             summary_path.write_text(json.dumps(summary, indent=1), encoding="utf-8")

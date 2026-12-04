@@ -150,6 +150,50 @@ def read_snippet(rec: dict, root: Path | None = None) -> tuple[str, int, int, in
     return "\n".join(out), lo, hi, redactions
 
 
+# ---- prompt v2 (cycle 3) ------------------------------------------------------------
+# Written after the first cycle-3 run showed an agreement bias (every finding judged
+# true_positive with confidence 1.0, on dev as well as holdout). Designed from the DEV
+# answers only and frozen in docs/llm_prompt_v2.md before it was run on any split; the
+# holdout and SecurityEval are run with it exactly once.
+VERDICT_SCHEMA_V2 = {
+    "type": "object",
+    "required": ["flagged_line_role", "untrusted_input", "safe_handling", "verdict", "confidence", "cwe",
+                 "explanation", "fix"],
+    "additionalProperties": False,
+    "properties": {
+        "flagged_line_role": {"enum": ["dangerous_operation", "untrusted_input_source", "data_flow_step",
+                                       "import_or_definition", "configuration", "other"]},
+        "untrusted_input": {"enum": ["yes", "no", "unknown"]},
+        "safe_handling": {"type": "string", "maxLength": 300},
+        **VERDICT_SCHEMA["properties"],
+    },
+}
+
+SYSTEM_PROMPT_V2 = (
+    "You are a secure code reviewer checking ONE finding of a static analysis tool. Such tools raise many "
+    "false alarms, so do not assume the finding is correct: judge the FLAGGED LINE (marked '>') against the "
+    "code shown. Reply with ONE JSON object and nothing else, filling the keys in this order. "
+    "(1) flagged_line_role: what the flagged line itself does: 'dangerous_operation' (the call or setting "
+    "where harm happens), 'untrusted_input_source' (where outside data enters), 'data_flow_step' (passes that "
+    "data on), 'import_or_definition' (an import, a def line or a constant with no unsafe use on that line), "
+    "'configuration', or 'other'. "
+    "(2) untrusted_input: 'yes' if data an attacker can control (request data, function parameters, files, "
+    "environment) reaches the weakness, 'no' if only constants reach it, 'unknown'. "
+    "(3) safe_handling: the escaping, validation, parameterisation or safe API in the code that neutralises "
+    "the risk, or 'none'. "
+    "(4) verdict: 'true_positive' only if the flagged line is part of a real weakness in this code (its "
+    "dangerous operation or insecure setting, or the source or a step of an unsafe data flow); "
+    "'false_positive' if the flagged line is only an import or definition, if safe_handling neutralises the "
+    "data, or if no harm is possible; 'uncertain' if the code shown is not enough to decide. "
+    "(5) confidence between 0 and 1 (use lower values when you are unsure); cwe: the single best CWE id, "
+    "e.g. CWE-89; explanation: 2-4 sentences naming the source and sink line numbers; fix: {description, "
+    "patched_lines: replacement code for the flagged line only, at the same indentation, with real line "
+    "breaks; empty string if no fix is needed}."
+)
+
+PROMPTS = {"v1": (SYSTEM_PROMPT, VERDICT_SCHEMA), "v2": (SYSTEM_PROMPT_V2, VERDICT_SCHEMA_V2)}
+
+
 def build_prompt(rec: dict, src_root: Path | None = None) -> str:
     return build_prompt_ex(rec, src_root)[0]
 
@@ -259,22 +303,23 @@ def call_mock(rec: dict) -> tuple[str, float]:
                        "fix": {"description": "", "patched_lines": ""}}), 0.0
 
 
-def parse(text: str) -> tuple[dict | None, str]:
+def parse(text: str, schema: dict = VERDICT_SCHEMA) -> tuple[dict | None, str]:
     import jsonschema
     try:
         obj = json.loads(text)
     except json.JSONDecodeError as e:
         return None, f"invalid JSON: {e}"
-    errs = [e.message for e in jsonschema.Draft7Validator(VERDICT_SCHEMA).iter_errors(obj)]
+    errs = [e.message for e in jsonschema.Draft7Validator(schema).iter_errors(obj)]
     return (obj, "") if not errs else (None, "; ".join(errs[:3]))
 
 
 def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpoint: str = "http://127.0.0.1:11434/v1",
                model: str = "qwen2.5-coder:7b", params: dict | None = None, api_key: str | None = None,
                allow_hosted: bool = False, src_root: Path | None = None, dry_run: bool = False,
-               run_label: str = "", progress=print) -> dict:
+               run_label: str = "", progress=print, prompt_version: str = "v1") -> dict:
     """Triage every record; one JSONL line per call in `out`. Returns a small summary."""
     params = params or {"temperature": 0.0, "seed": 42}
+    SYSTEM_PROMPT, schema = PROMPTS[prompt_version]  # noqa: N806 (shadows the v1 constant on purpose)
     if backend == "openai":
         check_privacy(endpoint, records, allow_hosted, src_root)
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -303,7 +348,7 @@ def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpo
                     text, secs = "", 0.0
                     obj, err = None, f"request failed: {e}"
                 else:
-                    obj, err = parse(text)
+                    obj, err = parse(text, schema)
                 total_s += secs
                 log.write(json.dumps({
                     "ts": dt.datetime.now(dt.timezone.utc).isoformat(), "run_id": run_id, "run_label": run_label,
@@ -311,7 +356,7 @@ def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpo
                     "rules": rec.get("rules", []),
                     "backend": backend, "endpoint": endpoint if backend == "openai" else None,
                     "model": model if backend == "openai" else "mock", "model_digest": digest,
-                    "params": params, "system_prompt": SYSTEM_PROMPT, "user_prompt": user, "redactions": n_red,
+                    "params": params, "prompt_version": prompt_version, "system_prompt": SYSTEM_PROMPT, "user_prompt": user, "redactions": n_red,
                     "prompt_sha256": hashlib.sha256((SYSTEM_PROMPT + user).encode()).hexdigest(),
                     "raw_response": text, "parsed": obj, "valid": obj is not None, "error": err,
                     "latency_s": round(secs, 3)}, ensure_ascii=False) + "\n")
@@ -325,7 +370,8 @@ def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpo
             progress(f"  [{run_label} {i}/{len(records)}] {rec['file']}:{rec['line']} -> "
                      f"{obj['verdict'] if obj else 'INVALID'} ({secs:.1f}s, ~{eta / 60:.1f} min left)")
     return {"run_label": run_label, "records": len(records), "valid": valid, "invalid_attempts": invalid_attempts,
-            "model_seconds": round(total_s, 2), "redactions": redacted, "dry_run": dry_run, "log": out.name}
+            "model_seconds": round(total_s, 2), "redactions": redacted, "dry_run": dry_run, "log": out.name,
+            "prompt_version": prompt_version}
 
 
 def main() -> int:
@@ -341,6 +387,7 @@ def main() -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true", help="write the prompts that would be sent; call no model")
+    ap.add_argument("--prompt", choices=sorted(PROMPTS), default="v1")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     records = json.loads(a.findings.read_text(encoding="utf-8"))[: a.limit]
@@ -348,7 +395,8 @@ def main() -> int:
     out = a.out or ROOT / "llm_logs" / f"{run_id}-{a.findings.stem}{'-dryrun' if a.dry_run else ''}.jsonl"
     summary = run_triage(records, out, backend=a.backend, endpoint=a.endpoint, model=a.model,
                          params={"temperature": a.temperature, "seed": a.seed}, api_key=a.api_key,
-                         allow_hosted=a.allow_hosted, src_root=a.root, dry_run=a.dry_run, run_label=a.findings.stem)
+                         allow_hosted=a.allow_hosted, src_root=a.root, dry_run=a.dry_run, run_label=a.findings.stem,
+                         prompt_version=a.prompt)
     print(json.dumps(summary))
     return 0
 
