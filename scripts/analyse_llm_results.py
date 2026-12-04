@@ -381,6 +381,30 @@ def main() -> int:
         res["runs"][name]["triage"] = triage_metrics(sp, calls[name], rec[sp])
         res["runs"][name]["cwe"] = llm_cwe_agreement(sp, calls[name], rec[sp])
         res["runs"][name]["explanations_auto"] = {k: v for k, v in explanation_checks(calls[name]).items() if k != "rows"}
+    # EXPLORATORY (added after the v2 run, not pre-registered): read the verdict from any answer that is
+    # well-formed JSON with a valid 'verdict', even when another field breaks the schema (v2 answers with
+    # "fix": "" were rejected although the verdict was stated). Reported next to, never instead of, the
+    # pre-registered numbers.
+    res["lenient_exploratory"] = {}
+    for name in calls:
+        sp = res["runs"][name]["split"]
+        lc, rescued = [], 0
+        for c in calls[name]:
+            if c["parsed"] is None:
+                try:
+                    obj = json.loads(c["raw_response"])
+                except (json.JSONDecodeError, TypeError):
+                    obj = None
+                if isinstance(obj, dict) and obj.get("verdict") in ("true_positive", "false_positive", "uncertain"):
+                    c = dict(c, parsed={"verdict": obj["verdict"], "cwe": str(obj.get("cwe", "")),
+                                        "explanation": str(obj.get("explanation", ""))})
+                    rescued += 1
+            lc.append(c)
+        if rescued:
+            res["lenient_exploratory"][name] = {
+                "rescued_answers": rescued,
+                "verdicts": dict(Counter((c["parsed"] or {}).get("verdict", "invalid") for c in lc)),
+                "triage": triage_metrics(sp, lc, rec[sp])}
     st = {}
     if "holdout_t0_s42" in calls and "holdout_t0_s42_repeat" in calls:
         st["repeat_same_settings"] = compare_runs(calls["holdout_t0_s42"], calls["holdout_t0_s42_repeat"])
@@ -436,6 +460,15 @@ def main() -> int:
         p = res["patches"]
         md += ["", f"## Patches ({res['main_run']}): {p['n_true_positive_verdicts_on_tp_records']} TP verdicts, compiles "
                    f"{p['compiles']}, pass (1)-(3) {p['passes_1_to_3']}, O4 met {p['o4_met']}"]
+    if res["lenient_exploratory"]:
+        md += ["", "## EXPLORATORY lenient reading (not pre-registered)", "",
+               "| run | rescued | TP/FP/unsure | FP before -> after (flow) | FP reduction | recall loss pp |", "|---|---|---|---|---|---|"]
+        for name, r in res["lenient_exploratory"].items():
+            v = r["verdicts"]
+            t = r["triage"].get("flow") or r["triage"].get("file")
+            k = t["keep_unsure"]
+            md.append(f"| {name} | {r['rescued_answers']} | {v.get('true_positive', 0)}/{v.get('false_positive', 0)}/"
+                      f"{v.get('uncertain', 0)} | {t['fp_records']} -> {k['fp_kept']} | {k['fp_reduction']} | {k['recall_loss_pp']} |")
     if "label_opinion" in res:
         lo = res["label_opinion"]
         md += ["", f"## Label second opinion (model, not human): agreement {lo['agreement']}, kappa {lo['cohen_kappa']}, "

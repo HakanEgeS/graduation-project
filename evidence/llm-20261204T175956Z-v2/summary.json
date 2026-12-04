@@ -1,0 +1,57 @@
+{
+ "runs": {
+  "dev_v2_t0_s42": {
+   "run_label": "dev_v2_t0_s42",
+   "records": 19,
+   "valid": 17,
+   "invalid_attempts": 4,
+   "model_seconds": 73.14,
+   "redactions": 1,
+   "dry_run": false,
+   "log": "dev_v2_t0_s42.jsonl",
+   "prompt_version": "v2",
+   "split": "dev",
+   "wall_seconds": 73.2
+  },
+  "holdout_v2_t0_s42": {
+   "run_label": "holdout_v2_t0_s42",
+   "records": 28,
+   "valid": 26,
+   "invalid_attempts": 4,
+   "model_seconds": 116.32,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_v2_t0_s42.jsonl",
+   "prompt_version": "v2",
+   "split": "holdout",
+   "wall_seconds": 116.4
+  },
+  "holdout_renamed_v2_t0_s42": {
+   "run_label": "holdout_renamed_v2_t0_s42",
+   "records": 28,
+   "valid": 25,
+   "invalid_attempts": 6,
+   "model_seconds": 118.67,
+   "redactions": 0,
+   "dry_run": false,
+   "log": "holdout_renamed_v2_t0_s42.jsonl",
+   "prompt_version": "v2",
+   "split": "holdout_renamed",
+   "wall_seconds": 118.7
+  },
+  "securityeval_v2_t0_s42": {
+   "run_label": "securityeval_v2_t0_s42",
+   "records": 129,
+   "valid": 112,
+   "invalid_attempts": 34,
+   "model_seconds": 534.78,
+   "redactions": 2,
+   "dry_run": false,
+   "log": "securityeval_v2_t0_s42.jsonl",
+   "prompt_version": "v2",
+   "split": "securityeval",
+   "wall_seconds": 534.9
+  }
+ },
+ "finished_utc": "2026-12-04T18:14:02.376930+00:00"
+}
