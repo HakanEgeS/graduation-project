@@ -7,3 +7,5 @@ datasets/securityeval/cases/
 datasets/securityeval/_clone/
 evidence/*/work/
 review/label_review_key.csv
+llm_logs/
+demo-*.jsonl
