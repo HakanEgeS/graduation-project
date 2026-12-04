@@ -12,6 +12,8 @@ Definitions (docs/llm_protocol.md):
 * Filter policy KEEP-UNSURE (primary): drop records the model calls false_positive; keep
   true_positive and uncertain; an invalid answer keeps the record (fail-safe).
   Policy STRICT: keep only true_positive.
+  Baseline IMPORT_FILTER (no LLM): drop records whose only rules are Bandit import warnings;
+  and the combination of KEEP-UNSURE with that filter.
 * O3 target: >= 50 % fewer false-positive records and <= 5 pp loss of case recall.
 """
 from __future__ import annotations
@@ -59,7 +61,19 @@ def fl(rec_or_call: dict) -> tuple[str, int]:
     return f["file"], f["line"]
 
 
-def keep(verdict: str | None, policy: str) -> bool:
+IMPORT_ONLY = re.compile(r"bandit:B4(0\d|1[0-5])$")
+
+
+def import_only(rec: dict) -> bool:
+    """Record whose only rules are Bandit import warnings (exploratory baseline, docs/root_cause_analysis.md)."""
+    return all(IMPORT_ONLY.match(r) for r in rec.get("rules", []))
+
+
+def keep(verdict: str | None, policy: str, rec: dict | None = None) -> bool:
+    if policy == "import_filter":          # non-LLM baseline the LLM has to beat
+        return not import_only(rec)
+    if policy == "keep_unsure_plus_import_filter":
+        return verdict != "false_positive" and not import_only(rec)
     if policy == "strict":
         return verdict == "true_positive"
     return verdict != "false_positive"
@@ -80,9 +94,9 @@ def triage_metrics(split: str, calls: list[dict], records: list[dict]) -> dict:
         # confusion of the verdicts against the record truth
         conf = Counter((t["truth"], verdict.get(key_of(t)) or "invalid") for t in truth)
         res["verdict_by_truth"] = {f"{a}|{b}": n for (a, b), n in sorted(conf.items())}
-        for policy in ("keep_unsure", "strict"):
+        for policy in ("keep_unsure", "strict", "import_filter", "keep_unsure_plus_import_filter"):
             # keep_unsure: invalid answers keep the record; strict: only true_positive is kept
-            kept = [r for r in records if keep(verdict.get(key_of(r)), policy)]
+            kept = [r for r in records if keep(verdict.get(key_of(r)), policy, r)]
             after = evaluate(kept, labels)
             tk = record_truth(kept, labels)
             fp_after = sum(t["truth"] in ("off", "safe") for t in tk)
