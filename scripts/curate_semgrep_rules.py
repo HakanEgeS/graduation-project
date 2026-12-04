@@ -8,6 +8,8 @@ Procedure (documented in docs/semgrep_rule_curation.md):
   3. Keep rules whose ID repeats in another file, renamed <id>__<path-slug> (the
      rule file's folder path relative to the rules root) so no rule is lost; the
      script fails if any ID is still not unique.
+  3b. Add the rules listed in rules/curation_additions.csv (security-relevant rules without a
+     CWE, found by the manual review of non-CWE findings), with the CWE assigned there.
   4. Write all kept rules into ONE config file and a manifest CSV listing
      rule id, source file, CWE(s), subcategory and confidence.
 The rule texts stay under the Semgrep Rules License and are therefore NOT
@@ -64,6 +66,18 @@ def main() -> None:
             manifest.append([rule["id"], f.relative_to(a.rules_dir).as_posix(),
                              "; ".join(str(c).split(":")[0] for c in cwes),
                              "; ".join(meta.get("subcategory", []) or []), meta.get("confidence", "")])
+    adds = Path(__file__).resolve().parent.parent / "rules" / "curation_additions.csv"
+    if adds.exists():
+        for a_ in csv.DictReader(adds.open(newline="")):
+            doc = yaml.safe_load((a.rules_dir / a_["source_file"]).read_text())
+            for rule in doc["rules"]:
+                if rule["id"] == a_["rule_id"]:
+                    meta = dict(rule.get("metadata") or {})
+                    meta.update({"cwe": [a_["assigned_cwe"]], "category": "security",
+                                 "added_by_review": a_["reason"]})
+                    kept.append(dict(rule, metadata=meta))
+                    manifest.append([rule["id"], a_["source_file"], a_["assigned_cwe"], "manual-addition", ""])
+                    stats["manual_additions"] = stats.get("manual_additions", 0) + 1
     ids = [r["id"] for r in kept]
     assert len(ids) == len(set(ids)), "duplicate rule IDs after renaming"
     a.out.parent.mkdir(parents=True, exist_ok=True)

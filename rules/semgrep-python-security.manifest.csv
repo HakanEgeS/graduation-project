@@ -240,6 +240,7 @@ tainted-sql-string__flask-security-injection,flask/security/injection/tainted-sq
 tainted-url-host,django/security/injection/tainted-url-host.yaml,CWE-918,audit,LOW
 tainted-url-host__flask-security-injection,flask/security/injection/tainted-url-host.yaml,CWE-918,vuln,MEDIUM
 telnetlib,lang/security/audit/telnetlib.yaml,CWE-319,audit,LOW
+tempfile-insecure,lang/correctness/tempfile/mktemp.yaml,CWE-377,manual-addition,
 twiml-injection,twilio/security/twiml-injection.yaml,CWE-91,vuln,MEDIUM
 unescaped-template-extension,flask/security/unescaped-template-extension.yaml,CWE-79,audit,LOW
 unvalidated-password,django/security/audit/unvalidated-password.yaml,CWE-521,audit,LOW

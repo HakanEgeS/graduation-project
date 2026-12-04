@@ -21,6 +21,30 @@ class Finding:
     severity: str
     cwes: list[str] = field(default_factory=list)
     message: str = ""
+    cwes_original: list[str] | None = None   # set when a CWE correction was applied
+
+
+CORRECTIONS_FILE = Path(__file__).resolve().parent.parent / "rules" / "cwe_corrections.csv"
+
+
+def load_corrections(path: Path = CORRECTIONS_FILE) -> dict[tuple[str, str, str], str]:
+    import csv
+    if not path.exists():
+        return {}
+    return {(r["tool"], r["rule_id"], r["original_cwe"]): r["corrected_cwe"]
+            for r in csv.DictReader(path.open(newline=""))}
+
+
+def apply_corrections(findings: list[Finding], table: dict) -> int:
+    """Replace a tool's CWE by the corrected one when (tool, rule, CWE) is in the table.
+    The original CWEs are kept in cwes_original. Returns the number of findings changed."""
+    n = 0
+    for f in findings:
+        new = [table.get((f.tool, f.rule_id, c), c) for c in f.cwes]
+        if new != f.cwes:
+            f.cwes_original, f.cwes = list(f.cwes), sorted(set(new))
+            n += 1
+    return n
 
 
 @dataclass

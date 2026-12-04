@@ -85,3 +85,19 @@ def test_curated_rule_ids_are_unique():
     from collections import Counter
     rows = list(csv.DictReader((ROOT / "rules/semgrep-python-security.manifest.csv").open()))
     assert max(Counter(r["rule_id"] for r in rows).values()) == 1
+
+
+def test_cwe_corrections_replace_and_keep_original():
+    from vulnreview.adapters import apply_corrections, load_corrections
+    f = F("bandit", 2, ["CWE-78"])
+    f.rule_id = "B307"
+    assert apply_corrections([f], load_corrections()) == 1
+    assert f.cwes == ["CWE-95"] and f.cwes_original == ["CWE-78"]
+
+
+def test_flow_labels_contain_sink_lines():
+    import csv
+    for p in ("bench/dev/labels_dev.csv", "bench/holdout/labels_holdout.csv"):
+        for r in csv.DictReader((ROOT / p).open()):
+            if r["label"] == "vulnerable":
+                assert set(r["sink_lines"].split(";")) <= set(r["flow_lines"].split(";"))

@@ -30,10 +30,15 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float, float]:
     return (round(p, 3), round(max(0.0, c - h), 3), round(min(1.0, c + h), 3))
 
 
-def load_labels(path: Path) -> list[dict]:
+def load_labels(path: Path, mode: str = "sink") -> list[dict]:
+    """mode 'sink': a record must lie on a labelled sink line (cycle 2).
+    mode 'flow': a record may lie on any labelled flow line, source to sink (cycle 3)."""
     rows = list(csv.DictReader(path.open(newline="")))
     for r in rows:
-        r["lines"] = {int(x) for x in r.get("sink_lines", "").split(";") if x.strip()}
+        sink = {int(x) for x in r.get("sink_lines", "").split(";") if x.strip()}
+        flow = {int(x) for x in (r.get("flow_lines") or "").split(";") if x.strip()}
+        r["lines"] = sink | flow if mode == "flow" else sink
+        r["mode"] = mode
         r["cwe"] = cwelib.norm(r.get("cwe")) if r.get("cwe") not in (None, "", "-") else None
     return rows
 
@@ -86,7 +91,7 @@ def evaluate(records: list[dict], labels: list[dict]) -> dict:
         by_pattern[pat] = {"n": len(cs), "detected": sum(c["detected"] for c in cs),
                            "recall": wilson(sum(c["detected"] for c in cs), len(cs))}
     return {
-        "level": "line" if line_level else "file",
+        "level": ("flow" if labels and labels[0].get("mode") == "flow" else "line") if line_level else "file",
         "n_vulnerable": n, "n_safe": len(safe),
         "recall": wilson(detected_line, n),
         "cwe_exact_recall": wilson(agree["exact"], n),
@@ -102,3 +107,23 @@ def evaluate(records: list[dict], labels: list[dict]) -> dict:
         "by_pattern": by_pattern,
         "per_case": per_case,
     }
+
+
+def record_truth(records: list[dict], labels: list[dict]) -> list[dict]:
+    """Ground truth per merged record: 'tp' (on a labelled line of a vulnerable case),
+    'off' (other line of a vulnerable file), 'safe' (in a safe file) or 'unlabelled'.
+    For file-level labels (no lines) every record in a vulnerable file counts as 'tp'."""
+    by_path = {l["path"]: l for l in labels}
+    out = []
+    for r in records:
+        l = by_path.get(r["file"])
+        if l is None:
+            t = "unlabelled"
+        elif l["label"] == "safe":
+            t = "safe"
+        elif not l["lines"] or r["line"] in l["lines"]:
+            t = "tp"
+        else:
+            t = "off"
+        out.append({**r, "truth": t, "case": l["case_id"] if l else None})
+    return out

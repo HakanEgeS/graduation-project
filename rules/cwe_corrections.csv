@@ -1,0 +1,10 @@
+tool,rule_id,original_cwe,corrected_cwe,reason
+semgrep,tainted-sql-string__flask-security-injection,CWE-704,CWE-89,"Rule detects SQL built from request data; CWE-704 (incorrect type conversion) is unrelated. Same rule elsewhere in the repository is tagged CWE-89."
+semgrep,tainted-sql-string__django-security-injection,CWE-915,CWE-89,"Rule detects SQL built from request data; CWE-915 (mass assignment) is unrelated."
+bandit,B307,CWE-78,CWE-95,"B307 flags eval(); MITRE CWE-95 is 'Eval Injection'; CWE-78 is OS command injection."
+bandit,B102,CWE-78,CWE-95,"B102 flags exec(); dynamically evaluated code is CWE-95, not an OS command."
+bandit,B506,CWE-20,CWE-502,"B506 flags yaml.load with an unsafe loader, i.e. deserialization of untrusted data (CWE-502)."
+bandit,B314,CWE-20,CWE-611,"B314 flags xml.etree parsing of untrusted XML, the XXE / entity-expansion risk (CWE-611)."
+bandit,B317,CWE-20,CWE-611,"B317 flags xml.sax parsing of untrusted XML (CWE-611)."
+bandit,B405,CWE-20,CWE-611,"B405 flags importing xml.etree for untrusted XML (CWE-611)."
+bandit,B406,CWE-20,CWE-611,"B406 flags importing xml.sax for untrusted XML (CWE-611)."

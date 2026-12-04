@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import copy
 import json
 import os
 import platform
@@ -44,6 +45,9 @@ SPLITS = {
     "holdout": (ROOT / "bench/holdout", ROOT / "bench/holdout/labels_holdout.csv", "holdout"),
     "securityeval": (ROOT / "datasets/securityeval/cases", ROOT / "datasets/securityeval/labels_securityeval.csv",
                      "securityeval"),
+    # cycle 3: holdout with identifiers renamed (scripts/make_renamed_variants.py), for LLM stability tests
+    "holdout_renamed": (ROOT / "bench/holdout_renamed", ROOT / "bench/holdout_renamed/labels_holdout_renamed.csv",
+                        "holdout_renamed"),
 }
 PRIMARY = ("bandit", "semgrep", "codeql")
 
@@ -80,7 +84,10 @@ def main() -> int:
     ap.add_argument("--codeql", help="path to the codeql executable (omit to skip CodeQL)")
     ap.add_argument("--repeat", type=int, default=5, help="timed repetitions per engine and split")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--no-cwe-corrections", action="store_true",
+                    help="do not apply rules/cwe_corrections.csv (corrections are applied by default)")
     a = ap.parse_args()
+    corrections = {} if a.no_cwe_corrections else ad.load_corrections()
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = a.out or ROOT / "evidence" / run_id
@@ -106,6 +113,7 @@ def main() -> int:
         "semgrep_rules_commit": sh(["git", "-C", str(a.semgrep_full), "rev-parse", "HEAD"]) if a.semgrep_full else "see rules manifest",
         "codeql": sh([a.codeql, "version", "--format=terse"]) if a.codeql else "not run",
         "codeql_suite": ad.CODEQL_SUITE if a.codeql else "-",
+        "cwe_corrections": f"{len(corrections)} rules from rules/cwe_corrections.csv" if corrections else "off",
     }
     (out / "env.txt").write_text("\n".join(f"{k}: {v}" for k, v in env.items()) + "\n")
     log(f"vulnreview {__version__} run {run_id}")
@@ -132,11 +140,12 @@ def main() -> int:
         timing["startup"][name] = stats(xs)
         log(f"startup {name:13s} mean {timing['startup'][name]['mean']:.2f}s sd {timing['startup'][name]['sd']:.2f}")
 
-    all_metrics = {}
+    all_metrics, flow_metrics, corr_effect = {}, {}, {}
     sarif_errors = {}
     for split in a.splits:
         target, labels_path, prefix = SPLITS[split]
         labels = load_labels(labels_path)
+        labels_flow = load_labels(labels_path, mode="flow")
         log(f"\n=== split: {split}  ({len(labels)} labelled cases)  target={target.relative_to(ROOT)}")
         per_engine, timing["splits"][split] = {}, {}
         for name, fn in engines.items():
@@ -154,20 +163,34 @@ def main() -> int:
             t["scan_only_mean"] = round(max(0.0, t["mean"] - st), 3)
             timing["splits"][split][name] = t
             mapped, unmapped = split_unmapped(first.findings)
-            per_engine[name] = (mapped, unmapped)
+            original = copy.deepcopy(mapped)
+            n_corr = ad.apply_corrections(mapped, corrections)
+            per_engine[name] = (mapped, unmapped, original, n_corr)
             (res / f"findings-{split}-{name}.json").write_text(json.dumps([asdict(f) for f in mapped], indent=1))
             (res / f"unmapped-{split}-{name}.json").write_text(json.dumps([asdict(f) for f in unmapped], indent=1))
-            log(f"{name:13s} {len(first.findings):4d} raw, {len(unmapped):3d} without CWE | "
+            log(f"{name:13s} {len(first.findings):4d} raw, {len(unmapped):3d} without CWE, {n_corr:3d} CWE-corrected | "
                 f"total {t['mean']:.2f}±{t['sd']:.2f}s (n={t['n']}), scan-only ≈{t['scan_only_mean']:.2f}s, "
                 f"deterministic={t['deterministic']}")
 
-        metrics = {}
-        for name, (mapped, _) in per_engine.items():
+        metrics, fmetrics = {}, {}
+        for name, (mapped, *_rest) in per_engine.items():
             metrics[name] = evaluate(merge(mapped), labels)
-        union_findings = [f for n, (m, _) in per_engine.items() if n in PRIMARY for f in m]
+            fmetrics[name] = evaluate(merge(mapped), labels_flow)
+        union_findings = [f for n, (m, *_r) in per_engine.items() if n in PRIMARY for f in m]
+        union_original = [f for n, (_m, _u, o, _c) in per_engine.items() if n in PRIMARY for f in o]
         merged = merge(union_findings)
         union_name = "union(" + "+".join(n for n in per_engine if n in PRIMARY) + ")"
         metrics[union_name] = evaluate(merged, labels)
+        fmetrics[union_name] = evaluate(merged, labels_flow)
+        flow_metrics[split] = fmetrics
+        if corrections:
+            before = evaluate(merge(union_original), labels_flow)
+            corr_effect[split] = {"without_corrections": {k: before[k] for k in ("cwe_agreement", "cwe_exact_recall", "recall")},
+                                  "with_corrections": {k: fmetrics[union_name][k] for k in ("cwe_agreement", "cwe_exact_recall", "recall")},
+                                  "findings_corrected": {n: v[3] for n, v in per_engine.items()},
+                                  "per_engine": {n: {"before": evaluate(merge(v[2]), labels_flow)["cwe_agreement"],
+                                                     "after": fmetrics[n]["cwe_agreement"]}
+                                                 for n, v in per_engine.items() if v[3]}}
         (res / f"merged-{split}.json").write_text(json.dumps(merged, indent=1))
         doc = to_sarif(merged, __version__, {k: env.get(k if k != "semgrep_full" else "semgrep", "") for k in per_engine})
         (res / f"merged-{split}.sarif").write_text(json.dumps(doc, indent=1))
@@ -185,8 +208,24 @@ def main() -> int:
                 f"{str(m['records_off_target'] if m['records_off_target'] is not None else '-'):>4s} "
                 f"{m['safe_files_flagged']:>3d}/{m['n_safe']}")
         log(f"SARIF 2.1.0 schema validation ({split}): {'PASS' if not errs else f'{len(errs)} errors'}")
+        log("Flow-level (record on any labelled flow line):")
+        for name, m in fmetrics.items():
+            r = m["recall"]
+            prec = m["record_precision"][0] if m["record_precision"] else float("nan")
+            ag = m["cwe_agreement"]
+            log(f"  {name:26s} recall {r[0]:.3f} [{r[1]:.2f}-{r[2]:.2f}]  CWE E/R/I/M {ag['exact']}/{ag['related']}/"
+                f"{ag['incorrect']}/{ag['missed']}  record precision {prec:.3f}")
+        if corrections:
+            b, w = corr_effect[split]["without_corrections"]["cwe_agreement"], corr_effect[split]["with_corrections"]["cwe_agreement"]
+            log(f"CWE corrections (union, flow level): exact {b['exact']} -> {w['exact']}, related {b['related']} -> "
+                f"{w['related']}, incorrect {b['incorrect']} -> {w['incorrect']}")
+            for n, e in corr_effect[split]["per_engine"].items():
+                log(f"  {n:13s} exact {e['before']['exact']} -> {e['after']['exact']}, related {e['before']['related']} -> "
+                    f"{e['after']['related']}, incorrect {e['before']['incorrect']} -> {e['after']['incorrect']}")
 
     (res / "metrics.json").write_text(json.dumps(all_metrics, indent=1))
+    (res / "metrics_flow.json").write_text(json.dumps(flow_metrics, indent=1))
+    (res / "cwe_corrections_effect.json").write_text(json.dumps(corr_effect, indent=1))
     (res / "timing.json").write_text(json.dumps(timing, indent=1))
     (res / "sarif_validation.json").write_text(json.dumps(sarif_errors, indent=1))
     cmdlog.close()

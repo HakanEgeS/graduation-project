@@ -1,0 +1,2 @@
+source_file,rule_id,assigned_cwe,reason
+lang/correctness/tempfile/mktemp.yaml,tempfile-insecure,CWE-377,"Category is 'correctness' and the rule has no CWE, but the manual review of non-CWE findings (docs/non_cwe_findings.md) found all 3 of its findings to be genuine insecure-temporary-file weaknesses (CWE-377)."
