@@ -32,7 +32,6 @@ import shutil
 import subprocess
 import sys
 import time
-import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -85,8 +84,8 @@ def preflight(a, log) -> dict:
         fail("Package 'jsonschema' is missing. Run:  python -m pip install jsonschema")
     base = a.endpoint.split("/v1")[0]
     try:
-        with urllib.request.urlopen(f"{base}/api/tags", timeout=10) as r:
-            models = [m.get("name") for m in json.load(r).get("models", [])]
+        from vulnreview.llm_triage import _get
+        models = [m.get("name") for m in _get(f"{base}/api/tags", timeout=10).get("models", [])]
     except Exception as e:  # noqa: BLE001
         fail(f"Ollama is not reachable at {base} ({e}). Start the Ollama app (or run 'ollama serve') and retry.")
     if a.model not in models and f"{a.model}:latest" not in models:
@@ -144,7 +143,7 @@ def main() -> int:
         pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="qwen2.5-coder:7b")
-    ap.add_argument("--endpoint", default="http://localhost:11434/v1")
+    ap.add_argument("--endpoint", default="http://127.0.0.1:11434/v1")
     ap.add_argument("--quick", action="store_true", help="2 findings per run, to test the set-up")
     ap.add_argument("--resume", type=Path, help="evidence/llm-<id> folder of an interrupted run")
     ap.add_argument("--skip-securityeval", action="store_true")

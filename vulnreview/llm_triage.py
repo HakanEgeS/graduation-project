@@ -186,10 +186,18 @@ def check_privacy(endpoint: str, records: list[dict], allow_hosted: bool, src_ro
         raise SystemExit(f"Refusing to send non-public code to {host}: {private[:3]} ...")
 
 
+def _open(req, timeout: float):
+    """Local endpoints bypass any system proxy (Windows may route even localhost through one)."""
+    host = urlparse(req.full_url).hostname or ""
+    if host in ("localhost", "127.0.0.1", "::1"):
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
+
+
 def _get(url: str, data: dict | None = None, timeout: float = 5):
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with _open(req, timeout) as r:
         return json.load(r)
 
 
@@ -239,7 +247,7 @@ def call_openai_compatible(endpoint: str, model: str, system: str, user: str, pa
                                  headers={"Content-Type": "application/json",
                                           **({"Authorization": f"Bearer {api_key}"} if api_key else {})})
     t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=600) as r:
+    with _open(req, 600) as r:
         data = json.load(r)
     return data["choices"][0]["message"]["content"], time.perf_counter() - t0
 
@@ -261,7 +269,7 @@ def parse(text: str) -> tuple[dict | None, str]:
     return (obj, "") if not errs else (None, "; ".join(errs[:3]))
 
 
-def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpoint: str = "http://localhost:11434/v1",
+def run_triage(records: list[dict], out: Path, *, backend: str = "openai", endpoint: str = "http://127.0.0.1:11434/v1",
                model: str = "qwen2.5-coder:7b", params: dict | None = None, api_key: str | None = None,
                allow_hosted: bool = False, src_root: Path | None = None, dry_run: bool = False,
                run_label: str = "", progress=print) -> dict:
@@ -325,7 +333,7 @@ def main() -> int:
     ap.add_argument("--findings", type=Path, required=True, help="merged-<split>.json from an evidence run")
     ap.add_argument("--root", type=Path, help="folder the finding paths are relative to (default: by split prefix)")
     ap.add_argument("--backend", choices=["openai", "mock"], default="openai")
-    ap.add_argument("--endpoint", default="http://localhost:11434/v1")
+    ap.add_argument("--endpoint", default="http://127.0.0.1:11434/v1")
     ap.add_argument("--model", default="qwen2.5-coder:7b")
     ap.add_argument("--api-key")
     ap.add_argument("--allow-hosted", action="store_true")

@@ -18,5 +18,5 @@ The 7B model in Ollama's default 4-bit quantisation (~4.7 GB) fits entirely in t
 The analysis (`python scripts/analyse_llm_results.py evidence/llm-<date>`) is run afterwards in the
 Linux environment that also has Bandit, Semgrep and CodeQL, because the patch check re-scans patched files.
 
-No code leaves the PC: the endpoint is `localhost`, and the privacy guard refuses any non-local endpoint
+No code leaves the PC: the endpoint is `127.0.0.1` (localhost), and the privacy guard refuses any non-local endpoint
 unless `--allow-hosted` is given for public/synthetic code.
