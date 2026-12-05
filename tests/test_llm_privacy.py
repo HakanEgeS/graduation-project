@@ -82,3 +82,14 @@ def test_label_opinion_prompt_is_blind():
     for c in lo.cases():
         p, _ = lo.prompt(c)
         assert "vuln" not in p.split("\n")[0] and c["case_id"] not in p and c["file"] not in p
+
+
+def test_secrets_quoted_in_tool_messages_are_redacted():
+    rec = dict(REC, messages=["[bandit] Possible hardcoded password: 'SuperSecret123!'"])
+    prompt, n = lt.build_prompt_ex(rec)
+    assert "SuperSecret123!" not in prompt and n >= 1
+
+
+def test_secret_in_comparison_is_redacted():
+    line, n = lt.redact('    if password == "myPa55word":')
+    assert n == 1 and "myPa55word" not in line

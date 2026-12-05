@@ -92,7 +92,7 @@ def resolve_source(file: str, root: Path | None = None) -> Path:
 # ---- secret redaction ------------------------------------------------------------
 _SECRET_NAME = re.compile(r"(pass(word|wd)?|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|credential|auth)",
                           re.I)
-_ASSIGN = re.compile(r"""(?P<name>[A-Za-z_][\w.\[\]'"]*)\s*(?P<op>=|:)\s*(?P<q>[rbuRBU]?['"])(?P<val>[^'"\n]{1,})(?P=q)""")
+_ASSIGN = re.compile(r"""(?P<name>[A-Za-z_][\w.\[\]'"]*)\s*(?P<op>==|!=|=|:)\s*(?P<q>[rbuRBU]?['"])(?P<val>[^'"\n]{1,})(?P=q)""")
 _TOKEN_FORMATS = re.compile(r"(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[abp]-[A-Za-z0-9-]{10,}|"
                             r"-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 _LITERAL = re.compile(r"""(['"])([^'"\n]{20,})\1""")
@@ -200,11 +200,18 @@ def build_prompt(rec: dict, src_root: Path | None = None) -> str:
 
 def build_prompt_ex(rec: dict, src_root: Path | None = None) -> tuple[str, int]:
     snippet, lo, hi, redactions = read_snippet(rec, src_root)
+    # [C3 fix, 05.12.2026] tool messages can quote the code (Bandit B105-B107 quote the password
+    # literal), so they are redacted too; before this fix only the code lines were.
+    messages = []
+    for msg in rec["messages"]:
+        text, k = redact(msg)
+        messages.append(text)
+        redactions += k
     return (
         f"File: {rec['file']}\nFlagged line: {rec['line']}\n"
         f"Reported by: {', '.join(rec['tools'])}\nRules: {', '.join(rec['rules'])}\n"
         f"Candidate CWEs from the tools: {', '.join(rec['cwes']) or 'none'}\n"
-        f"Tool messages:\n- " + "\n- ".join(rec["messages"]) + "\n\n"
+        f"Tool messages:\n- " + "\n- ".join(messages) + "\n\n"
         f"Code (lines {lo}-{hi}, '>' marks the flagged line):\n{snippet}\n"
     ), redactions
 
