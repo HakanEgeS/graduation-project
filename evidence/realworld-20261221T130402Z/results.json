@@ -1,0 +1,135 @@
+[
+ {
+  "cve": "CVE-2022-22817",
+  "project": "Pillow",
+  "repo": "https://github.com/python-pillow/Pillow",
+  "fix": "8531b01d6cdf0b70f256f93092caa2a5d91afc11",
+  "cwe": "CWE-94 (NVD: CWE-74)",
+  "summary": "ImageMath.eval evaluates arbitrary expressions with full builtins",
+  "vulnerable_commit": "1efb1d9fabd1dfdbf7982035eca0dae7306abef1",
+  "folders_scanned": [
+   "src/PIL"
+  ],
+  "py_files_scanned": 92,
+  "fix_lines": {
+   "src/PIL/ImageMath.py": [
+    249
+   ]
+  },
+  "detected": false,
+  "hits": [],
+  "records_total": 44,
+  "records_in_fixed_files": 0,
+  "unmapped_findings": 0,
+  "engine_runs": {
+   "bandit:PIL": {
+    "findings": 48,
+    "seconds": 1.35
+   },
+   "semgrep:PIL": {
+    "findings": 10,
+    "seconds": 10.73
+   },
+   "codeql:PIL": {
+    "findings": 0,
+    "seconds": 27.71
+   }
+  }
+ },
+ {
+  "cve": "CVE-2022-0845",
+  "project": "pytorch-lightning",
+  "repo": "https://github.com/Lightning-AI/pytorch-lightning",
+  "fix": "8b7a12c52e52a06408e9231647839ddb4665e8ae",
+  "cwe": "CWE-94",
+  "summary": "environment-variable defaults parsed with eval in the argparse utilities",
+  "vulnerable_commit": "91052dc6d54c0a9292704440bc6bc1892f8dd4b2",
+  "folders_scanned": [
+   "pytorch_lightning/utilities"
+  ],
+  "py_files_scanned": 33,
+  "fix_lines": {
+   "pytorch_lightning/utilities/argparse.py": [
+    124
+   ]
+  },
+  "detected": true,
+  "hits": [
+   {
+    "file": "pytorch_lightning/utilities/argparse.py",
+    "line": 124,
+    "cwes": [
+     "CWE-95"
+    ],
+    "tools": [
+     "bandit",
+     "semgrep"
+    ],
+    "rules": [
+     "bandit:B307",
+     "semgrep:eval-detected"
+    ],
+    "severity": "MEDIUM",
+    "messages": [
+     "[bandit] Use of possibly insecure function - consider using safer ast.literal_eval.",
+     "[semgrep] Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evalu"
+    ]
+   }
+  ],
+  "records_total": 31,
+  "records_in_fixed_files": 2,
+  "unmapped_findings": 0,
+  "engine_runs": {
+   "bandit:utilities": {
+    "findings": 27,
+    "seconds": 0.37
+   },
+   "semgrep:utilities": {
+    "findings": 6,
+    "seconds": 5.85
+   },
+   "codeql:utilities": {
+    "findings": 0,
+    "seconds": 23.41
+   }
+  }
+ },
+ {
+  "cve": "CVE-2023-0297",
+  "project": "pyLoad",
+  "repo": "https://github.com/pyload/pyload",
+  "fix": "7d73ba7919e594d783b3411d7ddb87885aea782d",
+  "cwe": "CWE-94",
+  "summary": "pre-auth code injection: request parameter 'jk' passed to js2py eval_js (Click'n'Load)",
+  "vulnerable_commit": "6aa71cd99a6f510de7137d17ec99f930916704c0",
+  "folders_scanned": [
+   "src/pyload/core/utils"
+  ],
+  "py_files_scanned": 25,
+  "fix_lines": {
+   "src/pyload/core/utils/misc.py": [
+    4,
+    9
+   ]
+  },
+  "detected": false,
+  "hits": [],
+  "records_total": 5,
+  "records_in_fixed_files": 1,
+  "unmapped_findings": 0,
+  "engine_runs": {
+   "bandit:utils": {
+    "findings": 5,
+    "seconds": 0.23
+   },
+   "semgrep:utils": {
+    "findings": 1,
+    "seconds": 4.44
+   },
+   "codeql:utils": {
+    "findings": 0,
+    "seconds": 19.0
+   }
+  }
+ }
+]
