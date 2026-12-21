@@ -79,7 +79,7 @@ jobs:
         run: curl -sSL "$CODEQL_BUNDLE" | tar xz -C ..
       - name: Scan
         run: python -m vulnreview.scan ${{ matrix.targets }} --codeql ../codeql/codeql --out scan-out
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: scan-out/merged.sarif
           category: vulnreview-${{ matrix.name }}
