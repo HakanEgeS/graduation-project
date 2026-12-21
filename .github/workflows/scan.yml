@@ -1,0 +1,127 @@
+# vulnreview CI (cycle 4, objective O6)
+#  - test:     unit tests and patch behaviour checks
+#  - scan:     Bandit + Semgrep (curated, pinned) + CodeQL 2.27.4 on the project's own code and on the
+#              holdout2 demo set; merged SARIF 2.1.0 uploaded to GitHub code scanning; summary in the run page
+#  - llm-live: started by hand (Actions -> vulnreview -> Run workflow): installs Ollama on the runner,
+#              pulls the model and triages findings LIVE on the runner CPU (no GPU, no hosted API)
+name: vulnreview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      llm_live:
+        description: "Run the live LLM triage job"
+        type: boolean
+        default: true
+      model:
+        description: "Ollama model"
+        default: "qwen2.5-coder:7b"
+      findings:
+        description: "Number of holdout2 findings to triage live"
+        default: "6"
+
+permissions:
+  contents: read
+
+env:
+  SEMGREP_RULES_COMMIT: 16b9e6d
+  CODEQL_BUNDLE: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-linux64.tar.gz
+  SEMGREP_ENABLE_VERSION_CHECK: "0"
+  SEMGREP_SEND_METRICS: "off"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-lock.txt -r requirements-ci.txt
+      - run: python -m pytest -q
+
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: own-code
+            targets: vulnreview scripts
+          - name: holdout2-demo
+            targets: bench/holdout2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-lock.txt
+      - name: Semgrep rules (pinned) and curated rule set
+        run: |
+          git clone -q https://github.com/semgrep/semgrep-rules.git ../semgrep-rules
+          git -C ../semgrep-rules checkout -q "$SEMGREP_RULES_COMMIT"
+          python scripts/curate_semgrep_rules.py ../semgrep-rules/python
+      - name: CodeQL CLI bundle 2.27.4
+        uses: actions/cache@v4
+        id: codeql-cache
+        with:
+          path: ../codeql
+          key: codeql-bundle-2.27.4
+      - if: steps.codeql-cache.outputs.cache-hit != 'true'
+        run: curl -sSL "$CODEQL_BUNDLE" | tar xz -C ..
+      - name: Scan
+        run: python -m vulnreview.scan ${{ matrix.targets }} --codeql ../codeql/codeql --out scan-out
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: scan-out/merged.sarif
+          category: vulnreview-${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-${{ matrix.name }}
+          path: scan-out/
+
+  llm-live:
+    if: github.event_name == 'workflow_dispatch' && inputs.llm_live
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-lock.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: scan-holdout2-demo
+          path: scan-out
+      - name: Install Ollama and pull the model
+        env:
+          MODEL: ${{ inputs.model }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &) ; sleep 5
+          ollama --version
+          ollama pull "$MODEL"
+          lscpu | grep -E "Model name|^CPU\(s\)"; free -g | head -2
+      - name: Live LLM triage on the runner CPU (prompt v3)
+        env:
+          MODEL: ${{ inputs.model }}
+          N_FINDINGS: ${{ inputs.findings }}
+        run: python scripts/ci_llm_live.py scan-out/merged.json --model "$MODEL" --limit "$N_FINDINGS" --out llm-live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-live-log
+          path: |
+            llm-live/
+            ollama.log

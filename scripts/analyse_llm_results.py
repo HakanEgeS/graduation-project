@@ -33,10 +33,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from vulnreview import cwe as cwelib  # noqa: E402
 from vulnreview.evaluate import evaluate, load_labels, record_truth, wilson  # noqa: E402
-from vulnreview.llm_triage import resolve_source  # noqa: E402
+from vulnreview.llm_triage import patch_of, resolve_source  # noqa: E402
 
 LABELS = {"dev": ROOT / "bench/dev/labels_dev.csv", "holdout": ROOT / "bench/holdout/labels_holdout.csv",
           "holdout_renamed": ROOT / "bench/holdout_renamed/labels_holdout_renamed.csv",
+          "holdout2": ROOT / "bench/holdout2/labels_holdout2.csv",
           "securityeval": ROOT / "datasets/securityeval/labels_securityeval.csv"}
 
 
@@ -200,14 +201,27 @@ def explanation_checks(calls: list[dict]) -> dict:
     return {"n": len(rows), "rates": agg, "rows": rows}
 
 
-def apply_patch(src: Path, line: int, patched: str) -> str:
+def apply_patch(src: Path, line: int, patched: str, new_imports: str = "") -> str:
+    """Replace the flagged line by the patch (re-indented to the flagged line); prompt v3 import lines
+    (new_imports) are inserted at the top of the file."""
     lines = src.read_text(encoding="utf-8").splitlines()
     indent = re.match(r"\s*", lines[line - 1]).group(0)
     new = patched.strip("\n").splitlines()
     if new:
         base = min((len(l) - len(l.lstrip()) for l in new if l.strip()), default=0)
         new = [indent + l[base:] if l.strip() else "" for l in new]
-    return "\n".join(lines[: line - 1] + new + lines[line:]) + "\n"
+    imports = [l.strip() for l in new_imports.splitlines() if l.strip()]
+    return "\n".join(imports + lines[: line - 1] + new + lines[line:]) + "\n"
+
+
+def behaviour(case: str, path: Path) -> dict:
+    """Patch check step (4), cycle 4: tests/behaviour/run_case.py in its own process (holdout2 only)."""
+    r = subprocess.run([sys.executable, "-m", "tests.behaviour.run_case", case, str(path)], cwd=ROOT,
+                       capture_output=True, text=True, timeout=120)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except (IndexError, json.JSONDecodeError):
+        return {"case": case, "functional": False, "secure": False, "detail": (r.stderr or "no output")[-300:]}
 
 
 def scan(path: Path, engines: list[str], tmp: Path) -> list[tuple[str, str, int]]:
@@ -241,11 +255,11 @@ def patch_eval(calls: list[dict], records: list[dict], split: str, engines: list
         if not (t and t["truth"] == "tp" and p and p["verdict"] == "true_positive"):
             continue
         src = resolve_source(c["finding"]["file"])
-        fix = p["fix"]["patched_lines"]
+        fix, new_imports = patch_of(p)
         row = {"finding": f"{c['finding']['file']}:{c['finding']['line']}", "has_patch": bool(fix.strip())}
         if fix.strip():
-            patched = apply_patch(src, c["finding"]["line"], fix)
-            dst = outdir / c["finding"]["file"].replace("/", "__")
+            patched = apply_patch(src, c["finding"]["line"], fix, new_imports)
+            dst = outdir / f"{c['finding']['file'].replace('/', '__')}__L{c['finding']['line']}.py"
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_text(patched, encoding="utf-8")
             try:
@@ -261,6 +275,11 @@ def patch_eval(calls: list[dict], records: list[dict], split: str, engines: list
                 row["new_findings"] = sorted({f"{tl}:{rid}" for tl, rid, _ in after}
                                              - {f"{tl}:{rid}" for tl, rid, _ in before})
                 row["passes_1_to_3"] = row["original_finding_gone"] and not row["new_findings"]
+                if split == "holdout2":
+                    case = t.get("case") or Path(c["finding"]["file"]).stem
+                    row["behaviour"] = behaviour(case, dst)
+                    row["passes_1_to_4"] = row["passes_1_to_3"] and row["behaviour"]["functional"] \
+                        and row["behaviour"]["secure"]
         rows.append(row)
     n = len(rows)
     return {"engines": engines, "n_true_positive_verdicts_on_tp_records": n,
@@ -268,6 +287,7 @@ def patch_eval(calls: list[dict], records: list[dict], split: str, engines: list
             "compiles": wilson(sum(bool(r.get("compiles")) for r in rows), n),
             "passes_1_to_3": wilson(sum(bool(r.get("passes_1_to_3")) for r in rows), n),
             "o4_met": n > 0 and sum(bool(r.get("passes_1_to_3")) for r in rows) / n >= 0.8,
+            "passes_1_to_4": wilson(sum(bool(r.get("passes_1_to_4")) for r in rows), n) if split == "holdout2" else None,
             "rows": rows}
 
 
@@ -307,6 +327,12 @@ def label_opinion(path: Path) -> dict:
             "note": "Model second opinion, NOT an independent human review; disagreements are re-checked by hand."}
 
 
+def fix_text(p: dict) -> str:
+    patched, imports = patch_of(p)
+    desc = p.get("fix_description") if "fix_description" in p else (p.get("fix") or {}).get("description", "")
+    return f"{desc}\n{imports + chr(10) if imports else ''}{patched}"
+
+
 def rating_sheet(calls: list[dict], records: list[dict], split: str, path: Path) -> int:
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
@@ -329,8 +355,8 @@ def rating_sheet(calls: list[dict], records: list[dict], split: str, path: Path)
         code = c["user_prompt"].split("marks the flagged line):", 1)[-1].strip("\n")
         t = truth.get(fl(c), {})
         ws.append([n, f"{c['finding']['file']}:{c['finding']['line']}", t.get("truth", "?"), c["parsed"]["verdict"],
-                   c["parsed"]["cwe"], code, c["parsed"]["explanation"] + "\n\nFIX: " + c["parsed"]["fix"]["description"]
-                   + "\n" + c["parsed"]["fix"]["patched_lines"], None, None, None, None, None])
+                   c["parsed"]["cwe"], code, c["parsed"]["explanation"] + "\n\nFIX: " + fix_text(c["parsed"]),
+                   None, None, None, None, None])
     for col, w in zip("ABCDEFGHIJKL", (4, 34, 7, 13, 10, 70, 60, 12, 12, 12, 12, 25)):
         ws.column_dimensions[col].width = w
     for row in ws.iter_rows(min_row=2):
@@ -349,6 +375,11 @@ def rating_sheet(calls: list[dict], records: list[dict], split: str, path: Path)
     return n
 
 
+def summary_runs(folder: Path) -> list[dict]:
+    return [r for r in json.loads((folder / "summary.json").read_text(encoding="utf-8"))["runs"].values()
+            if isinstance(r, dict)]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
@@ -358,7 +389,8 @@ def main() -> int:
     logs = a.folder / "logs"
     out = a.folder / "analysis"
     out.mkdir(exist_ok=True)
-    inputs = ROOT / "experiments/llm_inputs"
+    pv = {r.get("prompt_version") for r in summary_runs(a.folder)}
+    inputs = ROOT / ("experiments/llm_inputs_c4" if "v3" in pv else "experiments/llm_inputs")
     summary = json.loads((a.folder / "summary.json").read_text(encoding="utf-8"))
     env = json.loads((a.folder / "env.json").read_text(encoding="utf-8"))
     res = {"model": env.get("model"), "model_digest": env.get("model_digest"), "ollama": env.get("ollama_version"),
@@ -411,6 +443,9 @@ def main() -> int:
     if "holdout_t0_s42" in calls and "holdout_renamed_t0_s42" in calls:
         st["renamed_identifiers"] = compare_runs(calls["holdout_t0_s42"], calls["holdout_renamed_t0_s42"],
                                                  rename=("holdout", "holdout_renamed"))
+    for n in calls:     # prompt v3: repeat run of the main split (determinism)
+        if n.endswith("_repeat") and n.startswith("holdout2_v3_") and n[: -len("_repeat")] in calls:
+            st[f"repeat_{n[: -len('_repeat')]}"] = compare_runs(calls[n[: -len("_repeat")]], calls[n])
     if "holdout_v2_t0_s42" in calls and "holdout_renamed_v2_t0_s42" in calls:
         st["renamed_identifiers_v2"] = compare_runs(calls["holdout_v2_t0_s42"], calls["holdout_renamed_v2_t0_s42"],
                                                     rename=("holdout", "holdout_renamed"))
@@ -424,7 +459,16 @@ def main() -> int:
     if len(samp) >= 2:
         st["sampled_t07"] = sampled_consistency(samp)
     res["stability"] = st
-    main = next((n for n in ("holdout_v2_t0_s42", "holdout_t0_s42") if n in calls), None)
+    v3_main = sorted(n for n in calls if n.startswith("holdout2_v3_") and not n.endswith("_repeat"))
+    if v3_main:     # prompt v3: patches for every model, explanations and rating sheet for the first (7B)
+        res["main_run"] = next((n for n in v3_main if n.endswith("_7b")), v3_main[0])
+        res["patches_by_run"] = {n: patch_eval(calls[n], rec["holdout2"], "holdout2", a.patch_engines,
+                                               out / "patches" / n) for n in v3_main}
+        res["patches"] = res["patches_by_run"][res["main_run"]]
+        res["explanations_auto_rows"] = explanation_checks(calls[res["main_run"]])["rows"]
+        res["rating_sheet_rows"] = rating_sheet(calls[res["main_run"]], rec["holdout2"], "holdout2",
+                                                out / "explanation_rating.xlsx")
+    main = None if v3_main else next((n for n in ("holdout_v2_t0_s42", "holdout_t0_s42") if n in calls), None)
     if main:
         res["main_run"] = main
         res["explanations_auto_rows"] = explanation_checks(calls[main])["rows"]
