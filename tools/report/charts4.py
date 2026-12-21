@@ -184,8 +184,10 @@ if ci_log and Path(ci_log).exists():
             continue
         line = re.sub(r"\x1b\[[0-9;]*m", "", parts[2])
         line = re.sub(r"^\S+Z ", "", line)
+        if line.startswith("lscpu"):
+            continue
         if re.search(r"ollama version|CPU\(s\)|Model name|LIVE triage|Ollama 0|\[ci-live \d+/\d+\]|valid answers|success$", line):
-            keep.append(line[:118])
+            keep.append(line if len(line) <= 104 else line[:101] + "...")
     keep = keep[:22]
     fig, ax = plt.subplots(figsize=(7.4, 0.24 * len(keep) + 0.7), dpi=220)
     ax.axis("off"); fig.patch.set_facecolor("#1e1e1e")

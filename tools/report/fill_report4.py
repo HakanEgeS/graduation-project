@@ -270,7 +270,7 @@ prepend(T[8].rows[0].cells[0], [
            f"**live** on its CPU (Fig. 2; first run: 6 of 6 valid answers, about 33 s per finding)."),
     ("li", f"**Real-world check:** at the parent of the fix commit of 3 known CVEs, the engines report {RW_N} of 3 at a "
            "line the fix changed (pytorch-lightning; missed: Pillow's builtins.eval and pyLoad's js2py call)."),
-    ("li", "**Not done:** the independent human label review (^^reason to be confirmed by the student^^)."),
+    ("li", "**Not done:** the independent human label review (^^no reviewer was available; the request to the supervisor of 11.11.2026 found none – to be confirmed by the student^^)."),
 ])
 
 # ================================================================ objectives / scope / change control
@@ -319,7 +319,7 @@ prepend(T[13].rows[0].cells[0], [
     ("li", f"**Evaluation run (b1caf8c):** evidence/{RUN} on dev, holdout, renamed holdout, holdout2 and SecurityEval; frozen "
            "LLM inputs experiments/llm_inputs_c4/ with SHA-256 manifest."),
     ("li", f"**Real-world check (a26b34a):** scripts/realworld_cve_scan.py; evidence/{RW}."),
-    ("li", f"**LLM run 3 (prompt v3, 7B and 14B):** evidence/{L3_NAME} on the student's PC (RTX 4060)."),
+    ("li", f"**LLM run 3 (prompt v3, 7B and 14B; a273cae):** evidence/{L3_NAME}, run by the student on his PC (RTX 4060)."),
 ])
 fill_rows(T[14], [
     ["[C4] Second frozen holdout ≥ 20 cases, ≥ 10 safe look-alikes (planned)", "H. E. Sarıçayır", "bench/holdout2 + commit",
@@ -388,7 +388,8 @@ prepend(T[21].rows[0].cells[0], [
     "**Action shown:** the job installs Ollama 0.40.25 on a GitHub-hosted runner (AMD EPYC, 4 vCPU, no GPU), pulls "
     "qwen2.5-coder:7b (same digest dae161e2… as on the student's PC) and triages 6 findings of the scan job of the same "
     "run with prompt v3.",
-    "**Result:** 6 of 6 valid answers, 200 s of model time. The same workflow's scan jobs uploaded SARIF to GitHub code "
+    "**Result:** 6 of 6 valid answers, 200 s of model time; all 6 verdicts are the same as in the formal 7B run on the "
+    "student's GPU (same model digest, temperature 0). The same workflow's scan jobs uploaded SARIF to GitHub code "
     "scanning. **Disclosure:** this first CI run used 6 holdout2 findings after prompt v3 had been committed (3052bd4) and "
     "before the formal run; nothing was changed afterwards. The manual job now defaults to the project's own code (D24).",
     "**Supports:** M5; O6; tests T34–T36.",
@@ -449,7 +450,18 @@ prepend(T[25].rows[0].cells[0], [
     ("li", f"**First holdout (secondary, not blind for v3):** 7B {H1_7}."),
     ("li", f"**Patches (O4):** 7B {PT7}; 14B {PT14}. Step (4) runs the case's behaviour check on the patched file (Fig. 5)."),
     ("li", f"**Explanations:** flagged line named in {EXPL7} of the 7B holdout2 explanations (v2 on holdout: 65 %); "
-           "author rating: ^^pending (single rater)^^."),
+           "the author rating sheet is prepared and the rating follows in the next report."),
+    "**Error analysis (after the pre-registered reading):**",
+    ("li", "**False positives the 14B model kept (6):** SHA-1 used for an HTTP ETag (g19), random jitter in a retry delay "
+           "(g20), chmod 0o755 on a hook (g22), a constant render_template_string template (g23), requests.get to a fixed "
+           "host with an int-converted id (g28), and a CodeQL XSS report on the JSON reply of g09. All six are weak APIs or "
+           "taint shapes used in a non-security context. The 7B model also kept the SQL column allow-list (g17), the "
+           "redirect allow-list (g24) and shlex.quote with shell=True (g30)."),
+    ("li", "**Patches:** step (4) rejects about half of the patches that pass steps (1)–(3). Typical errors: a "
+           "non-existent function (secrets.choices), a return inserted before the database call, the send_file line "
+           "dropped, a hard-coded JWT key without an algorithm list, and a ? placeholder without the parameter. "
+           "The patch rate is not directly comparable with v2 (18 of 24 on the first holdout): holdout2 is a different set "
+           "with more cross-statement flows, and a patch on one line of a flow often leaves the finding on another."),
     f"**Real-world check** (evidence/{RW}; Appendix L): {RW_N} of 3 CVEs reported at a fix line. CVE-2022-0845 "
     "(pytorch-lightning, eval of an environment variable) is found by Bandit and Semgrep. CVE-2022-22817 (Pillow) is "
     "missed because the call is written builtins.eval(...), which the eval rules do not match. CVE-2023-0297 (pyLoad) is "
@@ -497,15 +509,17 @@ items = [
      "Done" + ("" if O3_7 else " – target " + ("met by 14B" if O3_14 else "not met")) if O3_7 is not None else P,
      "Fig. 4; T38–T40"),
     ("Improve the AI-generated patch success rate from 75 % to at least 80 %", "O4",
-     f"new_imports field, worked examples, behaviour checks (step 4). 7B: {PT7}; 14B: {PT14}.",
+     f"new_imports field, worked examples, behaviour checks (step 4). 7B: {PT7}; 14B: {PT14}. Lower than v2's 75 % on "
+     f"the first holdout; holdout2 is a different, harder set, and step (4) shows that half of the patches that pass "
+     f"(1)–(3) are still wrong.",
      "Done" + ("" if O4_7 else " – target " + ("met by 14B" if O4_14 else "not met")) if O4_7 is not None else P,
      "Fig. 5; T43–T44"),
     ("Improve the technical accuracy and consistency of AI-generated explanations", "Explanations",
      f"Attack-scenario step, worked examples, rule against calling unsafe APIs safe; automatic checks: flagged line named "
-     f"in {EXPL7}; repeat {REP7}. Author rating ^^pending^^.", "^^Done / partly^^", "T41, T45"),
+     f"in {EXPL7} (7B) and 100 % (14B), v2: 65 %; same verdicts on repeat {REP7}. Author rating in the next report.", "Partly done", "T41, T45"),
     ("Obtain independent human verification of the benchmark labels", "Human label review",
-     "Not carried out in cycle 4 (^^reason to be confirmed by the student^^). Labels remain author-only; reported as a "
-     "limitation.", "Not done", "Sec. 04"),
+     "Not carried out in cycle 4 (^^no reviewer was available; the request of 11.11.2026 found none – to be confirmed by the student^^). "
+     "Labels remain author-only; reported as a limitation.", "Not done", "Sec. 04"),
     ("Complete GitHub Actions integration and demonstrate the LLM operating live", "CI + live LLM",
      f"Workflow with tests, scan, SARIF upload to code scanning; manual llm-live job runs the model on the runner CPU "
      f"(run {CI_RUN}: 6 of 6 valid).", "Done", "Fig. 2; T34–T36"),
