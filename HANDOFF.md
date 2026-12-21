@@ -90,6 +90,62 @@ assistant environment (branch pushes work; the student creates tags/releases in 
 - Report and video builders: `tools/` (see `tools/README.md`).
 - Demo video (Report #3): Google Drive link in Report #3, Section 09.
 
+## The student's own computer (needed for every LLM run)
+
+- **Project folder on his PC:** `C:\Users\hakan\graduation-project` (a git clone of this repository).
+  He works in the Windows **Command Prompt (cmd.exe)** – his prompt looks like
+  `C:\Users\hakan\graduation-project>` – and runs Python as `python`. Give cmd commands (`move`, `mkdir`),
+  not PowerShell-only syntax.
+- **Backup folder:** `C:\Users\hakan\llm-yedek`. On 04.12.2026 he moved `evidence\llm-20261204T172620Z` and its
+  `.zip` there so that `git pull` would work. `evidence\llm-20261204T175956Z-v2` and its `.zip` were **probably
+  still in his local `evidence` folder** on 21.12.2026 – they must be moved to `llm-yedek` before the next
+  `git pull`, otherwise git refuses ("untracked working tree files would be overwritten"). Same for any
+  future `llm-<id>` folder he uploads and we commit.
+- **Machine (from evidence/llm-20261204T172620Z/env.json):** Windows 11 (build 26300), Python 3.13.14, AMD Ryzen 9
+  7900 (24 threads), 31.2 GB RAM, NVIDIA GeForce RTX 4060 8 GB, driver 621.14.
+- **Installed for the project:** Git, Python, `pip install jsonschema` (only package the LLM runner needs; Bandit,
+  Semgrep and CodeQL are **not** installed on his PC – scans run in the Linux environment). Ollama 0.40.21
+  installed 04.12.2026; model `qwen2.5-coder:7b` (Q4_K_M, digest `dae161e2…4364`) pulled 04.12.2026.
+  **As of 21.12.2026 22:00 he has NOT pulled `qwen2.5-coder:14b` and has NOT run any prompt-v3 experiment.**
+- **Ollama tips that already came up:** a pull that slows down near the end – Ctrl+C and run the same
+  `ollama pull` again, it resumes. Ollama unloads the model after 5 idle minutes (first call is then slow).
+- **Earlier error to recognise:** `run_llm_experiments.py: error: unrecognized arguments: --prompt v2` meant his
+  clone was out of date (the `git pull` had failed because of the untracked evidence folders above).
+- **How the LLM runs went:** he ran the command, the runner printed `DONE … Send this file`, and he uploaded the zip
+  in chat. Run 1 (v1) took 16 min, run 2 (v2) about 14 min on the 7B model. SHA256SUMS were verified on arrival.
+
+## What happened in the first conversation (Oct–Dec 2026), in order
+
+1. **Cycle 1 (Report #1, Oct 2026):** template filled with python-docx; repository created on GitHub by the
+   student; first evidence runs. Feedback of 08.11.2026: 94/100, 22 items. The student created the tag
+   `report-1` (→ `32b5c47`) in the GitHub web UI; branch `report-1-baseline` points to the same commit.
+2. **Cycle 2 (Report #2, signed 17.11.2026):** CodeQL, SARIF, CWE logic, frozen holdout (`3fefab1`), SecurityEval.
+   A blind label-review kit was prepared (`fef39e8`; the answer key was lost with an old container, its SHA-256
+   is in that commit). On **11.11.2026 the student wrote to the supervisor** asking for a reviewer; nobody was
+   found, and the review was later cancelled (reported honestly in Report #3).
+3. **Cycle 3 (Report #3, signed and submitted by 09.12.2026):** flow labels, CWE corrections, root-cause
+   analysis, LLM runs v1 and v2 on his PC (04.12.2026), privacy fix (05.12.2026).
+   - **Demo video:** the student did not screen-record it. The assistant produced it on 05.12.2026 from real
+     commands run in the Linux environment plus a replay of the console log from his PC; this is disclosed on
+     the video's title card and in Report #3, Section 09. File `SE401-Report#3-Demo-220706031.HakanEge.Saricayir.mp4`,
+     5 min 50 s, silent with English captions. Google Drive link (shared, view only):
+     https://drive.google.com/file/d/1SCaHIdNVB7h7wBcE7LKmrfGWqO34Sh2t/view?usp=sharing
+     The renderer is `tools/video/render.py`. A click-by-click recording script also exists as a Claude doc
+     ("Demo Video Script – Report #3", https://claude.ai/artifact/HaGqhvM2LUfT9wpxJdSffc) but was not used.
+   - **Explanation rating:** the assistant pre-filled the 26 scores with reasons; the student reviewed and
+     approved them on 05.12.2026 ("very close to mine"); Report #3 therefore says "rated by the author (single
+     rater)". File: `evidence/llm-20261204T175956Z-v2/analysis/explanation_rating_scored.xlsx`.
+   - The student first asked to label unreviewed AI scores as "checked by the author"; this was refused and he
+     then reviewed them. Keep to that: never write that he did something he did not do.
+4. **21.12.2026:** this handoff note and `tools/` were written; a new conversation started cycle 4 (section above).
+
+## Files the student keeps (not in the repository)
+
+- Submitted reports: `SE401-Report#1/#2/#3-220706031.HakanEge.Saricayir.docx` (the next report is built on the
+  previous submitted .docx – ask him to upload it).
+- Official template, report rules, rubric and distribution list (uploaded in the first conversation).
+- Original Windows evidence zips are also committed here (`evidence/llm-*.zip`).
+
 ## Cycle 4 state (21.12.2026)
 
 Report #3 evaluation items for #4: (1) FP reduction ≥ 50 %; (2) patches ≥ 80 %; (3) explanation accuracy;
