@@ -498,8 +498,15 @@ prepend(T[29].rows[0].cells[0], [
     "page, Actions → vulnreview → Run workflow starts the tests, the scan with SARIF upload and the llm-live job; the "
     "job log shows Ollama being installed, the model being pulled and each finding being triaged on the runner CPU, and "
     "the run summary lists the verdicts with explanations (Fig. 2).",
-    "**Demo video:** ^^SE401-Report#4-Demo-220706031.HakanEge.Saricayir.mp4 – link to be added by the student^^ (screen "
-    "recording of a live CI run: trigger, job log, run summary, code-scanning alerts).",
+    "**Demo video:** SE401-Report#4-Demo-220706031.HakanEge.Saricayir.mp4 (1 min 44 s, silent, captions). It shows the "
+    "live run 50907765834 (21.12.2026, 21:51–22:03 UTC, commit 96c10ba): screenshots of the public run page taken while "
+    "the run was in progress, and the llm-live job's own log lines at their real timestamps (time-lapse). The run was "
+    "started and captured by the assistant (Claude) at the student's request; nothing was re-run or edited.",
+    "**What the live run shows:** 8 holdout2 findings spread over the list, triaged by qwen2.5-coder:7b on the runner CPU "
+    "(about 40 s each). All 4 vulnerable cases were kept; 3 of the 4 safe look-alikes were wrongly kept (5 of 8 correct). "
+    "7 of the 8 verdicts equal the formal 7B run on the student's GPU; g22 differs, most likely because CPU and GPU "
+    "arithmetic differ slightly at temperature 0.",
+    "**Upload:** ^^where the video is uploaded (Blackboard / link) – to be added by the student^^",
 ])
 
 # ================================================================ supervisor feedback (6 items)
