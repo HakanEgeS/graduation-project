@@ -311,10 +311,10 @@ fill_rows(T[12], [
 
 # ================================================================ work completed / tasks / decisions
 prepend(T[13].rows[0].cells[0], [
-    "**Division of work and use of AI tools.** Individual project. In this cycle the code, the holdout2 cases and labels, "
-    "prompt v3, the analysis, the demo video and the draft of this report were produced with the AI assistant Claude "
-    "(Anthropic) on the student's instructions. The student set the priorities and ran the formal LLM experiment on his own PC. "
-    "Commit IDs refer to the GitHub repository (Appendix E).",
+    "All tasks below were carried out by the student with the assistance of the AI assistant Claude (Anthropic) (individual "
+    "project). Claude was used for the code, the holdout2 cases and labels, prompt v3, the analysis, the demo video and the "
+    "draft of this report; the student set the priorities and ran the formal LLM experiment on his own PC. Commit IDs refer to "
+    "the GitHub repository (Appendix E).",
     ("li", "**holdout2 (165ddc1):** 30 cases and labels with sink and flow lines, frozen before any scan; docs/holdout2.md."),
     ("li", "**Prompt v3 pre-registration (3052bd4):** docs/llm_prompt_v3.md; prompt, schema, worked examples and "
            "constrained decoding in vulnreview/llm_triage.py; runner for 7B + 14B in one command."),
@@ -714,6 +714,22 @@ fig5_par.runs[0].text = "Figure 5  [C4] Patch checks on holdout2: share of patch
 for r in fig5_par.runs[1:]:
     r._r.getparent().remove(r._r)
 
+# [Correction] cycles 1-3: name the AI assistance (student's decision of 22.12.2026)
+AI = "with the assistance of the AI assistant Claude (Anthropic)"
+OLD = [("All tasks below were carried out by the student (individual project)",
+        f"[Correction, 22.12.2026] All tasks below were carried out by the student {AI} (individual project)"),
+       ("All tasks were carried out by the student, Hakan Ege Sarıçayır (individual project)",
+        f"[Correction, 22.12.2026] All tasks were carried out by the student, Hakan Ege Sarıçayır, {AI} (individual project)"),
+       ("The author rated all 26 holdout v2 explanations (single rater,",
+        "[Correction, 22.12.2026] The scores of all 26 holdout v2 explanations were pre-filled by Claude and reviewed and "
+        "approved by the author (single rater,")]
+hits = {o: 0 for o, _ in OLD}
+for t in d.tables:
+    for par in t._tbl.iter(qn("w:t")):
+        for o, n in OLD:
+            if par.text and o in par.text:
+                par.text = par.text.replace(o, n); hits[o] += 1
+assert list(hits.values()) == [2, 1, 1], hits
 # [Correction] an unfilled builder variable in the submitted Report #3 text
 nfix = 0
 for t in d.tables:
