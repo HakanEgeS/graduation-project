@@ -148,9 +148,9 @@ card("SE 401 · Report #4 · Live demonstration",
       "· Started and captured by the assistant (Claude) at the student's request.",
       "· GitHub pages: screenshots of the public run page taken during the run.",
       "· Log: the job's own log lines, shown at their real timestamps (time-lapse).",
-      "· Nothing re-run or edited; wrong model verdicts are shown as they are."], 9, "title")
+      "· Selected log lines; the download progress is condensed to one line. Wrong verdicts are shown."], 9, "title")
 shots = sorted(SHOTS.glob("*.jpg"))
-shot(shots[0], "Run started by hand (Run workflow). Tests and two scan jobs run; llm-live waits for the scan.", 5, "s1")
+shot(shots[0], "Run started manually (workflow_dispatch). Tests and two scan jobs run; llm-live waits for the scan.", 5, "s1")
 shot(shots[1], "Scan jobs: Bandit + Semgrep + CodeQL on the project's own code and on holdout2; SARIF to code scanning.", 4, "s2")
 shot(shots[2], "Tests and scans passed. llm-live starts on a fresh GitHub-hosted runner.", 5, "s3")
 terminal("2026-12-21T21:53:50", "2026-12-21T21:57:10", 10,

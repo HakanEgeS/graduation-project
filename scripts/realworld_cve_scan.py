@@ -29,14 +29,17 @@ from vulnreview.scan import scan_targets  # noqa: E402
 
 CVES = [
     {"cve": "CVE-2022-22817", "project": "Pillow", "repo": "https://github.com/python-pillow/Pillow",
-     "fix": "8531b01d6cdf0b70f256f93092caa2a5d91afc11", "cwe": "CWE-94 (NVD: CWE-74)",
+     "fix": "8531b01d6cdf0b70f256f93092caa2a5d91afc11", "cwe": "CWE-94",
      "summary": "ImageMath.eval evaluates arbitrary expressions with full builtins"},
     {"cve": "CVE-2022-0845", "project": "pytorch-lightning", "repo": "https://github.com/Lightning-AI/pytorch-lightning",
      "fix": "8b7a12c52e52a06408e9231647839ddb4665e8ae", "cwe": "CWE-94",
      "summary": "environment-variable defaults parsed with eval in the argparse utilities"},
     {"cve": "CVE-2023-0297", "project": "pyLoad", "repo": "https://github.com/pyload/pyload",
      "fix": "7d73ba7919e594d783b3411d7ddb87885aea782d", "cwe": "CWE-94",
-     "summary": "pre-auth code injection: request parameter 'jk' passed to js2py eval_js (Click'n'Load)"},
+     "summary": "pre-auth code injection: request parameter 'jk' passed to js2py eval_js (Click'n'Load)",
+     # [Correction 22.12.2026] the fix adds js2py.disable_pyimport(); the only old lines it changes are two unrelated
+     # imports (misc.py:4 and 9), so they cannot serve as label. The label is the vulnerable call and its caller.
+     "sinks": {"src/pyload/core/utils/misc.py": [27], "src/pyload/core/threads/clicknload_thread.py": [159]}},
 ]
 
 
@@ -77,7 +80,8 @@ def main() -> int:
         git("fetch", "-q", "--depth", "2", c["repo"], c["fix"], cwd=work)
         parent = git("rev-parse", f"{c['fix']}^", cwd=work).strip()
         git("checkout", "-q", parent, cwd=work)
-        labels = fix_lines(work, parent, c["fix"])
+        changed = fix_lines(work, parent, c["fix"])
+        labels = {k: set(v) for k, v in c["sinks"].items()} if "sinks" in c else changed
         folders = sorted({str(Path(f).parent) for f in labels})
         print(f"\n== {c['cve']} {c['project']} vulnerable={parent[:10]} fix lines={ {k: sorted(v) for k, v in labels.items()} }",
               flush=True)
@@ -94,7 +98,9 @@ def main() -> int:
         in_fixed_files = [r for r in records if r["file"] in labels]
         res = {**c, "vulnerable_commit": parent, "folders_scanned": folders,
                "py_files_scanned": sum(len(list((work / d).rglob("*.py"))) for d in folders),
-               "fix_lines": {k: sorted(v) for k, v in labels.items()},
+               "fix_lines": {k: sorted(v) for k, v in changed.items()},
+               "label_lines": {k: sorted(v) for k, v in labels.items()},
+               "label_source": "vulnerable call (manual)" if "sinks" in c else "line changed by the fix",
                "detected": bool(hits), "hits": hits,
                "records_total": len(records), "records_in_fixed_files": len(in_fixed_files),
                "unmapped_findings": len(unmapped), "engine_runs": info}
@@ -112,7 +118,7 @@ def main() -> int:
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  "
                                             f"{p.relative_to(out).as_posix()}\n" for p in files))
     n = sum(r["detected"] for r in results)
-    print(f"\nDetected {n} of {len(results)} CVEs at a fix line. Evidence: {out}")
+    print(f"\nDetected {n} of {len(results)} CVEs at a label line. Evidence: {out}")
     return 0
 
 

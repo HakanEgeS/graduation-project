@@ -2309,7 +2309,7 @@
      "finding": "holdout2/vuln/g01_sqli_helper.py:8",
      "has_patch": true,
      "compiles": false,
-     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return conn.exec"
+     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8__CWE89.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return co"
     },
     {
      "finding": "holdout2/vuln/g01_sqli_helper.py:9",
@@ -2556,7 +2556,7 @@
      "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
      "has_patch": true,
      "compiles": false,
-     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n                   "
+     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10__CWE287.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n           "
     },
     {
      "finding": "holdout2/vuln/g13_eval_calc.py:10",
@@ -2619,7 +2619,7 @@
     "finding": "holdout2/vuln/g01_sqli_helper.py:8",
     "has_patch": true,
     "compiles": false,
-    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return conn.exec"
+    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8__CWE89.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return co"
    },
    {
     "finding": "holdout2/vuln/g01_sqli_helper.py:9",
@@ -2866,7 +2866,7 @@
     "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
     "has_patch": true,
     "compiles": false,
-    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n                   "
+    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10__CWE287.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n           "
    },
    {
     "finding": "holdout2/vuln/g13_eval_calc.py:10",

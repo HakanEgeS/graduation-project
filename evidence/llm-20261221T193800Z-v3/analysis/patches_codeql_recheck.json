@@ -1,0 +1,663 @@
+{
+ "holdout2_v3_14b": {
+  "n": 21,
+  "passes_1_to_3": 14,
+  "passes_1_to_3_incl_codeql": 13,
+  "passes_1_to_4_incl_codeql": 6,
+  "codeql_only_records": 3,
+  "rows": [
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+    "rules": [
+     "bandit:B608"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p00.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+    "rules": [
+     "semgrep:formatted-sql-query",
+     "semgrep:sqlalchemy-execute-raw-query",
+     "codeql:py/sql-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/sql-injection"
+    ],
+    "file": "p01.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+    "rules": [
+     "semgrep:command-injection-os-system"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p02.py",
+    "codeql_after": [
+     "py/command-line-injection"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+    "rules": [
+     "bandit:B605",
+     "semgrep:dangerous-system-call-audit",
+     "semgrep:dangerous-system-call__lang-security",
+     "semgrep:os-system-injection",
+     "codeql:py/command-line-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/command-line-injection"
+    ],
+    "file": "p03.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+    "rules": [
+     "codeql:py/path-injection"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/path-injection"
+    ],
+    "file": "p04.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+    "rules": [
+     "bandit:B301",
+     "semgrep:avoid-pickle",
+     "semgrep:insecure-deserialization",
+     "codeql:py/unsafe-deserialization"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/unsafe-deserialization"
+    ],
+    "file": "p05.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "bandit:B310"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p06.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "semgrep:dynamic-urllib-use-detected"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p07.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "codeql:py/full-ssrf"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/full-ssrf"
+    ],
+    "file": "p08.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": true
+   },
+   {
+    "finding": "holdout2/vuln/g06_md5_password.py:5",
+    "rules": [
+     "bandit:B324",
+     "semgrep:insecure-hash-algorithm-md5__lang-security",
+     "semgrep:md5-used-as-password",
+     "codeql:py/weak-sensitive-data-hashing"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/weak-sensitive-data-hashing"
+    ],
+    "file": "p09.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+    "rules": [
+     "bandit:B105"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [],
+    "file": "p10.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:10",
+    "rules": [
+     "bandit:B704",
+     "semgrep:explicit-unescape-with-markup",
+     "semgrep:raw-html-format",
+     "semgrep:raw-html-format__flask-security-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p11.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:11",
+    "rules": [
+     "codeql:py/reflective-xss"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/reflective-xss"
+    ],
+    "file": "p12.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+    "rules": [
+     "semgrep:avoid-pyyaml-load",
+     "codeql:py/unsafe-deserialization"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/unsafe-deserialization"
+    ],
+    "file": "p13.py",
+    "codeql_after": [
+     "py/reflective-xss"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+    "rules": [
+     "bandit:B323",
+     "semgrep:unverified-ssl-context"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [],
+    "file": "p14.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "rules": [
+     "bandit:B310"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p15.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "rules": [
+     "semgrep:dynamic-urllib-use-detected"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p16.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+    "rules": [
+     "bandit:B202",
+     "codeql:py/tarslip"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/tarslip"
+    ],
+    "file": "p17.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+    "rules": [
+     "semgrep:unverified-jwt-decode"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p18.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g13_eval_calc.py:10",
+    "rules": [
+     "bandit:B307",
+     "semgrep:eval-detected",
+     "codeql:py/code-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/code-injection"
+    ],
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g14_random_session.py:8",
+    "rules": [
+     "bandit:B311"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p20.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   }
+  ]
+ },
+ "holdout2_v3_7b": {
+  "n": 21,
+  "passes_1_to_3": 11,
+  "passes_1_to_3_incl_codeql": 9,
+  "passes_1_to_4_incl_codeql": 5,
+  "codeql_only_records": 3,
+  "rows": [
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+    "rules": [
+     "bandit:B608"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+    "rules": [
+     "semgrep:formatted-sql-query",
+     "semgrep:sqlalchemy-execute-raw-query",
+     "codeql:py/sql-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/sql-injection"
+    ],
+    "file": "p01.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+    "rules": [
+     "semgrep:command-injection-os-system"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p02.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+    "rules": [
+     "bandit:B605",
+     "semgrep:dangerous-system-call-audit",
+     "semgrep:dangerous-system-call__lang-security",
+     "semgrep:os-system-injection",
+     "codeql:py/command-line-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/command-line-injection"
+    ],
+    "file": "p03.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+    "rules": [
+     "codeql:py/path-injection"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/path-injection"
+    ],
+    "file": "p04.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+    "rules": [
+     "bandit:B301",
+     "semgrep:avoid-pickle",
+     "semgrep:insecure-deserialization",
+     "codeql:py/unsafe-deserialization"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/unsafe-deserialization"
+    ],
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "bandit:B310"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p06.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "semgrep:dynamic-urllib-use-detected"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p07.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "rules": [
+     "codeql:py/full-ssrf"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/full-ssrf"
+    ],
+    "file": "p08.py",
+    "codeql_after": [
+     "py/full-ssrf"
+    ],
+    "codeql_finding_still_there": true
+   },
+   {
+    "finding": "holdout2/vuln/g06_md5_password.py:5",
+    "rules": [
+     "bandit:B324",
+     "semgrep:insecure-hash-algorithm-md5__lang-security",
+     "semgrep:md5-used-as-password",
+     "codeql:py/weak-sensitive-data-hashing"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/weak-sensitive-data-hashing"
+    ],
+    "file": "p09.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+    "rules": [
+     "bandit:B105"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:10",
+    "rules": [
+     "bandit:B704",
+     "semgrep:explicit-unescape-with-markup",
+     "semgrep:raw-html-format",
+     "semgrep:raw-html-format__flask-security-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p11.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:11",
+    "rules": [
+     "codeql:py/reflective-xss"
+    ],
+    "codeql_only": true,
+    "passes_1_to_3": true,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/reflective-xss"
+    ],
+    "file": "p12.py",
+    "codeql_after": [
+     "py/reflective-xss"
+    ],
+    "codeql_finding_still_there": true
+   },
+   {
+    "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+    "rules": [
+     "semgrep:avoid-pyyaml-load",
+     "codeql:py/unsafe-deserialization"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/unsafe-deserialization"
+    ],
+    "file": "p13.py",
+    "codeql_after": [
+     "py/reflective-xss"
+    ],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+    "rules": [
+     "bandit:B323",
+     "semgrep:unverified-ssl-context"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [],
+    "file": "p14.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "rules": [
+     "bandit:B310"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p15.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "rules": [
+     "semgrep:dynamic-urllib-use-detected"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "file": "p16.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+    "rules": [
+     "bandit:B202",
+     "codeql:py/tarslip"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [
+     "py/tarslip"
+    ],
+    "file": "p17.py",
+    "codeql_after": [
+     "py/tarslip"
+    ],
+    "codeql_finding_still_there": true
+   },
+   {
+    "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+    "rules": [
+     "semgrep:unverified-jwt-decode"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": false,
+    "passes_1_to_4": false,
+    "codeql_rules": [],
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g13_eval_calc.py:10",
+    "rules": [
+     "bandit:B307",
+     "semgrep:eval-detected",
+     "codeql:py/code-injection"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [
+     "py/code-injection"
+    ],
+    "file": "p19.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   },
+   {
+    "finding": "holdout2/vuln/g14_random_session.py:8",
+    "rules": [
+     "bandit:B311"
+    ],
+    "codeql_only": false,
+    "passes_1_to_3": true,
+    "passes_1_to_4": true,
+    "codeql_rules": [],
+    "file": "p20.py",
+    "codeql_after": [],
+    "codeql_finding_still_there": false
+   }
+  ]
+ }
+}

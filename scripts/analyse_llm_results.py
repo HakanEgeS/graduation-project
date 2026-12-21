@@ -259,7 +259,8 @@ def patch_eval(calls: list[dict], records: list[dict], split: str, engines: list
         row = {"finding": f"{c['finding']['file']}:{c['finding']['line']}", "has_patch": bool(fix.strip())}
         if fix.strip():
             patched = apply_patch(src, c["finding"]["line"], fix, new_imports)
-            dst = outdir / f"{c['finding']['file'].replace('/', '__')}__L{c['finding']['line']}.py"
+            cw = "-".join(x.split("-")[1] for x in c["finding"].get("cwes", [])[:1])     # several findings can share a line
+            dst = outdir / f"{c['finding']['file'].replace('/', '__')}__L{c['finding']['line']}__CWE{cw}.py"
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_text(patched, encoding="utf-8")
             try:

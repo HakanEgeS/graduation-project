@@ -19,7 +19,7 @@ SRC = os.environ.get("SRC", "/home/claude/gp4/r3.docx")
 OUT = os.environ.get("OUT", "/home/claude/gp4/out/SE401-Report#4-220706031.HakanEge.Saricayir.docx")
 FIG = os.environ.get("FIG", "/home/claude/gp4/fig")
 RUN = "20261221T124014Z"
-RW = "realworld-20261221T130402Z"
+RW = "realworld-20261221T231512Z"
 L3 = os.environ.get("L3", "")
 CI_RUN = os.environ.get("CI_RUN", "50803915755")
 EVAL_DATE = "21.12.2026"
@@ -237,6 +237,7 @@ fill_rows(T[5], [["45 %", f"On schedule; O3 {O3_TXT}",
                   "SARIF upload and a live LLM job",
                   "Graduation Project I final report and demonstration video (M6) – end of Fall semester"]])
 i5 = find_row(T[6], "M5")
+set_cell(T[6].rows[find_row(T[6], "M6")].cells[1], "End of Fall semester")
 fill_rows(T[6], [
     ["M5  Fix suggestion, GitHub Actions integration, comparative evaluation", "29.12.2026 (done 23.12.2026)", "Complete", "100 %",
      f"[C4] .github/workflows/scan.yml; evidence/{RUN}; evidence/{L3_NAME}; evidence/{RW}",
@@ -247,7 +248,7 @@ fill_rows(T[7], [
     ["Architecture and design", "Active", "[C4] v0.4 (Fig. 1): scan CLI, CI output layer, live LLM on the CI runner", "Active"],
     ["Implementation or prototyping", "Active", "[C4] vulnreview 0.4.0; prompt v3; 7B+14B runner; scan CLI; CI workflow; "
      "behaviour checks; 61 automated tests", "Active"],
-    ["Testing and validation", "Active", "[C4] holdout2; T30–T46; real-world CVE check", "Active"],
+    ["Testing and validation", "Active", "[C4] holdout2; T30–T47; real-world CVE check", "Active"],
     ["Documentation and presentation", "Active", "[C4] Report #4; docs/holdout2.md, docs/llm_prompt_v3.md; live CI demo", "Active"],
 ])
 
@@ -269,8 +270,8 @@ prepend(T[8].rows[0].cells[0], [
            "SARIF 2.1.0 to GitHub code scanning. A manual job installs Ollama on the GitHub-hosted runner and triages findings "
            f"**live** on its CPU (Fig. 2; first run: 6 of 6 valid answers, about 33 s per finding)."),
     ("li", f"**Real-world check:** at the parent of the fix commit of 3 known CVEs, the engines report {RW_N} of 3 at a "
-           "line the fix changed (pytorch-lightning; missed: Pillow's builtins.eval and pyLoad's js2py call)."),
-    ("li", "**Not done:** the independent human label review: no human reviewer could be found in time (a request to the supervisor on 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review."),
+           "labelled line (pytorch-lightning; missed: Pillow's builtins.eval and pyLoad's js2py call)."),
+    ("li", "**Not done:** the independent human label review: no human reviewer could be found in time (a request to the supervisor on 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). The 15 cases come from dev and the first holdout; holdout2 is not covered. This is not a human review."),
 ])
 
 # ================================================================ objectives / scope / change control
@@ -292,16 +293,16 @@ prepend(T[11].rows[0].cells[0], [
     ("li", "**CI and privacy:** the CI LLM job runs Ollama on the GitHub-hosted runner itself (endpoint 127.0.0.1), so the "
            "privacy guard treats it as local; it triages only the public repository's own code or the synthetic holdout2 "
            "cases. No hosted LLM API is used."),
-    ("li", "**Python tarfile default:** case g11 is labelled for the upstream CPython 3.13 default (no extraction filter). "
+    ("li", "**Python tarfile default:** case g11 is labelled for the upstream CPython 3.13 default (no extraction filter) [36]. "
            "The Linux evaluation environment sets the 'data' filter through a site hook; the behaviour check restores the "
            "upstream default so that the label holds."),
-    ("li", "**Ground truth:** labels remain the author's own; no independent human review. Only a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. (Section 10)"),
+    ("li", "**Ground truth:** no independent human review of the labels; the holdout2 labels were written with the AI assistant (Section 05). Only a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). The 15 cases come from dev and the first holdout; holdout2 is not covered. This is not a human review. (Section 10)"),
 ])
 fill_rows(T[12], [
     ["[C4] Second frozen held-out set (holdout2) with 16 safe look-alikes", "Report #3 risk R9 (4 FP records too few)",
      "O3 measured on 19 FP records; first holdout becomes secondary (no longer blind)", "Pending (reported here)"],
     ["[C4] Prompt v3 pre-registered; 14B model added as comparison", "O3 not met with v1/v2",
-     "One run per model on holdout2; decision rules fixed in advance", "Pending (reported here)"],
+     "One formal run per model on holdout2 (exceptions: D24); decision rules fixed in advance", "Pending (reported here)"],
     ["[C4] Live LLM shown in GitHub Actions on the runner CPU", f"Supervisor evaluation of {EVAL_DATE}",
      "Demo runs live instead of replaying a log", "Requested by supervisor"],
     ["[C4] Real-world check limited to 3 CVEs and the folder of the fixed file", "Time; CodeQL cost on 2 CPUs",
@@ -310,7 +311,10 @@ fill_rows(T[12], [
 
 # ================================================================ work completed / tasks / decisions
 prepend(T[13].rows[0].cells[0], [
-    "All tasks below were carried out by the student (individual project); commit IDs refer to the GitHub repository (Appendix E).",
+    "**Division of work and use of AI tools.** Individual project. In this cycle the code, the holdout2 cases and labels, "
+    "prompt v3, the analysis, the demo video and the draft of this report were produced with the AI assistant Claude "
+    "(Anthropic) on the student's instructions. The student set the priorities and ran the formal LLM experiment on his own PC. "
+    "Commit IDs refer to the GitHub repository (Appendix E).",
     ("li", "**holdout2 (165ddc1):** 30 cases and labels with sink and flow lines, frozen before any scan; docs/holdout2.md."),
     ("li", "**Prompt v3 pre-registration (3052bd4):** docs/llm_prompt_v3.md; prompt, schema, worked examples and "
            "constrained decoding in vulnreview/llm_triage.py; runner for 7B + 14B in one command."),
@@ -332,7 +336,7 @@ fill_rows(T[14], [
     ["[C4] GitHub Actions workflow uploading SARIF (planned)", "H. E. Sarıçayır", ".github/workflows/scan.yml",
      "Tests + scan on push/PR; SARIF in code scanning; live LLM job", "Complete", "Fig. 2; T34–T36"],
     ["[C4] Real-world code: 3 projects with known CVE fixes (planned)", "H. E. Sarıçayır", "evidence run",
-     f"{RW_N} of 3 CVEs at a fix line", "Complete", "T46; App. L"],
+     f"{RW_N} of 3 CVEs at a labelled line", "Complete", "T46; App. L"],
     ["[C4] Scan CLI for unlabelled code (new)", "H. E. Sarıçayır", "vulnreview/scan.py",
      "Repository-relative SARIF; optional live triage", "Complete", "Sec. 06"],
 ], start=len(T[14].rows))
@@ -343,12 +347,16 @@ prepend(T[15].rows[0].cells[0], [
     ("li", "**D22 – Prompt v3 ties the verdict to an attack scenario** and uses schema-constrained decoding, so a "
            "false_positive answer can no longer fail on a formatting detail (the v2 failure)."),
     ("li", "**D23 – Behaviour checks must be shown to work** before they judge LLM patches: each check fails on the "
-           "original code and passes on a hand-written reference fix (28 test cases)."),
+           "original code and passes on a separately written reference fix (28 test cases)."),
     ("li", "**D24 – Live LLM in CI without a hosted API:** Ollama is installed on the GitHub-hosted runner; the default "
-           "target of the manual job is the project's own code, so the holdout2 split is not used again by accident."),
+           "target of the manual job is the project's own code. **Disclosure:** apart from the formal run and its planned repeat, "
+           "prompt v3 also saw holdout2 findings in the first CI run (6 findings) and in the set-up check on the student's PC "
+           "(2 findings, both models), both before the formal run, and in the demo run (8 findings) after it. Prompt, labels and "
+           "decision rules were not changed after 3052bd4."),
     ("li", "**D25 – An LLM verdict never deletes a finding in the CI output:** a false_positive verdict lowers the SARIF "
            "level to 'note' and is shown with its explanation."),
-    ("li", "**D26 – Real-world labels come from fix commits:** the lines a CVE's fix commit changes; no manual labelling."),
+    ("li", "**D26 – Real-world labels come from fix commits [35]:** the lines a CVE's fix commit changes. Exception: the pyLoad "
+           "fix only adds a call and removes unrelated imports, so its label is the vulnerable call and its caller, set by hand."),
 ])
 
 # ================================================================ system development
@@ -357,7 +365,7 @@ prepend(T[16].rows[0].cells[0], [
     ("li", "**scan.py:** scans any folders with Bandit, Semgrep and CodeQL, applies CWE corrections, merges, optionally "
            "triages with the local model, writes repository-relative SARIF 2.1.0 and a Markdown summary."),
     ("li", "**llm_triage.py:** prompt v3 (attack scenario, flat fix fields, new_imports, 4 worked examples, "
-           "schema-constrained decoding)."),
+           "schema-constrained decoding [34])."),
     ("li", "**scripts/run_llm_experiments.py --prompt v3:** both models in one command, structured-output pre-check."),
     ("li", "**scripts/analyse_llm_results.py:** holdout2, patch step (4), per-model patches."),
     ("li", "**tests/behaviour/:** one behaviour check per vulnerable holdout2 case; network, database and process calls "
@@ -388,6 +396,8 @@ prepend(T[21].rows[0].cells[0], [
     "**Action shown:** the job installs Ollama 0.40.25 on a GitHub-hosted runner (AMD EPYC, 4 vCPU, no GPU), pulls "
     "qwen2.5-coder:7b (same digest dae161e2… as on the student's PC) and triages 6 findings of the scan job of the same "
     "run with prompt v3.",
+    "**Run status:** GitHub shows this run as failed, because its unit-test job stopped on a missing pytest package (fixed in "
+    "066784a); its scan and llm-live jobs passed. All four jobs pass in the later run 50907765834 (Section 09).",
     "**Result:** 6 of 6 valid answers, 200 s of model time; all 6 verdicts are the same as in the formal 7B run on the "
     "student's GPU (same model digest, temperature 0). The same workflow's scan jobs uploaded SARIF to GitHub code "
     "scanning. **Disclosure:** this first CI run used 6 holdout2 findings after prompt v3 had been committed (3052bd4) and "
@@ -399,7 +409,7 @@ prepend(T[23].rows[0].cells[0], [
     f"Figure 3 compares the two held-out sets. On holdout2 the union of the three engines finds every vulnerable case "
     f"(recall {ci(h2s['recall'])}) but also reports {h2s['records_in_safe_files']} records in 11 of 16 safe files; record "
     f"precision is {ci(h2f['record_precision'])} at flow level (first holdout: 0.857).",
-    "Not flagged: g18 (MD5 with usedforsecurity=False), g25 (secure_filename), g26 (CR/LF removed before logging), "
+    "Not flagged: g18 (MD5 with usedforsecurity=False [37]), g25 (secure_filename), g26 (CR/LF removed before logging), "
     "g27 (CSafeLoader), g29 (mkstemp).",
     "Supports O3 and O5; tests T30–T32.",
 ])
@@ -431,7 +441,7 @@ fill_rows(T[24], [
      v3(lambda a: "Pass" if O4_7 else "Fail")],
     ["T44", "[C4] Patches incl. behaviour (4)", "Behaviour check", "Same", "Report", f"14B {PT14}", "Info"],
     ["T45", "[C4] Explanation checks", "Automatic", "holdout2, 7B", "Report", f"flagged line named {EXPL7}", "Info"],
-    ["T46", "[C4] Real-world CVEs", "Fix-commit lines", "3 CVEs", "Report", f"{RW_N} of 3 detected", "Info"],
+    ["T46", "[C4] Real-world CVEs", "Labelled lines (D26)", "3 CVEs", "Report", f"{RW_N} of 3 detected", "Info"],
     ["T47", "[C4] Second AI opinion on labels (not human)", "Blind 15-case kit", "Gemini", "Report",
      "15/15 labels (kappa 1.0), 10/10 lines; CWE 1 exact, 6 related, 3 different", "Info"],
 ], start=len(T[24].rows))
@@ -446,12 +456,15 @@ prepend(T[25].rows[0].cells[0], [
     f"**LLM triage, prompt v3** (evidence/{L3_NAME}; Fig. 4; Appendix K):",
     ("li", f"**Main result (7B, holdout2, pre-registered):** false-positive records {R7}. O3 **{O3_TXT}**."),
     ("li", f"**14B:** {R14}; mean {LAT14} s per call (7B {LAT7} s)."),
+    ("li", "**Uncertainty (95 % Wilson interval of the reduction):** 7B 7 of 19 removed [0.19–0.59], 14B 13 of 19 removed "
+           "[0.46–0.85]. The 14B estimate is above the 50 % target, but its interval still includes values below it."),
     ("li", f"**Baseline:** the import filter alone gives {FILTER}; the LLM {VALUE_TXT}. LLM + filter (7B): {COMBO7}."),
     ("li", f"**Validity:** 7B {V7}, 14B {V14} valid answers (schema-constrained decoding). Same verdicts on repeat: {REP7}."),
     ("li", f"**SecurityEval recall loss:** 7B {SE7}, 14B {SE14} (limit 5 pp)."),
     ("li", f"**First holdout (secondary, not blind for v3):** 7B {H1_7}."),
     ("li", f"**Patches (O4):** 7B {PT7}; 14B {PT14}. Step (4) runs the case's behaviour check on the patched file (Fig. 5)."),
-    ("li", f"**Explanations:** flagged line named in {EXPL7} of the 7B holdout2 explanations (v2 on holdout: 65 %); "
+    ("li", f"**Explanations:** flagged line named in {EXPL7} of the 7B and 100 % of the 14B holdout2 explanations. On the same set as v2 (first holdout) the rate rises from 65 % "
+           "to 100 % (7B). One 14B answer contradicts itself (g22: attack scenario 'none', verdict true_positive); "
            "the author rating sheet is prepared and the rating follows in the next report."),
     "**Error analysis (after the pre-registered reading):**",
     ("li", "**False positives the 14B model kept (6):** SHA-1 used for an HTTP ETag (g19), random jitter in a retry delay "
@@ -464,14 +477,17 @@ prepend(T[25].rows[0].cells[0], [
            "dropped, a hard-coded JWT key without an algorithm list, and a ? placeholder without the parameter. "
            "The patch rate is not directly comparable with v2 (18 of 24 on the first holdout): holdout2 is a different set "
            "with more cross-statement flows, and a patch on one line of a flow often leaves the finding on another."),
-    f"**Real-world check** (evidence/{RW}; Appendix L): {RW_N} of 3 CVEs reported at a fix line. CVE-2022-0845 "
+    ("li", "**Limits of step (3):** it re-scans with Bandit and Semgrep only. An additional CodeQL re-scan (exploratory) still "
+           "reports the original finding in 1 of the 14 (14B) and 2 of the 11 (7B) passing patches, which leaves 13 and 9 of 21. "
+           "In the other direction, Bandit reports every use of subprocess, so the usual correct fix for g02 fails step (3) by design."),
+    f"**Real-world check** (evidence/{RW}; Appendix L): {RW_N} of 3 CVEs reported at a labelled line. CVE-2022-0845 "
     "(pytorch-lightning, eval of an environment variable) is found by Bandit and Semgrep. CVE-2022-22817 (Pillow) is "
     "missed because the call is written builtins.eval(...), which the eval rules do not match. CVE-2023-0297 (pyLoad) is "
-    "missed because no engine models js2py.eval_js as a code-execution sink. The scanned folders produced 44, 31 and 5 "
+    "missed because no engine models js2py.eval_js as a code-execution sink. The scanned folders produced 44, 31 and 6 "
     "merged records, almost all of them unlabelled warnings.",
-    "**Labels:** a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. The answer key was re-created by content match and its SHA-256 committed (ad8c8df) before the kit "
+    "**Labels:** a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). The 15 cases come from dev and the first holdout; holdout2 is not covered. This is not a human review. The answer key was re-created by content match and its SHA-256 committed (ad8c8df) before the kit "
     "was sent out (evidence/label-review-ai-gemini-20261222; Appendix M).",
-    "**Limitations:** synthetic own cases with author-only labels; holdout2 negatives chosen as hard cases (D21); one "
+    "**Limitations:** synthetic own cases without independent human verification of the labels; holdout2 cases, labels and prompt v3 were written with the same AI assistant, so they may share its blind spots; holdout2 negatives chosen as hard cases (D21); one "
     "model family; real-world check on 3 CVEs only.",
 ])
 put_image(T[26].rows[0].cells[0], f"{FIG}/fig4_triage_holdout2.png", 6.4)
@@ -487,13 +503,13 @@ fill_rows(T[27], [
 ], start=len(T[27].rows))
 fill_rows(T[28], [
     ["Explanation rating of the v3 answers (single rater) and error analysis of v3 verdicts", "H. E. Sarıçayır",
-     "scored sheet + docs", "Mean ≥ 1.5 of 2", "–", "–"],
+     "scored sheet + docs", "Mean ≥ 1.5 of 2", "End of Fall semester (M6)", "–"],
     ["Extend the real-world check (≥ 10 CVEs, whole repositories)", "H. E. Sarıçayır", "evidence run",
-     "Recall on fix lines reported", "–", "–"],
+     "Recall on labelled lines reported", "End of Fall semester (M6)", "–"],
     ["Pull-request comment from the CI summary", "H. E. Sarıçayır", "workflow step", "Comment on a test PR",
-     "–", "–"],
+     "End of Fall semester (M6)", "–"],
     ["Graduation Project I final report and demonstration video (M6)", "H. E. Sarıçayır", "Final report + video",
-     "Submitted on Blackboard", "–", "All of the above"],
+     "Submitted on Blackboard", "End of Fall semester (M6)", "All of the above"],
 ], start=1)
 for row in T[28].rows[5:]:
     row._tr.getparent().remove(row._tr)
@@ -504,8 +520,8 @@ prepend(T[29].rows[0].cells[0], [
     "the run summary lists the verdicts with explanations (Fig. 2).",
     "**Demo video:** SE401-Report#4-Demo-220706031.HakanEge.Saricayir.mp4 (1 min 44 s, silent, captions). It shows the "
     "live run 50907765834 (21.12.2026, 21:51–22:03 UTC, commit 96c10ba): screenshots of the public run page taken while "
-    "the run was in progress, and the llm-live job's own log lines at their real timestamps (time-lapse). The run was "
-    "started and captured by the assistant (Claude) at the student's request; nothing was re-run or edited.",
+    "the run was in progress, and selected lines of the llm-live job log at their real timestamps (time-lapse; the download progress is condensed to one line). The run was "
+    "started and captured by the assistant (Claude) at the student's request; nothing was re-run.",
     "**What the live run shows:** 8 holdout2 findings spread over the list, triaged by qwen2.5-coder:7b on the runner CPU "
     "(about 40 s each). All 4 vulnerable cases were kept; 3 of the 4 safe look-alikes were wrongly kept (5 of 8 correct). "
     "7 of the 8 verdicts equal the formal 7B run on the student's GPU; g22 differs, most likely because CPU and GPU "
@@ -523,14 +539,14 @@ items = [
      f"new_imports field, worked examples, behaviour checks (step 4). 7B: {PT7}; 14B: {PT14}. Lower than v2's 75 % on "
      f"the first holdout; holdout2 is a different, harder set, and step (4) shows that half of the patches that pass "
      f"(1)–(3) are still wrong.",
-     "Done" + ("" if O4_7 else " – target " + ("met by 14B" if O4_14 else "not met")) if O4_7 is not None else P,
+     "Done" if O4_7 else ("Done – target met by 14B" if O4_14 else "Evaluated – target not met") if O4_7 is not None else P,
      "Fig. 5; T43–T44"),
     ("Improve the technical accuracy and consistency of AI-generated explanations", "Explanations",
      f"Attack-scenario step, worked examples, rule against calling unsafe APIs safe; automatic checks: flagged line named "
-     f"in {EXPL7} (7B) and 100 % (14B), v2: 65 %; same verdicts on repeat {REP7}. Author rating in the next report.", "Partly done", "T41, T45"),
+     f"in {EXPL7} (7B) and 100 % (14B) on holdout2; first holdout: v2 65 %, v3 100 %; same verdicts on repeat {REP7}. Author rating in the next report.", "Partly done", "T41, T45"),
     ("Obtain independent human verification of the benchmark labels", "Human label review",
-     "Not carried out: no human reviewer could be found in time (request of 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. "
-     "Labels remain author-only; reported as a limitation.", "Not done (AI second opinion only)", "T47; App. M"),
+     "Not carried out: no human reviewer could be found in time (request of 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). The 15 cases come from dev and the first holdout; holdout2 is not covered. This is not a human review. "
+     "Labels remain without independent human verification; reported as a limitation.", "Not done (AI second opinion only)", "T47; App. M"),
     ("Complete GitHub Actions integration and demonstrate the LLM operating live", "CI + live LLM",
      f"Workflow with tests, scan, SARIF upload to code scanning; manual llm-live job runs the model on the runner CPU "
      f"(run {CI_RUN}: 6 of 6 valid).", "Done", "Fig. 2; T34–T36"),
@@ -552,11 +568,11 @@ set_cell(T[32].rows[1].cells[2], SUBMIT)
 refcell = T[33].rows[0].cells[0]
 ppr, sz = _fmt(refcell)
 for txt in [
-    "[33] GitHub, Inc., “Uploading a SARIF file to GitHub,” GitHub Docs. [Online]. Available: https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github (accessed Dec. 21, 2026).",
-    "[34] Ollama, “Structured outputs,” Ollama documentation. [Online]. Available: https://docs.ollama.com/capabilities/structured-outputs (accessed Dec. 21, 2026).",
-    "[35] National Vulnerability Database, “CVE-2022-22817,” “CVE-2022-0845” and “CVE-2023-0297.” [Online]. Available: https://nvd.nist.gov/vuln/detail/CVE-2022-22817 (accessed Dec. 21, 2026).",
-    "[36] Python Software Foundation, “tarfile – Extraction filters,” Python 3.13 documentation. [Online]. Available: https://docs.python.org/3.13/library/tarfile.html#extraction-filters (accessed Dec. 21, 2026).",
-    "[37] Python Software Foundation, “hashlib – usedforsecurity,” Python 3.13 documentation. [Online]. Available: https://docs.python.org/3.13/library/hashlib.html (accessed Dec. 21, 2026).",
+    "[33] GitHub, Inc., “Uploading a SARIF file to GitHub,” GitHub Docs. [Online]. Available: https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github (accessed Dec. 22, 2026).",
+    "[34] Ollama, “Structured outputs,” Ollama documentation. [Online]. Available: https://docs.ollama.com/capabilities/structured-outputs (accessed Dec. 22, 2026).",
+    "[35] Fix commits: python-pillow/Pillow 8531b01 (CVE-2022-22817), Lightning-AI/pytorch-lightning 8b7a12c (CVE-2022-0845), pyload/pyload 7d73ba7 (CVE-2023-0297). GitHub. [Online]. Available: https://github.com/python-pillow/Pillow/commit/8531b01d6cdf0b70f256f93092caa2a5d91afc11; https://github.com/Lightning-AI/pytorch-lightning/commit/8b7a12c52e52a06408e9231647839ddb4665e8ae; https://github.com/pyload/pyload/commit/7d73ba7919e594d783b3411d7ddb87885aea782d (accessed Dec. 22, 2026).",
+    "[36] Python Software Foundation, “tarfile – Extraction filters,” Python 3.13 documentation. [Online]. Available: https://docs.python.org/3.13/library/tarfile.html#extraction-filters (accessed Dec. 22, 2026).",
+    "[37] Python Software Foundation, “hashlib – usedforsecurity,” Python 3.13 documentation. [Online]. Available: https://docs.python.org/3.13/library/hashlib.html (accessed Dec. 22, 2026).",
 ]:
     _mk(refcell, ppr, sz, "p", txt)
 
@@ -564,7 +580,7 @@ for txt in [
 fill_rows(T[34], [
     ["J", "[C4] holdout2 cases and SAST results", "30 cases: label, CWE, why safe, engines", "Sec. 08"],
     ["K", "[C4] LLM v3 results per run", "Runs, validity, verdicts, triage effect, latency", "Sec. 08"],
-    ["L", "[C4] Real-world CVE check", "CVE, fix commit, fix lines, detected by", "Sec. 08"],
+    ["L", "[C4] Real-world CVE check", "CVE, fix commit, label lines, detected by", "Sec. 08"],
     ["M", "[C4] Second AI opinion on the labels (Gemini)", "15 blind cases: key vs AI answer", "Sec. 08, 10"],
     ["N", "[C4] Report #3 figures (unchanged)", "Figures 1–5 of Report #3", "Sec. 06–08"],
 ], start=len(T[34].rows))
@@ -638,13 +654,13 @@ elems += [new_par("Appendix K – LLM v3 results per run (flow level; SecurityEv
                     rowsK, [1.9, 0.6, 0.5, 0.9, 0.8, 0.8, 0.7]),
           new_par(f"Temperature 0, seed 42. Source: evidence/{L3_NAME}/analysis.", size=9, italic=True)]
 rowsL = [[r["cve"], r["project"], r["vulnerable_commit"][:10], r["fix"][:10],
-          "; ".join(f"{f}:{','.join(map(str, ls))}" for f, ls in r["fix_lines"].items()),
+          "; ".join(f"{f}:{','.join(map(str, ls))}" for f, ls in r["label_lines"].items()),
           "yes – " + "+".join(sorted({t for h in r["hits"] for t in h["tools"]})) if r["detected"] else "no",
           r["records_total"]] for r in rw]
 elems += [new_par("Appendix L – Real-world check: known CVEs at the parent of the fix commit", bold=True, size=11),
-          new_table(["CVE", "Project", "Vulnerable", "Fix", "Fix lines", "Detected", "Records in folder"],
+          new_table(["CVE", "Project", "Vulnerable", "Fix", "Label lines", "Detected", "Records in folder"],
                     rowsL, [1.0, 1.0, 0.8, 0.8, 1.9, 0.9, 0.7]),
-          new_par("Only the folder of the fixed file was scanned (Bandit, curated Semgrep, CodeQL). Raw outputs are not kept "
+          new_par("Only the folders of the labelled files were scanned (Bandit, curated Semgrep, CodeQL). pyLoad: see D26. Raw outputs are not kept "
                   f"because they quote third-party code; scripts/realworld_cve_scan.py re-creates them. Source: evidence/{RW}.",
                   size=9, italic=True)]
 cmpN = json.load(open(ev / "label-review-ai-gemini-20261222/comparison.json"))
@@ -681,7 +697,7 @@ for e in reversed(elems):
 # ================================================================ captions + Figure 5
 caps2 = {
     "Figure 1": "Figure 1  System architecture v0.4 (green: implemented, or evaluated and target met; orange: evaluated, target not met; grey dashed: planned)",
-    "Figure 2": f"Figure 2  [C4] Live LLM triage on a GitHub-hosted runner (excerpt of the unedited job log of run {CI_RUN})",
+    "Figure 2": f"Figure 2  [C4] Live LLM triage on a GitHub-hosted runner (selected lines of the job log, long lines shortened; run {CI_RUN})",
     "Figure 3": "Figure 3  [C4] The two held-out sets: false-positive records available to the triage layer and safe files flagged",
     "Figure 4": "Figure 4  [C4] False-positive records left on holdout2 after triage (flow level, pre-registered reading)",
 }
@@ -698,6 +714,13 @@ fig5_par.runs[0].text = "Figure 5  [C4] Patch checks on holdout2: share of patch
 for r in fig5_par.runs[1:]:
     r._r.getparent().remove(r._r)
 
+# [Correction] an unfilled builder variable in the submitted Report #3 text
+nfix = 0
+for t in d.tables:
+    for par in t._tbl.iter(qn("w:t")):
+        if par.text and "{L2}" in par.text:
+            par.text = par.text.replace("{L2}", "llm-20261204T175956Z-v2"); nfix += 1
+print("placeholder fixed:", nfix)
 d.core_properties.title = "SE 401 Graduation Project Progress Report #4"
 Path(OUT).parent.mkdir(parents=True, exist_ok=True)
 d.save(OUT)

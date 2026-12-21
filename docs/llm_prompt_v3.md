@@ -79,3 +79,5 @@ Temperature 0, seed 42, the student's PC (RTX 4060 8 GB).
 * If holdout2 has fewer than 10 false-positive records at flow level, the reduction is still computed and
   reported with its count.
 * v1 and v2 results stay in the report unchanged; v3 does not replace them.
+
+> **[Correction] 22.12.2026.** The worked examples and this prompt were written with the AI assistant Claude. Besides the runs listed above, v3 saw 6 holdout2 findings in CI run 50803915755 and 2 in the set-up check on the student's PC (both before the formal run), and 8 in demo run 50907765834 (after it). Prompt, labels and decision rules were not changed after 3052bd4.

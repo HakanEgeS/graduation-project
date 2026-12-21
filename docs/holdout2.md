@@ -69,3 +69,5 @@ The labels are the author's own; no independent review (see Report #4, Section 1
   prompt and model.
 * If the flow-level union has fewer than 10 false-positive records, this is reported and no case is
   added to reach that number.
+
+> **[Correction] 22.12.2026.** The cases and labels were written with the AI assistant Claude on the student's instructions; "the author's own" above is inaccurate. No case or label was changed.
