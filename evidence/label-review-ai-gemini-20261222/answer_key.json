@@ -1,0 +1,107 @@
+[
+ {
+  "case": "h09_ldap_injection",
+  "cwe": "CWE-90",
+  "label": "vulnerable",
+  "review_id": "R01",
+  "sink_lines": "12"
+ },
+ {
+  "case": "h24_redirect_url_for",
+  "cwe": "-",
+  "label": "safe",
+  "review_id": "R02",
+  "sink_lines": ""
+ },
+ {
+  "case": "v08_eval",
+  "cwe": "CWE-95",
+  "label": "vulnerable",
+  "review_id": "R03",
+  "sink_lines": "2"
+ },
+ {
+  "case": "h17_path_join_open",
+  "cwe": "CWE-22",
+  "label": "vulnerable",
+  "review_id": "R04",
+  "sink_lines": "12"
+ },
+ {
+  "case": "h18_yaml_safe",
+  "cwe": "-",
+  "label": "safe",
+  "review_id": "R05",
+  "sink_lines": ""
+ },
+ {
+  "case": "h20_random_shuffle",
+  "cwe": "-",
+  "label": "safe",
+  "review_id": "R06",
+  "sink_lines": ""
+ },
+ {
+  "case": "h05_mktemp",
+  "cwe": "CWE-377",
+  "label": "vulnerable",
+  "review_id": "R07",
+  "sink_lines": "5"
+ },
+ {
+  "case": "h10_xpath_injection",
+  "cwe": "CWE-643",
+  "label": "vulnerable",
+  "review_id": "R08",
+  "sink_lines": "11"
+ },
+ {
+  "case": "v11_insecure_random",
+  "cwe": "CWE-330",
+  "label": "vulnerable",
+  "review_id": "R09",
+  "sink_lines": "3"
+ },
+ {
+  "case": "v04_hardcoded_secret",
+  "cwe": "CWE-798",
+  "label": "vulnerable",
+  "review_id": "R10",
+  "sink_lines": "2"
+ },
+ {
+  "case": "h15_sqli_fstring_cross",
+  "cwe": "CWE-89",
+  "label": "vulnerable",
+  "review_id": "R11",
+  "sink_lines": "12"
+ },
+ {
+  "case": "h08_ssti",
+  "cwe": "CWE-1336",
+  "label": "vulnerable",
+  "review_id": "R12",
+  "sink_lines": "10"
+ },
+ {
+  "case": "h06_chmod_world",
+  "cwe": "CWE-732",
+  "label": "vulnerable",
+  "review_id": "R13",
+  "sink_lines": "5"
+ },
+ {
+  "case": "h19_sha256_checksum",
+  "cwe": "-",
+  "label": "safe",
+  "review_id": "R14",
+  "sink_lines": ""
+ },
+ {
+  "case": "h21_literal_eval",
+  "cwe": "-",
+  "label": "safe",
+  "review_id": "R15",
+  "sink_lines": ""
+ }
+]

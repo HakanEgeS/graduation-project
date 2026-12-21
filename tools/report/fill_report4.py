@@ -270,7 +270,7 @@ prepend(T[8].rows[0].cells[0], [
            f"**live** on its CPU (Fig. 2; first run: 6 of 6 valid answers, about 33 s per finding)."),
     ("li", f"**Real-world check:** at the parent of the fix commit of 3 known CVEs, the engines report {RW_N} of 3 at a "
            "line the fix changed (pytorch-lightning; missed: Pillow's builtins.eval and pyLoad's js2py call)."),
-    ("li", "**Not done:** the independent human label review (^^no reviewer was available; the request to the supervisor of 11.11.2026 found none – to be confirmed by the student^^)."),
+    ("li", "**Not done:** the independent human label review: no human reviewer could be found in time (a request to the supervisor on 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review."),
 ])
 
 # ================================================================ objectives / scope / change control
@@ -295,7 +295,7 @@ prepend(T[11].rows[0].cells[0], [
     ("li", "**Python tarfile default:** case g11 is labelled for the upstream CPython 3.13 default (no extraction filter). "
            "The Linux evaluation environment sets the 'data' filter through a site hook; the behaviour check restores the "
            "upstream default so that the label holds."),
-    ("li", "**Ground truth:** labels remain the author's own; no independent human review (Section 10)."),
+    ("li", "**Ground truth:** labels remain the author's own; no independent human review. Only a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. (Section 10)"),
 ])
 fill_rows(T[12], [
     ["[C4] Second frozen held-out set (holdout2) with 16 safe look-alikes", "Report #3 risk R9 (4 FP records too few)",
@@ -372,7 +372,7 @@ prepend(T[17].rows[0].cells[0], [
 ])
 put_image(T[18].rows[0].cells[0], f"{FIG}/fig1_architecture_v04.png", 6.4)
 prepend(T[19].rows[0].cells[0], [
-    "Changes since Report #3 (Report #3 version in Appendix M):",
+    "Changes since Report #3 (Report #3 version in Appendix N):",
     ("li", "GitHub Actions is implemented (green): tests, scan, SARIF upload, live LLM job."),
     ("li", "A scan entry point for unlabelled code sits next to the evaluation runner."),
     ("li", "The evaluation harness includes holdout2."),
@@ -432,6 +432,8 @@ fill_rows(T[24], [
     ["T44", "[C4] Patches incl. behaviour (4)", "Behaviour check", "Same", "Report", f"14B {PT14}", "Info"],
     ["T45", "[C4] Explanation checks", "Automatic", "holdout2, 7B", "Report", f"flagged line named {EXPL7}", "Info"],
     ["T46", "[C4] Real-world CVEs", "Fix-commit lines", "3 CVEs", "Report", f"{RW_N} of 3 detected", "Info"],
+    ["T47", "[C4] Second AI opinion on labels (not human)", "Blind 15-case kit", "Gemini", "Report",
+     "15/15 labels (kappa 1.0), 10/10 lines; CWE 1 exact, 6 related, 3 different", "Info"],
 ], start=len(T[24].rows))
 
 prepend(T[25].rows[0].cells[0], [
@@ -467,6 +469,8 @@ prepend(T[25].rows[0].cells[0], [
     "missed because the call is written builtins.eval(...), which the eval rules do not match. CVE-2023-0297 (pyLoad) is "
     "missed because no engine models js2py.eval_js as a code-execution sink. The scanned folders produced 44, 31 and 5 "
     "merged records, almost all of them unlabelled warnings.",
+    "**Labels:** a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. The answer key was re-created by content match and its SHA-256 committed (ad8c8df) before the kit "
+    "was sent out (evidence/label-review-ai-gemini-20261222; Appendix M).",
     "**Limitations:** synthetic own cases with author-only labels; holdout2 negatives chosen as hard cases (D21); one "
     "model family; real-world check on 3 CVEs only.",
 ])
@@ -479,7 +483,7 @@ fill_rows(T[27], [
      "Report holdout and holdout2 separately; add naturally occurring code (real-world set)", "H. E. Sarıçayır", "Final report"],
     ["R12 [New] CI live job slow or rate-limited (model download, CPU)", "Med", "Low",
      "Manual trigger only; 6 findings by default; artifacts kept", "H. E. Sarıçayır", "Ongoing"],
-    ["R8 No independent label reviewer", "–", "Med", "[C4] Still open; limitation stated", "H. E. Sarıçayır", "^^to be confirmed^^"],
+    ["R8 No independent label reviewer", "–", "Med", "[C4] Still open: no human reviewer found; AI second opinion (Gemini) only", "H. E. Sarıçayır", "Final report"],
 ], start=len(T[27].rows))
 fill_rows(T[28], [
     ["Explanation rating of the v3 answers (single rater) and error analysis of v3 verdicts", "H. E. Sarıçayır",
@@ -525,8 +529,8 @@ items = [
      f"Attack-scenario step, worked examples, rule against calling unsafe APIs safe; automatic checks: flagged line named "
      f"in {EXPL7} (7B) and 100 % (14B), v2: 65 %; same verdicts on repeat {REP7}. Author rating in the next report.", "Partly done", "T41, T45"),
     ("Obtain independent human verification of the benchmark labels", "Human label review",
-     "Not carried out in cycle 4 (^^no reviewer was available; the request of 11.11.2026 found none – to be confirmed by the student^^). "
-     "Labels remain author-only; reported as a limitation.", "Not done", "Sec. 04"),
+     "Not carried out: no human reviewer could be found in time (request of 11.11.2026 also found none). Instead, a second AI opinion (Gemini, another model family, given the same blind 15-case kit) agrees with all 15 labels (Cohen's kappa 1.0) and all 10 sink lines; CWE: 1 exact, 6 related, 3 different (CWE-284 for CWE-22, CWE-377 and CWE-798). This is not a human review. "
+     "Labels remain author-only; reported as a limitation.", "Not done (AI second opinion only)", "T47; App. M"),
     ("Complete GitHub Actions integration and demonstrate the LLM operating live", "CI + live LLM",
      f"Workflow with tests, scan, SARIF upload to code scanning; manual llm-live job runs the model on the runner CPU "
      f"(run {CI_RUN}: 6 of 6 valid).", "Done", "Fig. 2; T34–T36"),
@@ -539,8 +543,8 @@ fill_rows(T[30], [[EVAL_DATE, a, b, c, s, e] for a, b, c, s, e in items], start=
 prepend(T[31].rows[0].cells[0], [
     f"The evaluation of Report #3 ({EVAL_DATE}, 97/100) asked for six improvements. GitHub Actions with a live LLM job "
     f"and the .docx format are done; the false-positive target is {O3_TXT}; the patch target is {O4_TXT}; explanations "
-    "were addressed in the prompt design and measured; the independent label review was not carried out. Negative "
-    "results are reported as they are.",
+    "were addressed in the prompt design and measured; the independent human label review was not carried out (only a second AI opinion). "
+    "Negative results are reported as they are.",
 ])
 set_cell(T[32].rows[1].cells[2], SUBMIT)
 
@@ -561,7 +565,8 @@ fill_rows(T[34], [
     ["J", "[C4] holdout2 cases and SAST results", "30 cases: label, CWE, why safe, engines", "Sec. 08"],
     ["K", "[C4] LLM v3 results per run", "Runs, validity, verdicts, triage effect, latency", "Sec. 08"],
     ["L", "[C4] Real-world CVE check", "CVE, fix commit, fix lines, detected by", "Sec. 08"],
-    ["M", "[C4] Report #3 figures (unchanged)", "Figures 1–5 of Report #3", "Sec. 06–08"],
+    ["M", "[C4] Second AI opinion on the labels (Gemini)", "15 blind cases: key vs AI answer", "Sec. 08, 10"],
+    ["N", "[C4] Report #3 figures (unchanged)", "Figures 1–5 of Report #3", "Sec. 06–08"],
 ], start=len(T[34].rows))
 
 # new appendices go after the end of Appendix I (its closing note, written by fill_report3.py)
@@ -642,7 +647,17 @@ elems += [new_par("Appendix L – Real-world check: known CVEs at the parent of 
           new_par("Only the folder of the fixed file was scanned (Bandit, curated Semgrep, CodeQL). Raw outputs are not kept "
                   f"because they quote third-party code; scripts/realworld_cve_scan.py re-creates them. Source: evidence/{RW}.",
                   size=9, italic=True)]
-elems.append(new_par("Appendix M – Report #3 figures (baseline evidence, unchanged)", bold=True, size=11))
+cmpN = json.load(open(ev / "label-review-ai-gemini-20261222/comparison.json"))
+rowsN = [[r["review_id"], r["case"], r["key_label"], r["key_cwe"], r["key_sink"] or "–",
+          "yes" if r["reviewer_vulnerable"] else "no", r["reviewer_cwe"] or "–", r["reviewer_line"] or "–",
+          r["cwe_relation"] or "–"] for r in cmpN["rows"]]
+elems += [new_par("Appendix M – Second AI opinion on the labels (Gemini; not a human review)", bold=True, size=11),
+          new_table(["Kit ID", "Case", "Label", "CWE", "Sink", "AI: vuln?", "AI CWE", "AI line", "CWE relation"],
+                    rowsN, [0.5, 1.6, 0.7, 0.7, 0.4, 0.6, 0.7, 0.5, 0.8]),
+          new_par("The same blind kit as prepared for a human reviewer (review/). The form's reviewer sheet names the "
+                  "reviewer as an AI evaluator (Gemini). Key re-created with review/make_key.py; SHA-256 530bb116… committed "
+                  "in ad8c8df before the kit was sent. Comparison: review/compare.py.", size=9, italic=True)]
+elems.append(new_par("Appendix N – Report #3 figures (baseline evidence, unchanged)", bold=True, size=11))
 caps = {18: "Report #3 Figure 1 – System architecture v0.3",
         20: "Report #3 Figure 2 – Console log of LLM run llm-20261204T172620Z",
         22: "Report #3 Figure 3 – The same import-line finding under prompts v1 and v2",
