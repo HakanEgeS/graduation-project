@@ -543,7 +543,8 @@ fill_rows(T[34], [
     ["M", "[C4] Report #3 figures (unchanged)", "Figures 1–5 of Report #3", "Sec. 06–08"],
 ], start=len(T[34].rows))
 
-anchor = d.tables[-1]._tbl          # new appendices go after the last appendix table
+# new appendices go after the end of Appendix I (its closing note, written by fill_report3.py)
+anchor = next(p._p for p in d.paragraphs if p.text.startswith("The model second opinion is not an independent human review"))
 
 
 def new_par(text, bold=False, size=10, italic=False):
@@ -585,7 +586,7 @@ why = {}
 for line in (Path(REPO) / "docs/holdout2.md").read_text(encoding="utf-8").splitlines():
     mm = re.match(r"\| (g\d\d_\w+) \| (.+?) \| (.+?) \|$", line)
     if mm:
-        why[mm.group(1)] = mm.group(3)
+        why[mm.group(1)] = mm.group(3).replace("`", "")
 labels = list(csv.DictReader(open(Path(REPO) / "bench/holdout2/labels_holdout2.csv")))
 pc = {c["case"]: c for c in h2s["per_case"]}
 rowsJ = [[r["case_id"], r["label"], r["cwe"], r["sink_lines"] or "–", r["pattern"],
