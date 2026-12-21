@@ -31,8 +31,8 @@ For a new assistant session: read this file first. It replaces a very long earli
 |---|---|---|---|
 | #1 | Oct 2026 | 94/100 | baseline pipeline (Bandit + Semgrep), 22 feedback items |
 | #2 | 17.11.2026 | 98/100 (evaluated 04.12.2026) | CodeQL, SARIF, CWE logic, frozen holdout, SecurityEval; 12 items for #3 |
-| #3 | due 09.12.2026 | pending – ask the student for the evaluation | 11 of 12 items done; label review cancelled |
-| #4 | planned 29.12.2026 (verify in Blackboard) | – | plan below |
+| #3 | 09.12.2026 | 97/100 (evaluated 21.12.2026) | 6 items for #4 (below) |
+| #4 | due **23.12.2026** | – | cycle-4 state below |
 
 Report #2 evaluation items for #3 and their outcome: (1) independent label review – **not done**
 (no reviewer; blind model second opinion as a supplement, κ = 0.552); (2) real LLM experiments – done;
@@ -89,3 +89,21 @@ assistant environment (branch pushes work; the student creates tags/releases in 
   `scripts/run_llm_experiments.py`, `scripts/analyse_llm_results.py`, inputs in `experiments/llm_inputs/`.
 - Report and video builders: `tools/` (see `tools/README.md`).
 - Demo video (Report #3): Google Drive link in Report #3, Section 09.
+
+## Cycle 4 state (21.12.2026)
+
+Report #3 evaluation items for #4: (1) FP reduction ≥ 50 %; (2) patches ≥ 80 %; (3) explanation accuracy;
+(4) independent human label review – the student decided **not** to do it (reason to be confirmed by him);
+(5) GitHub Actions + LLM running live (student chose: live on the CI runner CPU); (6) submit as .docx.
+
+Done and pushed: holdout2 frozen `165ddc1` (30 cases, 19 FP records at flow level); prompt v3 pre-registered
+`3052bd4` (`docs/llm_prompt_v3.md`); CI `.github/workflows/scan.yml` (tests, scan + SARIF upload, manual
+llm-live job; first live run 50803915755: 6/6 valid on 6 holdout2 findings – disclosed); behaviour checks
+`tests/behaviour/` (validated 28/28); scan CLI `vulnreview/scan.py`; evidence run `20261221T124014Z`; frozen inputs
+`experiments/llm_inputs_c4/`; real-world check `evidence/realworld-20261221T130402Z` (1 of 3 CVEs).
+
+Pending: (a) the student runs `python scripts/run_llm_experiments.py --prompt v3` on his PC and uploads the zip →
+unzip into `evidence/`, `python scripts/analyse_llm_results.py evidence/llm-<id>-v3`; (b) Report #3 .docx from the
+student → `SRC=r3.docx L3=llm-<id>-v3 CI_LOG=<gh run view 50803915755 --log> python tools/report/charts4.py` then
+`python tools/report/fill_report4.py`; yellow items are for the student (progress %, label-review reason, Report #5
+date, demo video link, .docx note). Fixed only: no AI trailers in commits; fake-server plumbing tests must never be committed.
