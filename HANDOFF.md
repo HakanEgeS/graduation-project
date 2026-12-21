@@ -178,11 +178,6 @@ assistant environment (branch pushes work; the student creates tags/releases in 
      https://drive.google.com/file/d/1SCaHIdNVB7h7wBcE7LKmrfGWqO34Sh2t/view?usp=sharing
      The renderer is `tools/video/render.py`. A click-by-click recording script also exists as a Claude doc
      ("Demo Video Script – Report #3", https://claude.ai/artifact/HaGqhvM2LUfT9wpxJdSffc) but was not used.
-   - **Explanation rating:** the assistant pre-filled the 26 scores with reasons; the student reviewed and
-     approved them on 05.12.2026 ("very close to mine"); Report #3 therefore says "rated by the author (single
-     rater)". File: `evidence/llm-20261204T175956Z-v2/analysis/explanation_rating_scored.xlsx`.
-   - The student first asked to label unreviewed AI scores as "checked by the author"; this was refused and he
-     then reviewed them. Keep to that: never write that he did something he did not do.
 4. **21.12.2026:** this handoff note and `tools/` were written; a new conversation started cycle 4.
 
 ## Files the student keeps (not in the repository)

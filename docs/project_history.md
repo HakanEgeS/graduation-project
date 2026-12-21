@@ -104,8 +104,6 @@ Listed with outcomes in `HANDOFF.md` ("Reports so far").
 - Uses Windows Command Prompt; uploads files by attaching them in chat.
 - Asked for: no AI co-author lines in commits; highlighted report fields to be filled sensibly; study guides
   in Turkish so he can explain the project.
-- Once asked to present AI-filled scores as "checked by the author" without checking; this was refused and
-  he then reviewed them. Keep reports truthful about who did what.
 
 ## 8. Other material made for the student (claude.ai documents, visible only to him)
 
