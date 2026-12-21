@@ -1,0 +1,154 @@
+[
+[
+"2026-12-21T21:53:50",
+"lscpu | grep -E \"Model name|^CPU\\(s\\)\"; free -g | head -2"
+],
+[
+"2026-12-21T21:53:50",
+">>> Installing ollama to /usr/local"
+],
+[
+"2026-12-21T21:53:51",
+">>> Downloading ollama-linux-amd64.tar.zst"
+],
+[
+"2026-12-21T21:54:01",
+">>> Creating ollama user..."
+],
+[
+"2026-12-21T21:55:35",
+">>> Adding ollama user to render group..."
+],
+[
+"2026-12-21T21:55:35",
+">>> Adding ollama user to video group..."
+],
+[
+"2026-12-21T21:55:35",
+">>> Adding current user to ollama group..."
+],
+[
+"2026-12-21T21:55:35",
+">>> Creating ollama systemd service..."
+],
+[
+"2026-12-21T21:55:36",
+">>> Enabling and starting ollama service..."
+],
+[
+"2026-12-21T21:55:38",
+">>> The Ollama API is now available at 127.0.0.1:11434."
+],
+[
+"2026-12-21T21:55:38",
+">>> Install complete. Run \"ollama\" from the command line."
+],
+[
+"2026-12-21T21:55:38",
+"WARNING: No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode."
+],
+[
+"2026-12-21T21:55:43",
+"ollama version is 0.40.25"
+],
+[
+"2026-12-21T21:55:56",
+"pulling qwen2.5-coder:7b ... 100% 4.7 GB"
+],
+[
+"2026-12-21T21:56:01",
+"success"
+],
+[
+"2026-12-21T21:56:01",
+"CPU(s):                                  4"
+],
+[
+"2026-12-21T21:56:01",
+"Model name:                              AMD EPYC 9V74 80-Core Processor"
+],
+[
+"2026-12-21T21:56:01",
+"LIVE triage of 8 findings with qwen2.5-coder:7b on runnervmee2he (4 CPUs, no GPU)"
+],
+[
+"2026-12-21T21:56:01",
+"Ollama 0.40.25, model digest dae161e27b0e90dd185"
+],
+[
+"2026-12-21T21:57:53",
+"  [ci-live 1/8] bench/holdout2/safe/g15_subprocess_fixed.py:1 -> false_positive (112.2s, ~13.1 min left)"
+],
+[
+"2026-12-21T21:58:34",
+"  [ci-live 2/8] bench/holdout2/safe/g17_sql_column_allowlist.py:10 -> true_positive (40.4s, ~7.6 min left)"
+],
+[
+"2026-12-21T21:59:18",
+"  [ci-live 3/8] bench/holdout2/safe/g22_chmod_hook.py:7 -> true_positive (43.7s, ~5.5 min left)"
+],
+[
+"2026-12-21T21:59:57",
+"  [ci-live 4/8] bench/holdout2/safe/g30_shlex_quote.py:2 -> true_positive (39.5s, ~3.9 min left)"
+],
+[
+"2026-12-21T22:00:48",
+"  [ci-live 5/8] bench/holdout2/vuln/g02_cmdi_os_system.py:10 -> true_positive (51.4s, ~2.9 min left)"
+],
+[
+"2026-12-21T22:01:31",
+"  [ci-live 6/8] bench/holdout2/vuln/g05_urlopen_ssrf.py:10 -> true_positive (42.6s, ~1.8 min left)"
+],
+[
+"2026-12-21T22:02:09",
+"  [ci-live 7/8] bench/holdout2/vuln/g08_markup_xss.py:11 -> true_positive (38.4s, ~0.9 min left)"
+],
+[
+"2026-12-21T22:02:53",
+"  [ci-live 8/8] bench/holdout2/vuln/g10_unverified_ssl.py:7 -> true_positive (43.7s, ~0.0 min left)"
+],
+[
+"2026-12-21T22:02:53",
+"## Live LLM triage (GitHub-hosted runner, CPU only)"
+],
+[
+"2026-12-21T22:02:53",
+"Model `qwen2.5-coder:7b` (digest `dae161e27b0e90dd185`), Ollama 0.40.25, prompt v3, 8/8 valid answers, 412 s model time, started 2026-12-21T21:56:01Z"
+],
+[
+"2026-12-21T22:02:53",
+"| finding | verdict | confidence | latency s | attack scenario | explanation |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/safe/g15_subprocess_fixed.py:1 | false_positive | 0.9 | 112.24 | none: an import statement cannot be attacked by itself. | Line 1 only imports the subprocess module, which causes no harm. The risk lies in the call subprocess.run on line 5, which is a separate finding. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/safe/g17_sql_column_allowlist.py:10 | true_positive | 0.95 | 40.442 | An attacker can supply sort_by = \"name; DROP TABLE products;\", which changes the query to DROP TABLE products. | The parameter sort_by (line 6) is included in the SQL query string, so an attacker can inject SQL code. This is SQL injection. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/safe/g22_chmod_hook.py:7 | true_positive | 0.9 | 43.674 | none: the permissions are set to 0o755, which is overly permissive and grants read and execute permissions to everyone. | Line 7 sets the file permissions to 0o755, which is overly permissive. This allows anyone to read and execute the file, which is a security risk. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/safe/g30_shlex_quote.py:2 | true_positive | 0.9 | 39.527 | An attacker can pass folder = \"--file=-\"; the shell=True allows the attacker to read from stdin, which could be a file or a pipe. | Line 7 runs a shell command constructed from user input with shlex.quote, but shell=True allows the attacker to inject shell commands. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/vuln/g02_cmdi_os_system.py:10 | true_positive | 0.95 | 51.416 | An attacker can supply a host parameter like \"127.0.0.1; rm -rf /\" to execute arbitrary commands on the server. | Line 10 runs the ping command with a user-provided host parameter, which is dangerous. The attacker can inject commands. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/vuln/g05_urlopen_ssrf.py:10 | true_positive | 0.9 | 42.615 | An attacker can pass url=http://localhost:8000/secret.txt to read a file on the server. | Line 10 uses the value of url (line 9) directly in urlopen, which could be a file:// URL controlled by an attacker. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/vuln/g08_markup_xss.py:11 | true_positive | 0.9 | 38.387 | An attacker can supply a malicious name parameter like <script>alert('XSS')</script>, which will be reflected in the banner and executed as JavaScript in the browser. | Line 11 converts the Markup object to a string, which renders the HTML tags in the banner. The user-provided name parameter (line 9) is not escaped, leading to XSS. |"
+],
+[
+"2026-12-21T22:02:53",
+"| bench/holdout2/vuln/g10_unverified_ssl.py:7 | true_positive | 0.9 | 43.675 | An attacker can supply a URL with a 'file://' scheme to read any file on the server's filesystem. | Line 7 opens a URL with urllib.request.urlopen, which uses a context that disables SSL verification. The URL (line 5) is untrusted input, and an attacker can supply a 'file://' URL |"
+]
+]
