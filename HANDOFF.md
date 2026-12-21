@@ -12,6 +12,8 @@ For a new assistant session: read this file first. It replaces a very long earli
 
 ## Course rules and grading – read first
 
+**`docs/project_history.md`** has the full timeline, report-by-report details, the supervisor's Report #1
+feedback, decisions, environment lessons, how the student works and links to earlier study guides.
 **`docs/course_requirements.md`** summarises the reporting rules, the template sections, the 100-point
 rubric (8 criteria and weights) and the grades so far. The original course documents (reporting rules,
 template, rubric, distribution list) and the supervisor's written evaluations are with the student: ask
