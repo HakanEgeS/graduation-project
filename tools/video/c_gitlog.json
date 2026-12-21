@@ -1,0 +1,63 @@
+{
+"cmd": "git log --oneline | head -14",
+"rc": 0,
+"lines": [
+[
+0.0,
+"f03b9ea Privacy fix: redact tool messages and secrets in comparisons before sending"
+],
+[
+0.0,
+"2faa3df LLM run 2 (pre-registered prompt v2) evidence and analysis"
+],
+[
+0.0,
+"008bc55 Keep Windows LLM evidence byte-exact (no EOL conversion) and store the original zip"
+],
+[
+0.0,
+"6934dda LLM run 1 (prompt v1) evidence and analysis; pre-registered prompt v2"
+],
+[
+0.0,
+"ab31cce Ignore local LLM demo logs"
+],
+[
+0.0,
+"3670a38 README: cycle-3 layout, flow labels, CWE corrections, LLM experiment"
+],
+[
+0.0,
+"89d13c8 LLM analysis: compare against the non-LLM import-warning filter baseline"
+],
+[
+0.0,
+"acf5eab Root-cause analysis of missed vulnerabilities, false positives and CWE disagreements (cycle 3)"
+],
+[
+0.0,
+"c398a05 LLM runner: use 127.0.0.1 and bypass system proxies for the local Ollama endpoint"
+],
+[
+0.0,
+"4e5f477 Cycle 3: LLM experiment package (local Ollama), privacy hardening, analysis script, new evidence run"
+],
+[
+0.0,
+"112aa40 Cycle 3: flow-level labels and scoring, CWE corrections table, renamed holdout variant"
+],
+[
+0.0,
+"0df1860 Privacy guard checks real paths; tests for guard and LLM call logging; evidence notes"
+],
+[
+0.0,
+"ff6a6cb README: layout and reproduction steps for cycle 2"
+],
+[
+0.0,
+"e3136eb Docs: Semgrep rule curation procedure, effect on recall/CWE/runtime, defect found"
+]
+],
+"total": 0.0
+}

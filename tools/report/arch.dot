@@ -1,0 +1,47 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, nodesep=0.35, ranksep=0.42, dpi=200, pad=0.2];
+  node  [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=12, penwidth=1.6, margin="0.14,0.06"];
+  edge  [color="#555555", arrowsize=0.7, penwidth=1.1];
+  node [fillcolor="#D9EAD3", color="#1E7B34"];
+
+  leg [shape=plaintext, style="", label=<<TABLE BORDER="1" COLOR="#BBBBAA" CELLBORDER="1" CELLSPACING="6" CELLPADDING="5" STYLE="ROUNDED">
+    <TR><TD BORDER="0" ALIGN="LEFT"><FONT POINT-SIZE="10">Legend</FONT></TD>
+    <TD BGCOLOR="#D9EAD3" COLOR="#1E7B34" STYLE="ROUNDED"><FONT POINT-SIZE="10">Implemented</FONT></TD>
+    <TD BGCOLOR="#FCE5CD" COLOR="#B45F06" STYLE="ROUNDED"><FONT POINT-SIZE="10">Implemented and evaluated, target not met</FONT></TD>
+    <TD BGCOLOR="#F3F3F3" COLOR="#888888" STYLE="ROUNDED"><FONT POINT-SIZE="10">Planned (dashed)</FONT></TD></TR></TABLE>>];
+  src [label="Source code directory\n(PR input planned)"];
+  run [label="Evidence runner  vulnreview.run (v0.3.0)\nraw outputs, command log, env, SHA256SUMS"];
+  src -> run;
+  {rank=same; leg; src}
+
+
+  subgraph cluster_det { label="1  Detection layer"; labeljust=l; color="#999999"; style=rounded;
+    cq [label="CodeQL 2.27.4\npython-security-extended"];
+    sg [label="Semgrep 1.182.1\ncurated 261 security rules"];
+    bd [label="Bandit 1.9.4\n(AST rules)"];
+  }
+  run -> cq; run -> sg; run -> bd;
+
+  subgraph cluster_norm { label="2  Normalisation layer"; labeljust=l; color="#999999"; style=rounded;
+    corr [label="[C3] CWE correction table\n9 rule corrections, original CWE kept"];
+    merge [label="Finding schema + CWE-aware merge\n(file, line, related CWE; all candidates kept)"];
+    ev [label="Evaluation harness [C3]\nsink + flow level; dev / holdout /\nrenamed holdout / SecurityEval"];
+    sarif [label="SARIF 2.1.0 export\n(validated against OASIS schema)"];
+  }
+  cq -> corr; sg -> corr; bd -> corr; corr -> merge; merge -> ev; merge -> sarif;
+
+  subgraph cluster_ai { label="3  AI review layer"; labeljust=l; color="#999999"; style=rounded;
+    llm [label="Local model (Ollama)\nqwen2.5-coder:7b, RTX 4060", shape=cylinder, fillcolor="#D9EAD3"];
+    priv [label="[C3] Privacy guard\n±8 lines, secret redaction,\nlocal endpoint, dry-run"];
+    tri [label="LLM triage (prompts v1, v2)\n592 logged calls: no FP reduction", fillcolor="#FCE5CD", color="#B45F06"];
+    fix [label="CWE explanation + fix\npatches: 18 of 24 pass checks", fillcolor="#FCE5CD", color="#B45F06"];
+  }
+  merge -> priv -> tri; tri -> llm [dir=both, style=dotted]; tri -> fix;
+
+  subgraph cluster_out { label="4  Output layer"; labeljust=l; color="#999999"; style=rounded;
+    cli [label="CLI / JSON + SARIF report\n+ JSONL LLM logs"];
+    gha [label="GitHub Actions\nPR comment", fillcolor="#F3F3F3", color="#888888", style="rounded,dashed,filled"];
+    web [label="Web dashboard", fillcolor="#F3F3F3", color="#888888", style="rounded,dashed,filled"];
+  }
+  sarif -> cli; fix -> cli; fix -> gha [style=dashed]; fix -> web [style=dashed];
+}

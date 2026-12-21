@@ -1,0 +1,11 @@
+{
+"cmd": "python3 -m vulnreview.llm_triage --findings experiments/llm_inputs/merged-dev.json --limit 8 --dry-run --out demo-dryrun.jsonl",
+"rc": 0,
+"lines": [
+[
+0.06,
+"{\"run_label\": \"merged-dev\", \"records\": 8, \"valid\": 0, \"invalid_attempts\": 0, \"model_seconds\": 0.0, \"redactions\": 2, \"dry_run\": true, \"log\": \"demo-dryrun.jsonl\", \"prompt_version\": \"v1\"}"
+]
+],
+"total": 0.07
+}
