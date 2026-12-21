@@ -27,6 +27,10 @@ on:
         type: choice
         options: [own-code, holdout2-demo]
         default: own-code
+      spread:
+        description: "Pick the findings evenly over the list (otherwise the first ones)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -122,7 +126,8 @@ jobs:
         env:
           MODEL: ${{ inputs.model }}
           N_FINDINGS: ${{ inputs.findings }}
-        run: python scripts/ci_llm_live.py scan-out/merged.json --model "$MODEL" --limit "$N_FINDINGS" --out llm-live
+          SPREAD: ${{ inputs.spread && '--spread' || '' }}
+        run: python scripts/ci_llm_live.py scan-out/merged.json --model "$MODEL" --limit "$N_FINDINGS" $SPREAD --out llm-live
       - uses: actions/upload-artifact@v4
         if: always()
         with:

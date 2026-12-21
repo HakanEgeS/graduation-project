@@ -25,9 +25,16 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=6)
     ap.add_argument("--prompt", default="v3")
     ap.add_argument("--out", type=Path, default=Path("llm-live"))
+    ap.add_argument("--spread", action="store_true",
+                    help="take --limit findings spread evenly over the list instead of the first ones")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    recs = json.loads(a.findings.read_text(encoding="utf-8"))[: a.limit]
+    allrecs = json.loads(a.findings.read_text(encoding="utf-8"))
+    if a.spread and len(allrecs) > a.limit:
+        step = len(allrecs) / a.limit
+        recs = [allrecs[int(i * step)] for i in range(a.limit)]
+    else:
+        recs = allrecs[: a.limit]
     env = lt.environment(a.endpoint, a.model)
     env.update({"runner": os.environ.get("RUNNER_NAME", "local"), "github_run_id": os.environ.get("GITHUB_RUN_ID"),
                 "github_sha": os.environ.get("GITHUB_SHA"), "cpu_count": os.cpu_count(),
