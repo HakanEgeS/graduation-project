@@ -10,6 +10,15 @@ For a new assistant session: read this file first. It replaces a very long earli
 - **Project:** AI-Powered Vulnerability Detection and Secure Code Review System (this repository).
 - **Language:** the student writes in Turkish; reports, code, commits and docs are in English.
 
+## Course rules and grading – read first
+
+**`docs/course_requirements.md`** summarises the reporting rules, the template sections, the 100-point
+rubric (8 criteria and weights) and the grades so far. The original course documents (reporting rules,
+template, rubric, distribution list) and the supervisor's written evaluations are with the student: ask
+him to upload them when exact wording matters. Key points: Blackboard only, .docx only, English only,
+exact deadline (one minute late = not accepted), cumulative report in the official template, honest
+reporting of failures, IEEE citations, and a demo video for the Blackboard video submission area.
+
 ## Working rules agreed with the student
 
 - **No AI attribution in commits:** never add `Co-Authored-By: Claude` or `Claude-Session` trailers.
