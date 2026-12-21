@@ -1,0 +1,29 @@
+{
+ "platform": "Windows-11-10.0.26300-SP0",
+ "python": "3.13.14",
+ "machine": "AMD64",
+ "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+ "endpoint": "http://127.0.0.1:11434/v1",
+ "model": "qwen2.5-coder:14b",
+ "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+ "ollama_version": "0.40.25",
+ "model_details": {
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen2",
+   "families": [
+    "qwen2"
+   ],
+   "parameter_size": "14.8B",
+   "quantization_level": "Q4_K_M"
+  },
+  "model_info": {
+   "general.architecture": "qwen2",
+   "general.parameter_count": 14770033664,
+   "qwen2.context_length": 32768
+  },
+  "modified_at": "2026-12-21T22:26:56.5033719+03:00"
+ },
+ "gpu": "NVIDIA GeForce RTX 4060, 621.47, 8188 MiB"
+}

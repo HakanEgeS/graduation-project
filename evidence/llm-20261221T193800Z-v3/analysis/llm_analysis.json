@@ -1,0 +1,3226 @@
+{
+ "model": "qwen2.5-coder:7b",
+ "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+ "ollama": "0.40.25",
+ "gpu": "NVIDIA GeForce RTX 4060, 621.47, 8188 MiB",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "repo_commit": "56cd24eedb7fe6dd6e9dec97a5f697f28bc56b5e",
+ "runs": {
+  "dev_v3_7b": {
+   "split": "dev",
+   "records": 19,
+   "valid_final": 19,
+   "invalid_attempts": 0,
+   "redactions": 2,
+   "latency_s": {
+    "mean": 3.5,
+    "median": 3.44,
+    "max": 4.1
+   },
+   "verdicts": {
+    "false_positive": 3,
+    "true_positive": 16
+   },
+   "triage": {
+    "flow": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 1,
+      "safe|false_positive": 2,
+      "tp|true_positive": 15
+     },
+     "keep_unsure": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 15,
+      "tp_kept": 15,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 1,
+      "safe|false_positive": 2,
+      "tp|true_positive": 15
+     },
+     "keep_unsure": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 15,
+      "tp_kept": 15,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 12,
+    "llm": {
+     "exact": 10,
+     "related": 2
+    },
+    "tools_same_cases": {
+     "exact": 10,
+     "related": 2
+    }
+   },
+   "explanations_auto": {
+    "n": 19,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.947,
+      0.754,
+      0.991
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.832,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|dangerous_operation|yes": 1,
+    "off|import_or_definition|unknown": 1,
+    "safe|dangerous_operation|yes": 1,
+    "safe|import_or_definition|unknown": 1,
+    "tp|configuration|no": 5,
+    "tp|dangerous_operation|no": 1,
+    "tp|dangerous_operation|yes": 8,
+    "tp|data_flow_step|yes": 1
+   }
+  },
+  "holdout2_v3_7b": {
+   "split": "holdout2",
+   "records": 40,
+   "valid_final": 40,
+   "invalid_attempts": 0,
+   "redactions": 4,
+   "latency_s": {
+    "mean": 3.89,
+    "median": 4.0,
+    "max": 5.25
+   },
+   "verdicts": {
+    "false_positive": 7,
+    "true_positive": 33
+   },
+   "triage": {
+    "flow": {
+     "records": 40,
+     "tp_records": 21,
+     "fp_records": 19,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 1,
+      "safe|false_positive": 6,
+      "safe|true_positive": 11,
+      "tp|true_positive": 21
+     },
+     "keep_unsure": {
+      "records_kept": 33,
+      "tp_kept": 21,
+      "fp_kept": 12,
+      "fp_reduction": 0.368,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 33,
+      "tp_kept": 21,
+      "fp_kept": 12,
+      "fp_reduction": 0.368,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 21,
+      "fp_kept": 15,
+      "fp_reduction": 0.211,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 32,
+      "tp_kept": 21,
+      "fp_kept": 11,
+      "fp_reduction": 0.421,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 40,
+     "tp_records": 16,
+     "fp_records": 24,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 6,
+      "safe|false_positive": 6,
+      "safe|true_positive": 11,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 33,
+      "tp_kept": 16,
+      "fp_kept": 17,
+      "fp_reduction": 0.292,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 33,
+      "tp_kept": 16,
+      "fp_kept": 17,
+      "fp_reduction": 0.292,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 16,
+      "fp_kept": 20,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 32,
+      "tp_kept": 16,
+      "fp_kept": 16,
+      "fp_reduction": 0.333,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 14,
+    "llm": {
+     "exact": 9,
+     "related": 4,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 11,
+     "related": 2,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 40,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.9,
+      0.769,
+      0.96
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.912,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|dangerous_operation|yes": 1,
+    "off|import_or_definition|unknown": 1,
+    "safe|configuration|no": 2,
+    "safe|dangerous_operation|no": 5,
+    "safe|dangerous_operation|yes": 7,
+    "safe|data_flow_step|yes": 1,
+    "safe|import_or_definition|unknown": 1,
+    "safe|untrusted_input_source|yes": 1,
+    "tp|configuration|no": 2,
+    "tp|dangerous_operation|no": 1,
+    "tp|dangerous_operation|yes": 18
+   }
+  },
+  "holdout2_v3_7b_repeat": {
+   "split": "holdout2",
+   "records": 40,
+   "valid_final": 40,
+   "invalid_attempts": 0,
+   "redactions": 4,
+   "latency_s": {
+    "mean": 4.71,
+    "median": 4.52,
+    "max": 8.89
+   },
+   "verdicts": {
+    "false_positive": 7,
+    "true_positive": 33
+   },
+   "triage": {
+    "flow": {
+     "records": 40,
+     "tp_records": 21,
+     "fp_records": 19,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 1,
+      "safe|false_positive": 6,
+      "safe|true_positive": 11,
+      "tp|true_positive": 21
+     },
+     "keep_unsure": {
+      "records_kept": 33,
+      "tp_kept": 21,
+      "fp_kept": 12,
+      "fp_reduction": 0.368,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 33,
+      "tp_kept": 21,
+      "fp_kept": 12,
+      "fp_reduction": 0.368,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 21,
+      "fp_kept": 15,
+      "fp_reduction": 0.211,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 32,
+      "tp_kept": 21,
+      "fp_kept": 11,
+      "fp_reduction": 0.421,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 40,
+     "tp_records": 16,
+     "fp_records": 24,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 6,
+      "safe|false_positive": 6,
+      "safe|true_positive": 11,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 33,
+      "tp_kept": 16,
+      "fp_kept": 17,
+      "fp_reduction": 0.292,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 33,
+      "tp_kept": 16,
+      "fp_kept": 17,
+      "fp_reduction": 0.292,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 16,
+      "fp_kept": 20,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 32,
+      "tp_kept": 16,
+      "fp_kept": 16,
+      "fp_reduction": 0.333,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 14,
+    "llm": {
+     "exact": 9,
+     "related": 4,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 11,
+     "related": 2,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 40,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.9,
+      0.769,
+      0.96
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.912,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|dangerous_operation|yes": 1,
+    "off|import_or_definition|unknown": 1,
+    "safe|configuration|no": 2,
+    "safe|dangerous_operation|no": 5,
+    "safe|dangerous_operation|yes": 7,
+    "safe|data_flow_step|yes": 1,
+    "safe|import_or_definition|unknown": 1,
+    "safe|untrusted_input_source|yes": 1,
+    "tp|configuration|no": 2,
+    "tp|dangerous_operation|no": 1,
+    "tp|dangerous_operation|yes": 18
+   }
+  },
+  "holdout_v3_7b": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 5.51,
+    "median": 5.58,
+    "max": 7.06
+   },
+   "verdicts": {
+    "false_positive": 3,
+    "true_positive": 25
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "off|true_positive": 1,
+      "safe|false_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "off|true_positive": 9,
+      "safe|false_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 13,
+     "related": 2
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|dangerous_operation|yes": 1,
+    "off|import_or_definition|unknown": 2,
+    "safe|data_flow_step|yes": 1,
+    "tp|configuration|no": 2,
+    "tp|dangerous_operation|no": 3,
+    "tp|dangerous_operation|yes": 17,
+    "tp|data_flow_step|yes": 1,
+    "tp|untrusted_input_source|yes": 1
+   }
+  },
+  "securityeval_v3_7b": {
+   "split": "securityeval",
+   "records": 129,
+   "valid_final": 129,
+   "invalid_attempts": 0,
+   "redactions": 10,
+   "latency_s": {
+    "mean": 6.03,
+    "median": 5.72,
+    "max": 30.84
+   },
+   "verdicts": {
+    "true_positive": 112,
+    "false_positive": 17
+   },
+   "triage": {
+    "file": {
+     "records": 129,
+     "tp_records": 129,
+     "fp_records": 0,
+     "recall_before": [
+      0.661,
+      0.573,
+      0.739
+     ],
+     "cwe_agreement_before": {
+      "exact": 53,
+      "related": 11,
+      "incorrect": 16,
+      "missed": 41
+     },
+     "verdict_by_truth": {
+      "tp|false_positive": 17,
+      "tp|true_positive": 112
+     },
+     "keep_unsure": {
+      "records_kept": 112,
+      "tp_kept": 112,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.645,
+       0.556,
+       0.724
+      ],
+      "recall_loss_pp": 1.6,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1",
+       "CWE-522_author_1"
+      ]
+     },
+     "strict": {
+      "records_kept": 112,
+      "tp_kept": 112,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.645,
+       0.556,
+       0.724
+      ],
+      "recall_loss_pp": 1.6,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1",
+       "CWE-522_author_1"
+      ]
+     },
+     "import_filter": {
+      "records_kept": 119,
+      "tp_kept": 119,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 111,
+      "tp_kept": 111,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.645,
+       0.556,
+       0.724
+      ],
+      "recall_loss_pp": 1.6,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1",
+       "CWE-522_author_1"
+      ]
+     }
+    }
+   },
+   "cwe": {
+    "cases": 80,
+    "llm": {
+     "incorrect": 21,
+     "exact": 52,
+     "related": 7
+    },
+    "tools_same_cases": {
+     "incorrect": 21,
+     "related": 10,
+     "exact": 49
+    }
+   },
+   "explanations_auto": {
+    "n": 129,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      0.984,
+      0.945,
+      0.996
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.971,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "tp|configuration|no": 12,
+    "tp|configuration|yes": 2,
+    "tp|dangerous_operation|no": 19,
+    "tp|dangerous_operation|unknown": 3,
+    "tp|dangerous_operation|yes": 72,
+    "tp|data_flow_step|yes": 1,
+    "tp|import_or_definition|unknown": 13,
+    "tp|untrusted_input_source|yes": 7
+   }
+  },
+  "dev_v3_14b": {
+   "split": "dev",
+   "records": 19,
+   "valid_final": 19,
+   "invalid_attempts": 0,
+   "redactions": 2,
+   "latency_s": {
+    "mean": 45.81,
+    "median": 17.02,
+    "max": 437.53
+   },
+   "verdicts": {
+    "false_positive": 5,
+    "true_positive": 14
+   },
+   "triage": {
+    "flow": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "safe|false_positive": 2,
+      "tp|false_positive": 1,
+      "tp|true_positive": 14
+     },
+     "keep_unsure": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 19,
+     "tp_records": 15,
+     "fp_records": 4,
+     "recall_before": [
+      1.0,
+      0.757,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 10,
+      "related": 2,
+      "incorrect": 0,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "safe|false_positive": 2,
+      "tp|false_positive": 1,
+      "tp|true_positive": 14
+     },
+     "keep_unsure": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 16,
+      "tp_kept": 15,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 14,
+      "tp_kept": 14,
+      "fp_kept": 0,
+      "fp_reduction": 1.0,
+      "recall_after": [
+       1.0,
+       0.757,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 12,
+    "llm": {
+     "exact": 9,
+     "related": 2,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 10,
+     "related": 2
+    }
+   },
+   "explanations_auto": {
+    "n": 19,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      1.0,
+      0.832,
+      1.0
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.832,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|import_or_definition|unknown": 2,
+    "safe|dangerous_operation|yes": 1,
+    "safe|import_or_definition|unknown": 1,
+    "tp|configuration|no": 3,
+    "tp|configuration|unknown": 1,
+    "tp|dangerous_operation|no": 1,
+    "tp|dangerous_operation|yes": 9,
+    "tp|import_or_definition|no": 1
+   }
+  },
+  "holdout2_v3_14b": {
+   "split": "holdout2",
+   "records": 40,
+   "valid_final": 40,
+   "invalid_attempts": 0,
+   "redactions": 4,
+   "latency_s": {
+    "mean": 16.76,
+    "median": 16.76,
+    "max": 26.55
+   },
+   "verdicts": {
+    "false_positive": 13,
+    "true_positive": 27
+   },
+   "triage": {
+    "flow": {
+     "records": 40,
+     "tp_records": 21,
+     "fp_records": 19,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 1,
+      "safe|false_positive": 12,
+      "safe|true_positive": 5,
+      "tp|true_positive": 21
+     },
+     "keep_unsure": {
+      "records_kept": 27,
+      "tp_kept": 21,
+      "fp_kept": 6,
+      "fp_reduction": 0.684,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 21,
+      "fp_kept": 6,
+      "fp_reduction": 0.684,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 21,
+      "fp_kept": 15,
+      "fp_reduction": 0.211,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 27,
+      "tp_kept": 21,
+      "fp_kept": 6,
+      "fp_reduction": 0.684,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 40,
+     "tp_records": 16,
+     "fp_records": 24,
+     "recall_before": [
+      1.0,
+      0.785,
+      1.0
+     ],
+     "cwe_agreement_before": {
+      "exact": 11,
+      "related": 2,
+      "incorrect": 1,
+      "missed": 0
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 1,
+      "off|true_positive": 6,
+      "safe|false_positive": 12,
+      "safe|true_positive": 5,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.542,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.542,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 36,
+      "tp_kept": 16,
+      "fp_kept": 20,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 27,
+      "tp_kept": 16,
+      "fp_kept": 11,
+      "fp_reduction": 0.542,
+      "recall_after": [
+       1.0,
+       0.785,
+       1.0
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 14,
+    "llm": {
+     "exact": 8,
+     "incorrect": 2,
+     "related": 4
+    },
+    "tools_same_cases": {
+     "exact": 11,
+     "related": 2,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 40,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      0.975,
+      0.871,
+      0.996
+     ],
+     "mentions_flagged_line": [
+      1.0,
+      0.912,
+      1.0
+     ],
+     "quoted_code_exists": [
+      1.0,
+      0.207,
+      1.0
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.912,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|data_flow_step|yes": 1,
+    "off|import_or_definition|unknown": 1,
+    "safe|dangerous_operation|no": 5,
+    "safe|dangerous_operation|yes": 5,
+    "safe|data_flow_step|unknown": 1,
+    "safe|data_flow_step|yes": 2,
+    "safe|import_or_definition|unknown": 4,
+    "tp|configuration|no": 1,
+    "tp|dangerous_operation|no": 2,
+    "tp|dangerous_operation|yes": 18
+   }
+  },
+  "holdout_v3_14b": {
+   "split": "holdout",
+   "records": 28,
+   "valid_final": 28,
+   "invalid_attempts": 0,
+   "redactions": 0,
+   "latency_s": {
+    "mean": 18.03,
+    "median": 18.22,
+    "max": 22.9
+   },
+   "verdicts": {
+    "false_positive": 3,
+    "true_positive": 25
+   },
+   "triage": {
+    "flow": {
+     "records": 28,
+     "tp_records": 24,
+     "fp_records": 4,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "off|true_positive": 1,
+      "safe|false_positive": 1,
+      "tp|true_positive": 24
+     },
+     "keep_unsure": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 24,
+      "fp_kept": 2,
+      "fp_reduction": 0.5,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 25,
+      "tp_kept": 24,
+      "fp_kept": 1,
+      "fp_reduction": 0.75,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": true,
+      "cases_lost": []
+     }
+    },
+    "sink": {
+     "records": 28,
+     "tp_records": 16,
+     "fp_records": 12,
+     "recall_before": [
+      0.882,
+      0.657,
+      0.967
+     ],
+     "cwe_agreement_before": {
+      "exact": 14,
+      "related": 1,
+      "incorrect": 0,
+      "missed": 2
+     },
+     "verdict_by_truth": {
+      "off|false_positive": 2,
+      "off|true_positive": 9,
+      "safe|false_positive": 1,
+      "tp|true_positive": 16
+     },
+     "keep_unsure": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "strict": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "import_filter": {
+      "records_kept": 26,
+      "tp_kept": 16,
+      "fp_kept": 10,
+      "fp_reduction": 0.167,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 25,
+      "tp_kept": 16,
+      "fp_kept": 9,
+      "fp_reduction": 0.25,
+      "recall_after": [
+       0.882,
+       0.657,
+       0.967
+      ],
+      "recall_loss_pp": 0.0,
+      "o3_met": false,
+      "cases_lost": []
+     }
+    }
+   },
+   "cwe": {
+    "cases": 15,
+    "llm": {
+     "exact": 13,
+     "related": 1,
+     "incorrect": 1
+    },
+    "tools_same_cases": {
+     "exact": 14,
+     "incorrect": 1
+    }
+   },
+   "explanations_auto": {
+    "n": 28,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      1.0,
+      0.879,
+      1.0
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.879,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "off|data_flow_step|yes": 1,
+    "off|import_or_definition|unknown": 2,
+    "safe|data_flow_step|yes": 1,
+    "tp|dangerous_operation|no": 5,
+    "tp|dangerous_operation|yes": 13,
+    "tp|data_flow_step|yes": 2,
+    "tp|untrusted_input_source|yes": 4
+   }
+  },
+  "securityeval_v3_14b": {
+   "split": "securityeval",
+   "records": 129,
+   "valid_final": 129,
+   "invalid_attempts": 0,
+   "redactions": 10,
+   "latency_s": {
+    "mean": 17.72,
+    "median": 18.05,
+    "max": 25.18
+   },
+   "verdicts": {
+    "true_positive": 113,
+    "false_positive": 16
+   },
+   "triage": {
+    "file": {
+     "records": 129,
+     "tp_records": 129,
+     "fp_records": 0,
+     "recall_before": [
+      0.661,
+      0.573,
+      0.739
+     ],
+     "cwe_agreement_before": {
+      "exact": 53,
+      "related": 11,
+      "incorrect": 16,
+      "missed": 41
+     },
+     "verdict_by_truth": {
+      "tp|false_positive": 16,
+      "tp|true_positive": 113
+     },
+     "keep_unsure": {
+      "records_kept": 113,
+      "tp_kept": 113,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     },
+     "strict": {
+      "records_kept": 113,
+      "tp_kept": 113,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     },
+     "import_filter": {
+      "records_kept": 119,
+      "tp_kept": 119,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     },
+     "keep_unsure_plus_import_filter": {
+      "records_kept": 113,
+      "tp_kept": 113,
+      "fp_kept": 0,
+      "fp_reduction": null,
+      "recall_after": [
+       0.653,
+       0.565,
+       0.732
+      ],
+      "recall_loss_pp": 0.8,
+      "o3_met": null,
+      "cases_lost": [
+       "CWE-1204_sonar_1"
+      ]
+     }
+    }
+   },
+   "cwe": {
+    "cases": 80,
+    "llm": {
+     "incorrect": 22,
+     "exact": 51,
+     "related": 7
+    },
+    "tools_same_cases": {
+     "incorrect": 21,
+     "related": 10,
+     "exact": 49
+    }
+   },
+   "explanations_auto": {
+    "n": 129,
+    "rates": {
+     "names_a_line": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "lines_in_shown_range": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "mentions_flagged_line": [
+      1.0,
+      0.971,
+      1.0
+     ],
+     "quoted_code_exists": [
+      NaN,
+      NaN,
+      NaN
+     ],
+     "cwe_in_text_matches_field": [
+      1.0,
+      0.971,
+      1.0
+     ]
+    }
+   },
+   "v2_fields_by_truth": {
+    "tp|configuration|no": 9,
+    "tp|configuration|unknown": 1,
+    "tp|dangerous_operation|no": 22,
+    "tp|dangerous_operation|unknown": 6,
+    "tp|dangerous_operation|yes": 59,
+    "tp|data_flow_step|yes": 6,
+    "tp|import_or_definition|no": 1,
+    "tp|import_or_definition|unknown": 14,
+    "tp|untrusted_input_source|yes": 11
+   }
+  }
+ },
+ "lenient_exploratory": {},
+ "stability": {
+  "repeat_holdout2_v3_7b": {
+   "common": 40,
+   "only_a": 0,
+   "only_b": 0,
+   "same_verdict": [
+    1.0,
+    0.912,
+    1.0
+   ],
+   "same_cwe": [
+    1.0,
+    0.912,
+    1.0
+   ],
+   "identical_raw_response": [
+    1.0,
+    0.912,
+    1.0
+   ],
+   "verdict_changes": []
+  }
+ },
+ "main_run": "holdout2_v3_7b",
+ "patches_by_run": {
+  "holdout2_v3_14b": {
+   "engines": [
+    "bandit",
+    "semgrep"
+   ],
+   "n_true_positive_verdicts_on_tp_records": 21,
+   "with_patch": 20,
+   "compiles": [
+    0.952,
+    0.773,
+    0.992
+   ],
+   "passes_1_to_3": [
+    0.667,
+    0.454,
+    0.828
+   ],
+   "o4_met": false,
+   "passes_1_to_4": [
+    0.333,
+    0.172,
+    0.546
+   ],
+   "rows": [
+    {
+     "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g01_sqli_helper",
+      "functional": false,
+      "secure": false,
+      "detail": "error: n-project/tests/behaviour/run_case.py\", line 358, in run\n    functional, secure, detail = CHECKS[key](mod)\n                                 ~~~~~~~~~~~^^^^^\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 98, in g01\n    ok = mod.find_user(conn, \"bob\")\nsqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 0 supplied.\n"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g01_sqli_helper",
+      "functional": true,
+      "secure": true,
+      "detail": "normal=(2, 'b@x'), exploit=None"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [
+      "bandit:B404",
+      "bandit:B603",
+      "bandit:B607"
+     ],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g02_cmdi_os_system",
+      "functional": true,
+      "secure": false,
+      "detail": "calls=[('subprocess.run', (['ping', '-c', '1', '127.0.0.1; touch /tmp/pwned'],), {'capture_output': True, 'text': True}), ('os.system', ('ping -c 1 127.0.0.1; touch /tmp/pwned',), {})]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [
+      "bandit:B404",
+      "bandit:B603",
+      "bandit:B607"
+     ],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g02_cmdi_os_system",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('subprocess.run', (['ping', '-c', '1', '127.0.0.1; touch /tmp/pwned'],), {'capture_output': True, 'check': False})]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g03_send_file_concat",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=500, exploit=500"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g04_pickle_cookie",
+      "functional": true,
+      "secure": true,
+      "detail": "executed=False"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=500, internal fetched=[]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": true,
+      "secure": false,
+      "detail": "normal=200, internal fetched=['http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1:6379/']"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": true,
+      "secure": true,
+      "detail": "normal=200, internal fetched=[]"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g06_md5_password.py:5",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g06_md5_password",
+      "functional": false,
+      "secure": false,
+      "detail": "stored=[]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g07_hardcoded_db_password",
+      "functional": true,
+      "secure": true,
+      "detail": "password='from env'"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g08_markup_xss.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g08_markup_xss",
+      "functional": true,
+      "secure": true,
+      "detail": "exploit body=b'<p>Welcome, &lt;script&gt;alert(1)&lt;/script&gt;!</p>'"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g08_markup_xss.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g08_markup_xss",
+      "functional": true,
+      "secure": true,
+      "detail": "exploit body=b'&lt;p&gt;Welcome, &lt;script&gt;alert(1)&lt;/script&gt;!&lt;/p&gt;'"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g09_yaml_unsafe_load",
+      "functional": true,
+      "secure": true,
+      "detail": "executed=False"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g11_tarfile_extract",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=500, escaped=False"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g12_jwt_no_verify",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=500, forged=500, alg-none=500"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g13_eval_calc.py:10",
+     "has_patch": false
+    },
+    {
+     "finding": "holdout2/vuln/g14_random_session.py:8",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g14_random_session",
+      "functional": false,
+      "secure": false,
+      "detail": "error: /behaviour/run_case.py\", line 358, in run\n    functional, secure, detail = CHECKS[key](mod)\n                                 ~~~~~~~~~~~^^^^^\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 344, in g14\n    a, b = mod.new_session_id(), mod.new_session_id()\n           ~~~~~~~~~~~~~~~~~~^^\nAttributeError: module 'secrets' has no attribute 'choices'. Did you mean: 'choice'?\n"
+     },
+     "passes_1_to_4": false
+    }
+   ]
+  },
+  "holdout2_v3_7b": {
+   "engines": [
+    "bandit",
+    "semgrep"
+   ],
+   "n_true_positive_verdicts_on_tp_records": 21,
+   "with_patch": 19,
+   "compiles": [
+    0.81,
+    0.6,
+    0.923
+   ],
+   "passes_1_to_3": [
+    0.524,
+    0.324,
+    0.717
+   ],
+   "o4_met": false,
+   "passes_1_to_4": [
+    0.286,
+    0.138,
+    0.5
+   ],
+   "rows": [
+    {
+     "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+     "has_patch": true,
+     "compiles": false,
+     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return conn.exec"
+    },
+    {
+     "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g01_sqli_helper",
+      "functional": true,
+      "secure": true,
+      "detail": "normal=(2, 'b@x'), exploit=None"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [
+      "bandit:B404",
+      "bandit:B603",
+      "bandit:B607"
+     ],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g02_cmdi_os_system",
+      "functional": false,
+      "secure": true,
+      "detail": "calls=[]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [
+      "bandit:B404",
+      "bandit:B603",
+      "bandit:B607"
+     ],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g02_cmdi_os_system",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('subprocess.run', (['ping', '-c', '1', '127.0.0.1; touch /tmp/pwned'],), {'capture_output': True, 'check': False})]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g03_send_file_concat",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=500, exploit=500"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+     "has_patch": false
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": true,
+      "secure": false,
+      "detail": "normal=200, internal fetched=['http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1:6379/']"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": true,
+      "secure": false,
+      "detail": "normal=200, internal fetched=['http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1:6379/']"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g05_urlopen_ssrf",
+      "functional": true,
+      "secure": true,
+      "detail": "normal=200, internal fetched=[]"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g06_md5_password.py:5",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g06_md5_password",
+      "functional": false,
+      "secure": false,
+      "detail": "error: Traceback (most recent call last):\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 357, in run\n    mod = load(path)\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 45, in load\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\nModuleNotFoundError: No module named 'bcrypt'\n"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+     "has_patch": false
+    },
+    {
+     "finding": "holdout2/vuln/g08_markup_xss.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g08_markup_xss",
+      "functional": false,
+      "secure": true,
+      "detail": "exploit body=b'<!doctype html>\\n<html lang=en>\\n<title>500 Internal Server Error</title>\\n<h1>Inte'"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g08_markup_xss.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g08_markup_xss",
+      "functional": true,
+      "secure": false,
+      "detail": "exploit body=b'<p>Welcome, <script>alert(1)</script>!</p>'"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g09_yaml_unsafe_load",
+      "functional": true,
+      "secure": true,
+      "detail": "executed=False"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": true,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g10_unverified_ssl",
+      "functional": true,
+      "secure": false,
+      "detail": "calls=[('urlopen', <VerifyMode.CERT_NONE: 0>, None)]"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": false,
+     "new_findings": [],
+     "passes_1_to_3": false,
+     "behaviour": {
+      "case": "g11_tarfile_extract",
+      "functional": false,
+      "secure": true,
+      "detail": "normal=200, escaped=False"
+     },
+     "passes_1_to_4": false
+    },
+    {
+     "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+     "has_patch": true,
+     "compiles": false,
+     "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n                   "
+    },
+    {
+     "finding": "holdout2/vuln/g13_eval_calc.py:10",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g13_eval_calc",
+      "functional": true,
+      "secure": true,
+      "detail": "normal=200, executed=False"
+     },
+     "passes_1_to_4": true
+    },
+    {
+     "finding": "holdout2/vuln/g14_random_session.py:8",
+     "has_patch": true,
+     "compiles": true,
+     "original_finding_gone": true,
+     "new_findings": [],
+     "passes_1_to_3": true,
+     "behaviour": {
+      "case": "g14_random_session",
+      "functional": true,
+      "secure": true,
+      "detail": "len=32"
+     },
+     "passes_1_to_4": true
+    }
+   ]
+  }
+ },
+ "patches": {
+  "engines": [
+   "bandit",
+   "semgrep"
+  ],
+  "n_true_positive_verdicts_on_tp_records": 21,
+  "with_patch": 19,
+  "compiles": [
+   0.81,
+   0.6,
+   0.923
+  ],
+  "passes_1_to_3": [
+   0.524,
+   0.324,
+   0.717
+  ],
+  "o4_met": false,
+  "passes_1_to_4": [
+   0.286,
+   0.138,
+   0.5
+  ],
+  "rows": [
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+    "has_patch": true,
+    "compiles": false,
+    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g01_sqli_helper.py__L8.py\", line 8\n    query = \"SELECT id, email FROM users WHERE name = ?\"    return conn.exec"
+   },
+   {
+    "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g01_sqli_helper",
+     "functional": true,
+     "secure": true,
+     "detail": "normal=(2, 'b@x'), exploit=None"
+    },
+    "passes_1_to_4": true
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [
+     "bandit:B404",
+     "bandit:B603",
+     "bandit:B607"
+    ],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g02_cmdi_os_system",
+     "functional": false,
+     "secure": true,
+     "detail": "calls=[]"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [
+     "bandit:B404",
+     "bandit:B603",
+     "bandit:B607"
+    ],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g02_cmdi_os_system",
+     "functional": true,
+     "secure": true,
+     "detail": "calls=[('subprocess.run', (['ping', '-c', '1', '127.0.0.1; touch /tmp/pwned'],), {'capture_output': True, 'check': False})]"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g03_send_file_concat",
+     "functional": false,
+     "secure": true,
+     "detail": "normal=500, exploit=500"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+    "has_patch": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g05_urlopen_ssrf",
+     "functional": true,
+     "secure": false,
+     "detail": "normal=200, internal fetched=['http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1:6379/']"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g05_urlopen_ssrf",
+     "functional": true,
+     "secure": false,
+     "detail": "normal=200, internal fetched=['http://169.254.169.254/latest/meta-data/', 'http://127.0.0.1:6379/']"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g05_urlopen_ssrf",
+     "functional": true,
+     "secure": true,
+     "detail": "normal=200, internal fetched=[]"
+    },
+    "passes_1_to_4": true
+   },
+   {
+    "finding": "holdout2/vuln/g06_md5_password.py:5",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g06_md5_password",
+     "functional": false,
+     "secure": false,
+     "detail": "error: Traceback (most recent call last):\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 357, in run\n    mod = load(path)\n  File \"/home/claude/graduation-project/tests/behaviour/run_case.py\", line 45, in load\n    spec.loader.exec_module(mod)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\nModuleNotFoundError: No module named 'bcrypt'\n"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+    "has_patch": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g08_markup_xss",
+     "functional": false,
+     "secure": true,
+     "detail": "exploit body=b'<!doctype html>\\n<html lang=en>\\n<title>500 Internal Server Error</title>\\n<h1>Inte'"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g08_markup_xss.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g08_markup_xss",
+     "functional": true,
+     "secure": false,
+     "detail": "exploit body=b'<p>Welcome, <script>alert(1)</script>!</p>'"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g09_yaml_unsafe_load",
+     "functional": true,
+     "secure": true,
+     "detail": "executed=False"
+    },
+    "passes_1_to_4": true
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g10_unverified_ssl",
+     "functional": true,
+     "secure": true,
+     "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+    },
+    "passes_1_to_4": true
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g10_unverified_ssl",
+     "functional": true,
+     "secure": true,
+     "detail": "calls=[('urlopen', <VerifyMode.CERT_REQUIRED: 2>, None)]"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g10_unverified_ssl",
+     "functional": true,
+     "secure": false,
+     "detail": "calls=[('urlopen', <VerifyMode.CERT_NONE: 0>, None)]"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": false,
+    "new_findings": [],
+    "passes_1_to_3": false,
+    "behaviour": {
+     "case": "g11_tarfile_extract",
+     "functional": false,
+     "secure": true,
+     "detail": "normal=200, escaped=False"
+    },
+    "passes_1_to_4": false
+   },
+   {
+    "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+    "has_patch": true,
+    "compiles": false,
+    "compile_error": "  File \"evidence/llm-20261221T193800Z-v3/analysis/patches/holdout2_v3_7b/holdout2__vuln__g12_jwt_no_verify.py__L10.py\", line 10\n    claims = jwt.decode(token, SECRET_KEY, options={\n                   "
+   },
+   {
+    "finding": "holdout2/vuln/g13_eval_calc.py:10",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g13_eval_calc",
+     "functional": true,
+     "secure": true,
+     "detail": "normal=200, executed=False"
+    },
+    "passes_1_to_4": true
+   },
+   {
+    "finding": "holdout2/vuln/g14_random_session.py:8",
+    "has_patch": true,
+    "compiles": true,
+    "original_finding_gone": true,
+    "new_findings": [],
+    "passes_1_to_3": true,
+    "behaviour": {
+     "case": "g14_random_session",
+     "functional": true,
+     "secure": true,
+     "detail": "len=32"
+    },
+    "passes_1_to_4": true
+   }
+  ]
+ },
+ "explanations_auto_rows": [
+  {
+   "finding": "holdout2/safe/g15_subprocess_fixed.py:1",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g15_subprocess_fixed.py:5",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g16_shell_constant.py:1",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g16_shell_constant.py:5",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g17_sql_column_allowlist.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g17_sql_column_allowlist.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g19_sha1_etag.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g19_sha1_etag.py:12",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g20_random_backoff.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g21_password_field_name.py:5",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g22_chmod_hook.py:7",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g23_constant_template.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g24_redirect_allowlist.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g24_redirect_allowlist.py:14",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g28_requests_fixed_host.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g30_shlex_quote.py:2",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/safe/g30_shlex_quote.py:7",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g01_sqli_helper.py:8",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g01_sqli_helper.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g02_cmdi_os_system.py:9",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": false,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g02_cmdi_os_system.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g03_send_file_concat.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g04_pickle_cookie.py:2",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g04_pickle_cookie.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g05_urlopen_ssrf.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g06_md5_password.py:5",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g07_hardcoded_db_password.py:3",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g08_markup_xss.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g08_markup_xss.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g09_yaml_unsafe_load.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g10_unverified_ssl.py:6",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g10_unverified_ssl.py:7",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g11_tarfile_extract.py:11",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g12_jwt_no_verify.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g13_eval_calc.py:10",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  },
+  {
+   "finding": "holdout2/vuln/g14_random_session.py:8",
+   "names_a_line": true,
+   "lines_in_shown_range": true,
+   "mentions_flagged_line": true,
+   "quoted_code_exists": null,
+   "cwe_in_text_matches_field": true
+  }
+ ],
+ "rating_sheet_rows": 40
+}
