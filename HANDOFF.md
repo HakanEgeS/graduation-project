@@ -1,4 +1,4 @@
-# Handoff note – state of the project on 21.12.2026
+# Handoff note – state of the project on 22.12.2026
 
 For a new assistant session: read this file first. It replaces a very long earlier conversation.
 
@@ -9,6 +9,13 @@ For a new assistant session: read this file first. It replaces a very long earli
 - **Supervisor:** Prof. Dr. Asaf Varol.
 - **Project:** AI-Powered Vulnerability Detection and Secure Code Review System (this repository).
 - **Language:** the student writes in Turkish; reports, code, commits and docs are in English.
+
+## Current state in short (22.12.2026)
+
+- **Report #4 is built and reviewed; the student submits it on Blackboard on 23.12.2026.** No yellow fields are left.
+- Results: **O3 (≥ 50 % fewer false positives) met by the 14B model only**, **O4 (≥ 80 % good patches) not met**, CI with a live
+  LLM job done, independent human label review **not done**. Details: "Cycle 4" below.
+- Next: cycle 5 = final report and video of Graduation Project I (M6). No Report #5 date is known.
 
 ## Course rules and grading – read first
 
@@ -26,13 +33,14 @@ reporting of failures, IEEE citations, and a demo video for the Blackboard video
 - **No AI attribution in commits:** never add `Co-Authored-By: Claude` or `Claude-Session` trailers.
 - **Honesty conventions in reports:** negative results are reported as they are; post-hoc analyses are
   labelled "exploratory"; corrections are marked `[Correction]`; new rows `[CN]`; values the student
-  must confirm are highlighted yellow. Never state that the student did or checked something he did not.
+  must confirm are highlighted yellow. Never state that the student did or checked something he did not. Report #4,
+  Section 05 states which work was produced with the AI assistant; keep such a statement in every later report.
 - **Report file name:** `SE401-Report#N-220706031.HakanEge.Saricayir.docx`. Only the .docx is uploaded
   to Blackboard; the demo video is linked (Google Drive) inside the report.
 - **Reports are cumulative:** each one is built on the submitted previous .docx (see `tools/README.md`).
   The student must upload the previous submitted .docx in the new session.
 - **LLM experiments run on the student's own PC** (Windows 11, Ryzen 9 7900, 32 GB, RTX 4060 8 GB,
-  Ollama, `qwen2.5-coder:7b`) with one command (`docs/run_llm_on_windows.md`); he uploads the evidence
+  Ollama, `qwen2.5-coder:7b` and `:14b`) with one command (`docs/run_llm_on_windows.md`); he uploads the evidence
   zip; analysis runs in the Linux environment. Before `git pull` on his PC, local copies of evidence
   folders that were later committed must be moved aside, or the pull fails.
 
@@ -43,7 +51,7 @@ reporting of failures, IEEE citations, and a demo video for the Blackboard video
 | #1 | Oct 2026 | 94/100 | baseline pipeline (Bandit + Semgrep), 22 feedback items |
 | #2 | 17.11.2026 | 98/100 (evaluated 04.12.2026) | CodeQL, SARIF, CWE logic, frozen holdout, SecurityEval; 12 items for #3 |
 | #3 | 09.12.2026 | 97/100 (evaluated 21.12.2026) | 6 items for #4 (below) |
-| #4 | due **23.12.2026** | – | cycle-4 state below |
+| #4 | due **23.12.2026** | – | see "Cycle 4" below |
 
 Report #2 evaluation items for #3 and their outcome: (1) independent label review – **not done**
 (no reviewer; blind model second opinion as a supplement, κ = 0.552); (2) real LLM experiments – done;
@@ -64,14 +72,41 @@ table – done.
   "drop Bandit import warnings" filter. Patches: v1 14/24, v2 18/24 pass compile + re-scan (target 80 %).
 - Holdout has only 4 false-positive records at flow level – too small to measure O3 well.
 
-## Plan for Report #4 (from Report #3, Section 09)
+## Cycle 4 (Report #4, 10.12.–23.12.2026)
 
-1. Second frozen holdout (`bench/holdout2`, ≥ 20 cases, ≥ 10 safe look-alikes), committed before any scan.
-2. Triage v3, pre-registered: schema that allows an empty fix, few-shot examples from dev only, and a
-   larger-model comparison (e.g. 14B with partial GPU offload); compare with the import-warning filter.
-3. Patch check step (4): behaviour tests per patched case; O4 target ≥ 80 %.
-4. GitHub Actions workflow running the scanners and uploading SARIF (carried over from Report #3).
-5. Scan of 3 real open-source Python projects with known CVE fixes.
+Supervisor's six items: (1) FP reduction ≥ 50 % – met by 14B only; (2) patches ≥ 80 % – not met; (3) explanation accuracy –
+partly (automatic checks only, author rating of the v3 answers still open); (4) independent human label review – not done;
+(5) GitHub Actions + live LLM – done; (6) .docx – done.
+
+| What | Where | Result |
+|---|---|---|
+| Second holdout, frozen before any scan | `bench/holdout2`, `docs/holdout2.md`, `165ddc1` | 30 cases, 16 safe; union recall 1.000, 19 FP records of 40 (flow level) |
+| Prompt v3, pre-registered | `docs/llm_prompt_v3.md`, `3052bd4` | decision rules fixed before the run; corrections at the end of the file |
+| SAST run | `evidence/20261221T124014Z` | earlier splits reproduce cycle 3 exactly |
+| LLM run 3 (student's PC) | `evidence/llm-20261221T193800Z-v3` | 472/472 valid; FP 19→12 (7B), 19→6 (14B), import filter 19→15; recall loss 0 pp; SecurityEval 1.6 / 0.8 pp |
+| Patches | same folder, `analysis/` | steps (1)–(3): 11/21 (7B), 14/21 (14B); with behaviour step (4): 6/21, 7/21 |
+| CodeQL re-check of the patches (exploratory) | `analysis/patches_codeql_recheck.json` | 9/21 and 13/21 pass (1)–(3); step (3) itself uses only Bandit and Semgrep |
+| CI | `.github/workflows/scan.yml` | tests, scan + SARIF upload, manual `llm-live` job |
+| Demo | `evidence/demo-50907765834`, `tools/video/render_report4.py` | 8 findings live, 5 correct; 7 of 8 verdicts equal the PC run (g22 differs) |
+| Real-world check | `evidence/realworld-20261221T231512Z` | 1 of 3 CVEs; supersedes `realworld-20261221T130402Z` (wrong pyLoad label) |
+| Second AI opinion on labels (Gemini, **not human**) | `evidence/label-review-ai-gemini-20261222` | 15/15 labels; covers dev and the first holdout only, not holdout2 |
+
+Known weak points, all stated in the report: holdout2 cases, labels and prompt v3 come from the same AI assistant; the 14B
+reduction has a wide interval (13 of 19, 95 % CI 0.46–0.85); prompt v3 saw a few holdout2 findings outside the formal run
+(set-up check, first CI run, demo). **holdout2 is no longer blind: a new prompt needs a new frozen set.** The first live CI run
+50803915755 shows "failure" on GitHub (missing pytest in its test job); use 50907765834 as the example of a green run.
+
+Rebuild Report #4 (needs the submitted Report #3 .docx from the student; CI_LOG only for Figure 2):
+
+```bash
+export L3=llm-20261221T193800Z-v3
+CI_LOG=<output of: gh run view 50803915755 --job 156785670388 --log> FIG=<figdir> python tools/report/charts4.py
+SRC=<report3.docx> FIG=<figdir> OUT=<out.docx> python tools/report/fill_report4.py
+```
+
+Open work for cycle 5: human review of labels (a kit is ready: `review/`; add holdout2 cases first), author rating of the v3
+explanations (`analysis/explanation_rating.xlsx`), ≥ 10 real-world CVEs on whole repositories, better patches (whole-flow
+instead of one-line fixes), pull-request comment, final report and video.
 
 ## Rebuilding the Linux environment
 
@@ -83,8 +118,9 @@ python scripts/curate_semgrep_rules.py ../ext/semgrep-rules/python    # writes r
 python scripts/fetch_securityeval.py       # datasets/securityeval/cases (git-ignored; no licence)
 # CodeQL CLI bundle 2.27.4 from github.com/github/codeql-action/releases into ../ext/codeql
 export SEMGREP_ENABLE_VERSION_CHECK=0      # otherwise Semgrep hangs behind the proxy
-python -m pytest -q                        # 26 tests
-python -m vulnreview.run --splits dev holdout holdout_renamed securityeval --repeat 5 \
+pip install -r requirements-ci.txt         # Flask, openpyxl, pytest (behaviour checks)
+python -m pytest -q                        # 61 tests
+python -m vulnreview.run --splits dev holdout holdout_renamed holdout2 securityeval --repeat 3 \
   --semgrep-rules rules/semgrep-python-security.yaml --semgrep-full ../ext/semgrep-rules/python --codeql ../ext/codeql/codeql
 ```
 
@@ -95,11 +131,12 @@ assistant environment (branch pushes work; the student creates tags/releases in 
 ## Where things are
 
 - Methods: `docs/` (evaluation protocol, flow labels, rule curation, non-CWE findings, root-cause
-  analysis, LLM protocol, prompt v2 pre-registration, Windows LLM guide).
+  analysis, LLM protocol, prompt v2 and v3 pre-registrations, holdout2, Windows LLM guide).
 - LLM tooling: `vulnreview/llm_triage.py`, `vulnreview/llm_label_opinion.py`,
-  `scripts/run_llm_experiments.py`, `scripts/analyse_llm_results.py`, inputs in `experiments/llm_inputs/`.
+  `scripts/run_llm_experiments.py`, `scripts/analyse_llm_results.py`, inputs in `experiments/llm_inputs/` (v1, v2) and
+  `experiments/llm_inputs_c4/` (v3).
 - Report and video builders: `tools/` (see `tools/README.md`).
-- Demo video (Report #3): Google Drive link in Report #3, Section 09.
+- Demo videos: Google Drive links in Section 09 of Report #3 and Report #4.
 
 ## The student's own computer (needed for every LLM run)
 
@@ -107,17 +144,15 @@ assistant environment (branch pushes work; the student creates tags/releases in 
   He works in the Windows **Command Prompt (cmd.exe)** – his prompt looks like
   `C:\Users\hakan\graduation-project>` – and runs Python as `python`. Give cmd commands (`move`, `mkdir`),
   not PowerShell-only syntax.
-- **Backup folder:** `C:\Users\hakan\llm-yedek`. On 04.12.2026 he moved `evidence\llm-20261204T172620Z` and its
-  `.zip` there so that `git pull` would work. `evidence\llm-20261204T175956Z-v2` and its `.zip` were **probably
-  still in his local `evidence` folder** on 21.12.2026 – they must be moved to `llm-yedek` before the next
-  `git pull`, otherwise git refuses ("untracked working tree files would be overwritten"). Same for any
-  future `llm-<id>` folder he uploads and we commit.
+- **Backup folder:** `C:\Users\hakan\llm-yedek`. Before every `git pull`, `evidence\llm-<id>` folders and zips created on
+  his PC and committed since then must be moved there, otherwise git refuses ("untracked working tree files would be
+  overwritten"). Next one to move: `evidence\llm-20261221T193800Z-v3` and its `.zip`.
 - **Machine (from evidence/llm-20261204T172620Z/env.json):** Windows 11 (build 26300), Python 3.13.14, AMD Ryzen 9
-  7900 (24 threads), 31.2 GB RAM, NVIDIA GeForce RTX 4060 8 GB, driver 621.14.
+  7900 (24 threads), 31.2 GB RAM, NVIDIA GeForce RTX 4060 8 GB, driver 621.47 (21.12.2026).
 - **Installed for the project:** Git, Python, `pip install jsonschema` (only package the LLM runner needs; Bandit,
-  Semgrep and CodeQL are **not** installed on his PC – scans run in the Linux environment). Ollama 0.40.21
-  installed 04.12.2026; model `qwen2.5-coder:7b` (Q4_K_M, digest `dae161e2…4364`) pulled 04.12.2026.
-  **As of 21.12.2026 22:00 he has NOT pulled `qwen2.5-coder:14b` and has NOT run any prompt-v3 experiment.**
+  Semgrep and CodeQL are **not** installed on his PC – scans run in the Linux environment). Ollama 0.40.25;
+  models `qwen2.5-coder:7b` (Q4_K_M, digest `dae161e2…4364`) and `qwen2.5-coder:14b`. The v3 run took about 1 h 35 min
+  (14B does not fit in 8 GB of GPU memory: about 17 s per call).
 - **Ollama tips that already came up:** a pull that slows down near the end – Ctrl+C and run the same
   `ollama pull` again, it resumes. Ollama unloads the model after 5 idle minutes (first call is then slow).
 - **Earlier error to recognise:** `run_llm_experiments.py: error: unrecognized arguments: --prompt v2` meant his
@@ -148,7 +183,7 @@ assistant environment (branch pushes work; the student creates tags/releases in 
      rater)". File: `evidence/llm-20261204T175956Z-v2/analysis/explanation_rating_scored.xlsx`.
    - The student first asked to label unreviewed AI scores as "checked by the author"; this was refused and he
      then reviewed them. Keep to that: never write that he did something he did not do.
-4. **21.12.2026:** this handoff note and `tools/` were written; a new conversation started cycle 4 (section above).
+4. **21.12.2026:** this handoff note and `tools/` were written; a new conversation started cycle 4.
 
 ## Files the student keeps (not in the repository)
 
@@ -156,30 +191,3 @@ assistant environment (branch pushes work; the student creates tags/releases in 
   previous submitted .docx – ask him to upload it).
 - Official template, report rules, rubric and distribution list (uploaded in the first conversation).
 - Original Windows evidence zips are also committed here (`evidence/llm-*.zip`).
-
-## Cycle 4 state (21.12.2026)
-
-Report #3 evaluation items for #4: (1) FP reduction ≥ 50 %; (2) patches ≥ 80 %; (3) explanation accuracy;
-(4) independent human label review – the student decided **not** to do it (reason to be confirmed by him);
-(5) GitHub Actions + LLM running live (student chose: live on the CI runner CPU); (6) submit as .docx.
-
-Done and pushed: holdout2 frozen `165ddc1` (30 cases, 19 FP records at flow level); prompt v3 pre-registered
-`3052bd4` (`docs/llm_prompt_v3.md`); CI `.github/workflows/scan.yml` (tests, scan + SARIF upload, manual
-llm-live job; first live run 50803915755: 6/6 valid on 6 holdout2 findings – disclosed); behaviour checks
-`tests/behaviour/` (validated 28/28); scan CLI `vulnreview/scan.py`; evidence run `20261221T124014Z`; frozen inputs
-`experiments/llm_inputs_c4/`; real-world check `evidence/realworld-20261221T130402Z` (1 of 3 CVEs).
-
-Pending: (a) the student runs `python scripts/run_llm_experiments.py --prompt v3` on his PC and uploads the zip →
-unzip into `evidence/`, `python scripts/analyse_llm_results.py evidence/llm-<id>-v3`; (b) Report #3 .docx from the
-student → `SRC=r3.docx L3=llm-<id>-v3 CI_LOG=<gh run view 50803915755 --log> python tools/report/charts4.py` then
-`python tools/report/fill_report4.py`; yellow items are for the student (progress %, label-review reason, Report #5
-date, demo video link, .docx note). Fixed only: no AI trailers in commits; fake-server plumbing tests must never be committed.
-
-### Update 22.12.2026 (after LLM run 3)
-LLM run 3 `evidence/llm-20261221T193800Z-v3` (a273cae): 472/472 valid. holdout2 flow-level FP: 7B 19→12 (37 %),
-14B 19→6 (68 %), import filter 19→15, recall loss 0 pp; SecurityEval loss 7B 1.6 pp, 14B 0.8 pp → **O3 met by 14B
-only**. Patches (1)–(3): 7B 11/21, 14B 14/21; with behaviour step (4): 6/21, 7/21 → **O4 not met**. CI CPU verdicts
-= PC verdicts on the 6 CI records. Report #4 built (`tools/report/fill_report4.py`, 62 pages); yellow items left for
-the student: progress %, label-review reason, Report #5 date, .docx note, demo video link. The explanation rating of
-v3 answers was NOT done (moved to Report #5). The demo video must be a screen recording of a live CI run (the
-supervisor asked for live, not replayed results).

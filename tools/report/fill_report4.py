@@ -322,7 +322,7 @@ prepend(T[13].rows[0].cells[0], [
            "scripts/ci_llm_live.py, tests/behaviour/ (14 checks, validated against reference fixes)."),
     ("li", f"**Evaluation run (b1caf8c):** evidence/{RUN} on dev, holdout, renamed holdout, holdout2 and SecurityEval; frozen "
            "LLM inputs experiments/llm_inputs_c4/ with SHA-256 manifest."),
-    ("li", f"**Real-world check (a26b34a):** scripts/realworld_cve_scan.py; evidence/{RW}."),
+    ("li", f"**Real-world check (a26b34a; label corrected in 1c4c902):** scripts/realworld_cve_scan.py; evidence/{RW}."),
     ("li", f"**LLM run 3 (prompt v3, 7B and 14B; a273cae):** evidence/{L3_NAME}, run by the student on his PC (RTX 4060)."),
 ])
 fill_rows(T[14], [

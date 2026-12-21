@@ -81,4 +81,4 @@ clear English, consistent citations, correct identity, file name, format and Bla
 |---|---|---|---|
 | #1 | 94 | 15, 10, 18, 14, 15, 10, 8, 4 | independent label validation, raw evidence/source history, line-level evaluation, formal feedback record |
 | #2 | 98 | – (12 required improvements) | see HANDOFF.md |
-| #3 | 97 | – (6 items for Report #4) | see HANDOFF.md, "Cycle 4 state" |
+| #3 | 97 | – (6 items for Report #4) | see HANDOFF.md, "Cycle 4" |

@@ -19,6 +19,8 @@ that is not visible from the code alone.
 | 05.12.2026 | Privacy gap found and fixed (`f03b9ea`); demo video produced and uploaded by the student to Google Drive; explanation rating approved by the student. |
 | 09.12.2026 | Report #3 deadline (submitted; signature date 09.12.2026). |
 | 21.12.2026 | Report #3 evaluated: **97/100**, 6 items for Report #4. Handoff note written; cycle 4 continued in a new conversation (Report #4 due 23.12.2026). |
+| 21.12.2026 | Cycle 4: holdout2 frozen, prompt v3 pre-registered, CI added, SAST run; the student ran v3 with 7B and 14B on his PC (LLM run 3). |
+| 22.12.2026 | Live CI demo run 50907765834 and video; second AI opinion on 15 labels (Gemini, not human); Report #4 built and reviewed. |
 
 ## 2. Report-specific details
 
