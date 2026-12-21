@@ -1,0 +1,338 @@
+[
+ {
+  "tool": "semgrep",
+  "rule_id": "sqlalchemy-execute-raw-query",
+  "file": "holdout2/safe/g17_sql_column_allowlist.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "make-response-with-unknown-content",
+  "file": "holdout2/safe/g19_sha1_etag.py",
+  "line": 11,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-79"
+  ],
+  "message": "Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_response()` will not autoescape HTML. If",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "insecure-hash-algorithm-sha1",
+  "file": "holdout2/safe/g19_sha1_etag.py",
+  "line": 12,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-327"
+  ],
+  "message": "Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "insecure-file-permissions",
+  "file": "holdout2/safe/g22_chmod_hook.py",
+  "line": 7,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-276"
+  ],
+  "message": "These permissions `0o755` are widely permissive and grant access to more people than may be necessary. A good default is `0o644` which gives read and write access to yourself and read access to everyo",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "render-template-string",
+  "file": "holdout2/safe/g23_constant_template.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-96"
+  ],
+  "message": "Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "open-redirect",
+  "file": "holdout2/safe/g24_redirect_allowlist.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-601"
+  ],
+  "message": "Data from request is passed to redirect(). This is an open redirect and could be exploited. Consider using 'url_for()' to generate links to known locations. If you must use a URL to unknown pages, con",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "ssrf-requests",
+  "file": "holdout2/safe/g28_requests_fixed_host.py",
+  "line": 11,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-918"
+  ],
+  "message": "Data from request object is passed to a new server-side request. This could lead to a server-side request forgery (SSRF). To mitigate, ensure that schemes and hosts are validated against an allowlist,",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "dangerous-subprocess-use-audit",
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 7,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "subprocess-shell-true",
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 7,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which ",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "formatted-sql-query",
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 9,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "Detected possible formatted SQL query. Use parameterized queries instead.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "sqlalchemy-execute-raw-query",
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 9,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "command-injection-os-system",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 9,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Request data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. S",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "os-system-injection",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "dangerous-system-call-audit",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Found dynamic content used in a system call. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Use the 'subprocess' module instea",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "dangerous-system-call",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Found user-controlled data used in a system call. This could allow a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a co",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "insecure-deserialization",
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 11,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try t",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "avoid-pickle",
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 11,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relev",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "dynamic-urllib-use-detected",
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-939"
+  ],
+  "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "insecure-hash-algorithm-md5",
+  "file": "holdout2/vuln/g06_md5_password.py",
+  "line": 5,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-327"
+  ],
+  "message": "Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "md5-used-as-password",
+  "file": "holdout2/vuln/g06_md5_password.py",
+  "line": 5,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-327"
+  ],
+  "message": "It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function ",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "explicit-unescape-with-markup",
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-79"
+  ],
+  "message": "Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally control",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "raw-html-format",
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-79"
+  ],
+  "message": "Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "raw-html-format",
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-79"
+  ],
+  "message": "Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "avoid-pyyaml-load",
+  "file": "holdout2/vuln/g09_yaml_unsafe_load.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Detected a possible YAML deserialization vulnerability. `yaml.unsafe_load`, `yaml.Loader`, `yaml.CLoader`, and `yaml.UnsafeLoader` are all known to be unsafe methods of deserializing YAML. An attacker",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "unverified-ssl-context",
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 6,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-295"
+  ],
+  "message": "Unverified SSL context detected. This will permit insecure connections without verifying SSL certificates. Use 'ssl.create_default_context' instead.",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "dynamic-urllib-use-detected",
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 7,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-939"
+  ],
+  "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "unverified-jwt-decode",
+  "file": "holdout2/vuln/g12_jwt_no_verify.py",
+  "line": 10,
+  "severity": "ERROR",
+  "cwes": [
+   "CWE-287"
+  ],
+  "message": "Detected JWT token decoded with 'verify=False'. This bypasses any integrity checks for the token which means the token could be tampered with by malicious actors. Ensure that the JWT token is verified",
+  "cwes_original": null
+ },
+ {
+  "tool": "semgrep",
+  "rule_id": "eval-detected",
+  "file": "holdout2/vuln/g13_eval_calc.py",
+  "line": 10,
+  "severity": "WARNING",
+  "cwes": [
+   "CWE-95"
+  ],
+  "message": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evalu",
+  "cwes_original": null
+ }
+]

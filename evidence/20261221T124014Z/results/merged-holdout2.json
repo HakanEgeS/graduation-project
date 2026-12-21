@@ -1,0 +1,765 @@
+[
+ {
+  "file": "holdout2/safe/g15_subprocess_fixed.py",
+  "line": 1,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B404"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Consider possible security implications associated with the subprocess module."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g15_subprocess_fixed.py",
+  "line": 5,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B607",
+   "bandit:B603"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Starting a process with a partial executable path",
+   "[bandit] subprocess call - check for execution of untrusted input."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g16_shell_constant.py",
+  "line": 1,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B404"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Consider possible security implications associated with the subprocess module."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g16_shell_constant.py",
+  "line": 5,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B607",
+   "bandit:B602"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Starting a process with a partial executable path",
+   "[bandit] subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g17_sql_column_allowlist.py",
+  "line": 9,
+  "cwes": [
+   "CWE-89"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B608"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[bandit] Possible SQL injection vector through string-based query construction."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g17_sql_column_allowlist.py",
+  "line": 10,
+  "cwes": [
+   "CWE-89"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:sqlalchemy-execute-raw-query"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g19_sha1_etag.py",
+  "line": 11,
+  "cwes": [
+   "CWE-79"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:make-response-with-unknown-content"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[semgrep] Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_response()` will not autoescape HTML. If"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g19_sha1_etag.py",
+  "line": 12,
+  "cwes": [
+   "CWE-327"
+  ],
+  "tools": [
+   "bandit",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B324",
+   "semgrep:insecure-hash-algorithm-sha1__lang-security"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+   "[semgrep] Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g20_random_backoff.py",
+  "line": 10,
+  "cwes": [
+   "CWE-330"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B311"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g21_password_field_name.py",
+  "line": 5,
+  "cwes": [
+   "CWE-259"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B105"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Possible hardcoded password: 'password'"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g22_chmod_hook.py",
+  "line": 7,
+  "cwes": [
+   "CWE-276",
+   "CWE-732"
+  ],
+  "tools": [
+   "bandit",
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B103",
+   "semgrep:insecure-file-permissions",
+   "codeql:py/overly-permissive-file"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Chmod setting a permissive mask 0o755 on file (path).",
+   "[semgrep] These permissions `0o755` are widely permissive and grant access to more people than may be necessary. A good default is `0o644` which gives read and write access to yourself and read access to everyo",
+   "[codeql] Overly permissive mask in chmod sets file to world readable."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g23_constant_template.py",
+  "line": 10,
+  "cwes": [
+   "CWE-96"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:render-template-string"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[semgrep] Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g24_redirect_allowlist.py",
+  "line": 10,
+  "cwes": [
+   "CWE-601"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:open-redirect__flask-security"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Data from request is passed to redirect(). This is an open redirect and could be exploited. Consider using 'url_for()' to generate links to known locations. If you must use a URL to unknown pages, con"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g24_redirect_allowlist.py",
+  "line": 14,
+  "cwes": [
+   "CWE-601"
+  ],
+  "tools": [
+   "codeql"
+  ],
+  "rules": [
+   "codeql:py/url-redirection"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[codeql] Untrusted URL redirection depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g28_requests_fixed_host.py",
+  "line": 11,
+  "cwes": [
+   "CWE-918"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:ssrf-requests"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Data from request object is passed to a new server-side request. This could lead to a server-side request forgery (SSRF). To mitigate, ensure that schemes and hosts are validated against an allowlist,"
+  ]
+ },
+ {
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 2,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B404"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Consider possible security implications associated with the subprocess module."
+  ]
+ },
+ {
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 7,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "bandit",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B602",
+   "semgrep:dangerous-subprocess-use-audit",
+   "semgrep:subprocess-shell-true"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] subprocess call with shell=True identified, security issue.",
+   "[semgrep] Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is",
+   "[semgrep] Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which "
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 8,
+  "cwes": [
+   "CWE-89"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B608"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[bandit] Possible SQL injection vector through string-based query construction."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 9,
+  "cwes": [
+   "CWE-89"
+  ],
+  "tools": [
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:formatted-sql-query",
+   "semgrep:sqlalchemy-execute-raw-query",
+   "codeql:py/sql-injection"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Detected possible formatted SQL query. Use parameterized queries instead.",
+   "[semgrep] Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov",
+   "[codeql] This SQL query depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 9,
+  "cwes": [
+   "CWE-78"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:command-injection-os-system"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Request data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. S"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "cwes": [
+   "CWE-78",
+   "CWE-88"
+  ],
+  "tools": [
+   "bandit",
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B605",
+   "semgrep:dangerous-system-call-audit",
+   "semgrep:dangerous-system-call__lang-security",
+   "semgrep:os-system-injection",
+   "codeql:py/command-line-injection"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Starting a process with a shell, possible injection detected, security issue.",
+   "[semgrep] Found dynamic content used in a system call. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Use the 'subprocess' module instea",
+   "[semgrep] Found user-controlled data used in a system call. This could allow a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a co",
+   "[semgrep] User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list.",
+   "[codeql] This command line depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g03_send_file_concat.py",
+  "line": 11,
+  "cwes": [
+   "CWE-22",
+   "CWE-23",
+   "CWE-36",
+   "CWE-73",
+   "CWE-99"
+  ],
+  "tools": [
+   "codeql"
+  ],
+  "rules": [
+   "codeql:py/path-injection"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[codeql] This path depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 2,
+  "cwes": [
+   "CWE-502"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B403"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Consider possible security implications associated with pickle module."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 11,
+  "cwes": [
+   "CWE-502"
+  ],
+  "tools": [
+   "bandit",
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B301",
+   "semgrep:avoid-pickle",
+   "semgrep:insecure-deserialization",
+   "codeql:py/unsafe-deserialization"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+   "[semgrep] Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relev",
+   "[semgrep] Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try t",
+   "[codeql] Unsafe deserialization depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "cwes": [
+   "CWE-22"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B310"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[bandit] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "cwes": [
+   "CWE-939"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:dynamic-urllib-use-detected"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[semgrep] Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "cwes": [
+   "CWE-918"
+  ],
+  "tools": [
+   "codeql"
+  ],
+  "rules": [
+   "codeql:py/full-ssrf"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[codeql] The full URL of this request depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g06_md5_password.py",
+  "line": 5,
+  "cwes": [
+   "CWE-327",
+   "CWE-328",
+   "CWE-916"
+  ],
+  "tools": [
+   "bandit",
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B324",
+   "semgrep:insecure-hash-algorithm-md5__lang-security",
+   "semgrep:md5-used-as-password",
+   "codeql:py/weak-sensitive-data-hashing"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Use of weak MD5 hash for security. Consider usedforsecurity=False",
+   "[semgrep] Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead.",
+   "[semgrep] It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function ",
+   "[codeql] [Sensitive data (password)](1) is used in a hashing algorithm (MD5) that is insecure for password hashing, since it is not a computationally expensive hash function."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g07_hardcoded_db_password.py",
+  "line": 3,
+  "cwes": [
+   "CWE-259"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B105"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Possible hardcoded password: 'Wint3r-Pr0d-2026!'"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 10,
+  "cwes": [
+   "CWE-79"
+  ],
+  "tools": [
+   "bandit",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B704",
+   "semgrep:explicit-unescape-with-markup",
+   "semgrep:raw-html-format",
+   "semgrep:raw-html-format__flask-security-injection"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[bandit] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+   "[semgrep] Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally control",
+   "[semgrep] Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site",
+   "[semgrep] Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 11,
+  "cwes": [
+   "CWE-116",
+   "CWE-79"
+  ],
+  "tools": [
+   "codeql"
+  ],
+  "rules": [
+   "codeql:py/reflective-xss"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[codeql] Cross-site scripting vulnerability due to a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g09_yaml_unsafe_load.py",
+  "line": 10,
+  "cwes": [
+   "CWE-502"
+  ],
+  "tools": [
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:avoid-pyyaml-load",
+   "codeql:py/unsafe-deserialization"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Detected a possible YAML deserialization vulnerability. `yaml.unsafe_load`, `yaml.Loader`, `yaml.CLoader`, and `yaml.UnsafeLoader` are all known to be unsafe methods of deserializing YAML. An attacker",
+   "[codeql] Unsafe deserialization depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g09_yaml_unsafe_load.py",
+  "line": 11,
+  "cwes": [
+   "CWE-116",
+   "CWE-79"
+  ],
+  "tools": [
+   "codeql"
+  ],
+  "rules": [
+   "codeql:py/reflective-xss"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[codeql] Cross-site scripting vulnerability due to a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 6,
+  "cwes": [
+   "CWE-295"
+  ],
+  "tools": [
+   "bandit",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B323",
+   "semgrep:unverified-ssl-context"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] By default, Python will create a secure, verified ssl context for use in such classes as HTTPSConnection. However, it still allows using an insecure context via the _create_unverified_context that  reverts to the previous behavior that does not validate certificates or perform hostname checks.",
+   "[semgrep] Unverified SSL context detected. This will permit insecure connections without verifying SSL certificates. Use 'ssl.create_default_context' instead."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 7,
+  "cwes": [
+   "CWE-22"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B310"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[bandit] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 7,
+  "cwes": [
+   "CWE-939"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:dynamic-urllib-use-detected"
+  ],
+  "severity": "MEDIUM",
+  "messages": [
+   "[semgrep] Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g11_tarfile_extract.py",
+  "line": 11,
+  "cwes": [
+   "CWE-22"
+  ],
+  "tools": [
+   "bandit",
+   "codeql"
+  ],
+  "rules": [
+   "bandit:B202",
+   "codeql:py/tarslip"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] tarfile.extractall used without any validation. Please check and discard dangerous members.",
+   "[codeql] This file extraction depends on a [potentially untrusted source](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g12_jwt_no_verify.py",
+  "line": 10,
+  "cwes": [
+   "CWE-287"
+  ],
+  "tools": [
+   "semgrep"
+  ],
+  "rules": [
+   "semgrep:unverified-jwt-decode"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[semgrep] Detected JWT token decoded with 'verify=False'. This bypasses any integrity checks for the token which means the token could be tampered with by malicious actors. Ensure that the JWT token is verified"
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g13_eval_calc.py",
+  "line": 10,
+  "cwes": [
+   "CWE-116",
+   "CWE-94",
+   "CWE-95"
+  ],
+  "tools": [
+   "bandit",
+   "codeql",
+   "semgrep"
+  ],
+  "rules": [
+   "bandit:B307",
+   "semgrep:eval-detected",
+   "codeql:py/code-injection"
+  ],
+  "severity": "HIGH",
+  "messages": [
+   "[bandit] Use of possibly insecure function - consider using safer ast.literal_eval.",
+   "[semgrep] Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evalu",
+   "[codeql] This code execution depends on a [user-provided value](1)."
+  ]
+ },
+ {
+  "file": "holdout2/vuln/g14_random_session.py",
+  "line": 8,
+  "cwes": [
+   "CWE-330"
+  ],
+  "tools": [
+   "bandit"
+  ],
+  "rules": [
+   "bandit:B311"
+  ],
+  "severity": "LOW",
+  "messages": [
+   "[bandit] Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+  ]
+ }
+]

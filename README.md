@@ -11,10 +11,11 @@ layer (local model through Ollama) triages, explains and proposes fixes for thos
 
 | Path | Content |
 |---|---|
-| `vulnreview/` | Pipeline v0.3: adapters (+ CWE corrections), CWE logic, merge, sink- and flow-level evaluation, SARIF, runner, LLM triage, LLM label second opinion |
+| `vulnreview/` | Pipeline v0.4: adapters (+ CWE corrections), CWE logic, merge, sink- and flow-level evaluation, SARIF, evaluation runner, scan CLI for any folder (`scan.py`), LLM triage (prompts v1–v3), LLM label second opinion |
 | `prototype/scan_pipeline.py` | Cycle-1 baseline used in Report #1 (commit `32b5c47`) |
 | `bench/dev/` | Development set (18 cases, line-level labels) |
 | `bench/holdout/` | Held-out set (26 cases), frozen in commit `3fefab1` before any scan; `flow_lines` added in cycle 3 (`docs/flow_labels.md`) |
+| `bench/holdout2/` | Second held-out set (30 cases, 16 safe look-alikes), frozen in commit `165ddc1` before any scan (`docs/holdout2.md`) |
 | `bench/holdout_renamed/` | Holdout with neutral identifiers (`scripts/make_renamed_variants.py`), for LLM robustness |
 | `datasets/securityeval/` | External set: labels committed, cases fetched by `scripts/fetch_securityeval.py` |
 | `rules/` | Manifest of the curated Semgrep rules, manual additions, tool CWE corrections (`cwe_corrections.csv`) |
@@ -22,7 +23,8 @@ layer (local model through Ollama) triages, explains and proposes fixes for thos
 | `evidence/<run>/` | Raw outputs, command log, environment, results, SARIF, SHA256SUMS of each run |
 | `review/` | Anonymised kit for the independent label review |
 | `docs/` | Evaluation protocol, flow labels, rule curation, non-CWE findings, root-cause analysis, LLM protocol, Windows LLM run guide |
-| `tests/` | Unit tests (`python -m pytest`) |
+| `tests/` | Unit tests (`python -m pytest`); `tests/behaviour/` behaviour checks for patches of holdout2 (patch step 4) |
+| `.github/workflows/scan.yml` | CI: tests, scan with SARIF upload to code scanning, live CPU LLM triage (manual run) |
 
 ## Reproduce the SAST results (cycle 3)
 
@@ -47,3 +49,13 @@ See `docs/run_llm_on_windows.md`: `ollama pull qwen2.5-coder:7b`, then
 
 CodeQL is used under the "academic research" terms of the GitHub CodeQL licence.
 Semgrep rule texts are not redistributed (Semgrep Rules License); only their IDs are listed.
+
+## Cycle 4
+
+* Second frozen holdout `bench/holdout2` (`docs/holdout2.md`) and pre-registered prompt v3
+  (`docs/llm_prompt_v3.md`): `python scripts/run_llm_experiments.py --prompt v3` runs qwen2.5-coder 7B and 14B.
+* Scan any folder: `python -m vulnreview.scan vulnreview scripts --codeql <path>/codeql --out scan-out`
+  (add `--triage` to triage the findings with the local model).
+* CI: every push and pull request runs the tests and the scan and uploads SARIF to GitHub code scanning.
+  *Actions → vulnreview → Run workflow* also starts the live LLM job: Ollama is installed on the
+  GitHub-hosted runner and the model triages holdout2 findings on its CPU; the verdicts appear in the run summary.

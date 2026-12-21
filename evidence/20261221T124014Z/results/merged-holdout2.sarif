@@ -1,0 +1,1701 @@
+{
+ "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "vulnreview",
+     "version": "0.3.0",
+     "informationUri": "https://github.com/HakanEgeS/graduation-project",
+     "rules": [
+      {
+       "id": "CWE-78",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-78"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-78"
+        ]
+       }
+      },
+      {
+       "id": "CWE-89",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-89"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-89"
+        ]
+       }
+      },
+      {
+       "id": "CWE-79",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-79"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-79"
+        ]
+       }
+      },
+      {
+       "id": "CWE-327",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-327"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-327"
+        ]
+       }
+      },
+      {
+       "id": "CWE-330",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-330"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-330"
+        ]
+       }
+      },
+      {
+       "id": "CWE-259",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-259"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-259"
+        ]
+       }
+      },
+      {
+       "id": "CWE-276+CWE-732",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-276, CWE-732"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-276",
+         "external/cwe/cwe-732"
+        ]
+       }
+      },
+      {
+       "id": "CWE-96",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-96"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-96"
+        ]
+       }
+      },
+      {
+       "id": "CWE-601",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-601"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-601"
+        ]
+       }
+      },
+      {
+       "id": "CWE-918",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-918"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-918"
+        ]
+       }
+      },
+      {
+       "id": "CWE-78+CWE-88",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-78, CWE-88"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-78",
+         "external/cwe/cwe-88"
+        ]
+       }
+      },
+      {
+       "id": "CWE-22+CWE-23+CWE-36+CWE-73+CWE-99",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-22, CWE-23, CWE-36, CWE-73, CWE-99"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-22",
+         "external/cwe/cwe-23",
+         "external/cwe/cwe-36",
+         "external/cwe/cwe-73",
+         "external/cwe/cwe-99"
+        ]
+       }
+      },
+      {
+       "id": "CWE-502",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-502"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-502"
+        ]
+       }
+      },
+      {
+       "id": "CWE-22",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-22"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-22"
+        ]
+       }
+      },
+      {
+       "id": "CWE-939",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-939"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-939"
+        ]
+       }
+      },
+      {
+       "id": "CWE-327+CWE-328+CWE-916",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-327, CWE-328, CWE-916"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-327",
+         "external/cwe/cwe-328",
+         "external/cwe/cwe-916"
+        ]
+       }
+      },
+      {
+       "id": "CWE-116+CWE-79",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-116, CWE-79"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-116",
+         "external/cwe/cwe-79"
+        ]
+       }
+      },
+      {
+       "id": "CWE-295",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-295"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-295"
+        ]
+       }
+      },
+      {
+       "id": "CWE-287",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-287"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-287"
+        ]
+       }
+      },
+      {
+       "id": "CWE-116+CWE-94+CWE-95",
+       "shortDescription": {
+        "text": "Merged finding mapped to CWE-116, CWE-94, CWE-95"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "external/cwe/cwe-116",
+         "external/cwe/cwe-94",
+         "external/cwe/cwe-95"
+        ]
+       }
+      }
+     ],
+     "properties": {
+      "engines": {
+       "bandit": "bandit 1.9.4",
+       "semgrep": "1.182.1",
+       "semgrep_full": "1.182.1",
+       "codeql": "2.27.4"
+      }
+     }
+    }
+   },
+   "originalUriBaseIds": {
+    "BENCHROOT": {
+     "description": {
+      "text": "Benchmark root (bench/)"
+     }
+    }
+   },
+   "results": [
+    {
+     "ruleId": "CWE-78",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Consider possible security implications associated with the subprocess module."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g15_subprocess_fixed.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g15_subprocess_fixed.py:1:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B404"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Starting a process with a partial executable path | [bandit] subprocess call - check for execution of untrusted input."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g15_subprocess_fixed.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 5
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g15_subprocess_fixed.py:5:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B607",
+       "bandit:B603"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Consider possible security implications associated with the subprocess module."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g16_shell_constant.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g16_shell_constant.py:1:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B404"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Starting a process with a partial executable path | [bandit] subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g16_shell_constant.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 5
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g16_shell_constant.py:5:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B607",
+       "bandit:B602"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-89",
+     "level": "warning",
+     "message": {
+      "text": "[bandit] Possible SQL injection vector through string-based query construction."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g17_sql_column_allowlist.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g17_sql_column_allowlist.py:9:CWE-89"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B608"
+      ],
+      "candidateCwes": [
+       "CWE-89"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-89",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g17_sql_column_allowlist.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g17_sql_column_allowlist.py:10:CWE-89"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:sqlalchemy-execute-raw-query"
+      ],
+      "candidateCwes": [
+       "CWE-89"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-79",
+     "level": "warning",
+     "message": {
+      "text": "[semgrep] Be careful with `flask.make_response()`. If this response is rendered onto a webpage, this could create a cross-site scripting (XSS) vulnerability. `flask.make_response()` will not autoescape HTML. If"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g19_sha1_etag.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g19_sha1_etag.py:11:CWE-79"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:make-response-with-unknown-content"
+      ],
+      "candidateCwes": [
+       "CWE-79"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-327",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Use of weak SHA1 hash for security. Consider usedforsecurity=False | [semgrep] Detected SHA1 hash algorithm which is considered insecure. SHA1 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g19_sha1_etag.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 12
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g19_sha1_etag.py:12:CWE-327"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B324",
+       "semgrep:insecure-hash-algorithm-sha1__lang-security"
+      ],
+      "candidateCwes": [
+       "CWE-327"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-330",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g20_random_backoff.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g20_random_backoff.py:10:CWE-330"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B311"
+      ],
+      "candidateCwes": [
+       "CWE-330"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-259",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Possible hardcoded password: 'password'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g21_password_field_name.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 5
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g21_password_field_name.py:5:CWE-259"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B105"
+      ],
+      "candidateCwes": [
+       "CWE-259"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-276+CWE-732",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Chmod setting a permissive mask 0o755 on file (path). | [semgrep] These permissions `0o755` are widely permissive and grant access to more people than may be necessary. A good default is `0o644` which gives read and write access to yourself and read access to everyo | [codeql] Overly permissive mask in chmod sets file to world readable."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g22_chmod_hook.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g22_chmod_hook.py:7:CWE-276+CWE-732"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B103",
+       "semgrep:insecure-file-permissions",
+       "codeql:py/overly-permissive-file"
+      ],
+      "candidateCwes": [
+       "CWE-276",
+       "CWE-732"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-96",
+     "level": "warning",
+     "message": {
+      "text": "[semgrep] Found a template created with string formatting. This is susceptible to server-side template injection and cross-site scripting attacks."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g23_constant_template.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g23_constant_template.py:10:CWE-96"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:render-template-string"
+      ],
+      "candidateCwes": [
+       "CWE-96"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-601",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Data from request is passed to redirect(). This is an open redirect and could be exploited. Consider using 'url_for()' to generate links to known locations. If you must use a URL to unknown pages, con"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g24_redirect_allowlist.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g24_redirect_allowlist.py:10:CWE-601"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:open-redirect__flask-security"
+      ],
+      "candidateCwes": [
+       "CWE-601"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-601",
+     "level": "warning",
+     "message": {
+      "text": "[codeql] Untrusted URL redirection depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g24_redirect_allowlist.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 14
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g24_redirect_allowlist.py:14:CWE-601"
+     },
+     "properties": {
+      "tools": [
+       "codeql"
+      ],
+      "rules": [
+       "codeql:py/url-redirection"
+      ],
+      "candidateCwes": [
+       "CWE-601"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-918",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Data from request object is passed to a new server-side request. This could lead to a server-side request forgery (SSRF). To mitigate, ensure that schemes and hosts are validated against an allowlist,"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g28_requests_fixed_host.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g28_requests_fixed_host.py:11:CWE-918"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:ssrf-requests"
+      ],
+      "candidateCwes": [
+       "CWE-918"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Consider possible security implications associated with the subprocess module."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g30_shlex_quote.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 2
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g30_shlex_quote.py:2:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B404"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "error",
+     "message": {
+      "text": "[bandit] subprocess call with shell=True identified, security issue. | [semgrep] Detected subprocess function 'call' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is | [semgrep] Found 'subprocess' function 'call' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which "
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/safe/g30_shlex_quote.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/safe/g30_shlex_quote.py:7:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B602",
+       "semgrep:dangerous-subprocess-use-audit",
+       "semgrep:subprocess-shell-true"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-89",
+     "level": "warning",
+     "message": {
+      "text": "[bandit] Possible SQL injection vector through string-based query construction."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g01_sqli_helper.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 8
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g01_sqli_helper.py:8:CWE-89"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B608"
+      ],
+      "candidateCwes": [
+       "CWE-89"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-89",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Detected possible formatted SQL query. Use parameterized queries instead. | [semgrep] Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy prov | [codeql] This SQL query depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g01_sqli_helper.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g01_sqli_helper.py:9:CWE-89"
+     },
+     "properties": {
+      "tools": [
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:formatted-sql-query",
+       "semgrep:sqlalchemy-execute-raw-query",
+       "codeql:py/sql-injection"
+      ],
+      "candidateCwes": [
+       "CWE-89"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Request data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. S"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g02_cmdi_os_system.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g02_cmdi_os_system.py:9:CWE-78"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:command-injection-os-system"
+      ],
+      "candidateCwes": [
+       "CWE-78"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-78+CWE-88",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Starting a process with a shell, possible injection detected, security issue. | [semgrep] Found dynamic content used in a system call. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Use the 'subprocess' module instea | [semgrep] Found user-controlled data used in a system call. This could allow a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a co | [semgrep] User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. | [codeql] This command line depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g02_cmdi_os_system.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g02_cmdi_os_system.py:10:CWE-78+CWE-88"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B605",
+       "semgrep:dangerous-system-call-audit",
+       "semgrep:dangerous-system-call__lang-security",
+       "semgrep:os-system-injection",
+       "codeql:py/command-line-injection"
+      ],
+      "candidateCwes": [
+       "CWE-78",
+       "CWE-88"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-22+CWE-23+CWE-36+CWE-73+CWE-99",
+     "level": "error",
+     "message": {
+      "text": "[codeql] This path depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g03_send_file_concat.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g03_send_file_concat.py:11:CWE-22+CWE-23+CWE-36+CWE-73+CWE-99"
+     },
+     "properties": {
+      "tools": [
+       "codeql"
+      ],
+      "rules": [
+       "codeql:py/path-injection"
+      ],
+      "candidateCwes": [
+       "CWE-22",
+       "CWE-23",
+       "CWE-36",
+       "CWE-73",
+       "CWE-99"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-502",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Consider possible security implications associated with pickle module."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g04_pickle_cookie.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 2
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g04_pickle_cookie.py:2:CWE-502"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B403"
+      ],
+      "candidateCwes": [
+       "CWE-502"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-502",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue. | [semgrep] Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relev | [semgrep] Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try t | [codeql] Unsafe deserialization depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g04_pickle_cookie.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g04_pickle_cookie.py:11:CWE-502"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B301",
+       "semgrep:avoid-pickle",
+       "semgrep:insecure-deserialization",
+       "codeql:py/unsafe-deserialization"
+      ],
+      "candidateCwes": [
+       "CWE-502"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-22",
+     "level": "warning",
+     "message": {
+      "text": "[bandit] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g05_urlopen_ssrf.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g05_urlopen_ssrf.py:10:CWE-22"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B310"
+      ],
+      "candidateCwes": [
+       "CWE-22"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-939",
+     "level": "warning",
+     "message": {
+      "text": "[semgrep] Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g05_urlopen_ssrf.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g05_urlopen_ssrf.py:10:CWE-939"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:dynamic-urllib-use-detected"
+      ],
+      "candidateCwes": [
+       "CWE-939"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-918",
+     "level": "error",
+     "message": {
+      "text": "[codeql] The full URL of this request depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g05_urlopen_ssrf.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g05_urlopen_ssrf.py:10:CWE-918"
+     },
+     "properties": {
+      "tools": [
+       "codeql"
+      ],
+      "rules": [
+       "codeql:py/full-ssrf"
+      ],
+      "candidateCwes": [
+       "CWE-918"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-327+CWE-328+CWE-916",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Use of weak MD5 hash for security. Consider usedforsecurity=False | [semgrep] Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use SHA256 or SHA3 instead. | [semgrep] It looks like MD5 is used as a password hash. MD5 is not considered a secure password hash because it can be cracked by an attacker in a short amount of time. Use a suitable password hashing function  | [codeql] [Sensitive data (password)](1) is used in a hashing algorithm (MD5) that is insecure for password hashing, since it is not a computationally expensive hash function."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g06_md5_password.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 5
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g06_md5_password.py:5:CWE-327+CWE-328+CWE-916"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B324",
+       "semgrep:insecure-hash-algorithm-md5__lang-security",
+       "semgrep:md5-used-as-password",
+       "codeql:py/weak-sensitive-data-hashing"
+      ],
+      "candidateCwes": [
+       "CWE-327",
+       "CWE-328",
+       "CWE-916"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-259",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Possible hardcoded password: 'Wint3r-Pr0d-2026!'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g07_hardcoded_db_password.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 3
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g07_hardcoded_db_password.py:3:CWE-259"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B105"
+      ],
+      "candidateCwes": [
+       "CWE-259"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-79",
+     "level": "warning",
+     "message": {
+      "text": "[bandit] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data. | [semgrep] Detected explicitly unescaped content using 'Markup()'. This permits the unescaped data to include unescaped HTML which could result in cross-site scripting. Ensure this data is not externally control | [semgrep] Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site | [semgrep] Detected user input flowing into a manually constructed HTML string. You may be accidentally bypassing secure methods of rendering HTML by manually constructing HTML and this could create a cross-site"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g08_markup_xss.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g08_markup_xss.py:10:CWE-79"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B704",
+       "semgrep:explicit-unescape-with-markup",
+       "semgrep:raw-html-format",
+       "semgrep:raw-html-format__flask-security-injection"
+      ],
+      "candidateCwes": [
+       "CWE-79"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-116+CWE-79",
+     "level": "error",
+     "message": {
+      "text": "[codeql] Cross-site scripting vulnerability due to a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g08_markup_xss.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g08_markup_xss.py:11:CWE-116+CWE-79"
+     },
+     "properties": {
+      "tools": [
+       "codeql"
+      ],
+      "rules": [
+       "codeql:py/reflective-xss"
+      ],
+      "candidateCwes": [
+       "CWE-116",
+       "CWE-79"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-502",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Detected a possible YAML deserialization vulnerability. `yaml.unsafe_load`, `yaml.Loader`, `yaml.CLoader`, and `yaml.UnsafeLoader` are all known to be unsafe methods of deserializing YAML. An attacker | [codeql] Unsafe deserialization depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g09_yaml_unsafe_load.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g09_yaml_unsafe_load.py:10:CWE-502"
+     },
+     "properties": {
+      "tools": [
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:avoid-pyyaml-load",
+       "codeql:py/unsafe-deserialization"
+      ],
+      "candidateCwes": [
+       "CWE-502"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-116+CWE-79",
+     "level": "error",
+     "message": {
+      "text": "[codeql] Cross-site scripting vulnerability due to a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g09_yaml_unsafe_load.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g09_yaml_unsafe_load.py:11:CWE-116+CWE-79"
+     },
+     "properties": {
+      "tools": [
+       "codeql"
+      ],
+      "rules": [
+       "codeql:py/reflective-xss"
+      ],
+      "candidateCwes": [
+       "CWE-116",
+       "CWE-79"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-295",
+     "level": "error",
+     "message": {
+      "text": "[bandit] By default, Python will create a secure, verified ssl context for use in such classes as HTTPSConnection. However, it still allows using an insecure context via the _create_unverified_context that  reverts to the previous behavior that does not validate certificates or perform hostname checks. | [semgrep] Unverified SSL context detected. This will permit insecure connections without verifying SSL certificates. Use 'ssl.create_default_context' instead."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g10_unverified_ssl.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 6
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g10_unverified_ssl.py:6:CWE-295"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B323",
+       "semgrep:unverified-ssl-context"
+      ],
+      "candidateCwes": [
+       "CWE-295"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-22",
+     "level": "warning",
+     "message": {
+      "text": "[bandit] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g10_unverified_ssl.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g10_unverified_ssl.py:7:CWE-22"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B310"
+      ],
+      "candidateCwes": [
+       "CWE-22"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-939",
+     "level": "warning",
+     "message": {
+      "text": "[semgrep] Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib call"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g10_unverified_ssl.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g10_unverified_ssl.py:7:CWE-939"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:dynamic-urllib-use-detected"
+      ],
+      "candidateCwes": [
+       "CWE-939"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-22",
+     "level": "error",
+     "message": {
+      "text": "[bandit] tarfile.extractall used without any validation. Please check and discard dangerous members. | [codeql] This file extraction depends on a [potentially untrusted source](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g11_tarfile_extract.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g11_tarfile_extract.py:11:CWE-22"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql"
+      ],
+      "rules": [
+       "bandit:B202",
+       "codeql:py/tarslip"
+      ],
+      "candidateCwes": [
+       "CWE-22"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-287",
+     "level": "error",
+     "message": {
+      "text": "[semgrep] Detected JWT token decoded with 'verify=False'. This bypasses any integrity checks for the token which means the token could be tampered with by malicious actors. Ensure that the JWT token is verified"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g12_jwt_no_verify.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g12_jwt_no_verify.py:10:CWE-287"
+     },
+     "properties": {
+      "tools": [
+       "semgrep"
+      ],
+      "rules": [
+       "semgrep:unverified-jwt-decode"
+      ],
+      "candidateCwes": [
+       "CWE-287"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-116+CWE-94+CWE-95",
+     "level": "error",
+     "message": {
+      "text": "[bandit] Use of possibly insecure function - consider using safer ast.literal_eval. | [semgrep] Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evalu | [codeql] This code execution depends on a [user-provided value](1)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g13_eval_calc.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g13_eval_calc.py:10:CWE-116+CWE-94+CWE-95"
+     },
+     "properties": {
+      "tools": [
+       "bandit",
+       "codeql",
+       "semgrep"
+      ],
+      "rules": [
+       "bandit:B307",
+       "semgrep:eval-detected",
+       "codeql:py/code-injection"
+      ],
+      "candidateCwes": [
+       "CWE-116",
+       "CWE-94",
+       "CWE-95"
+      ]
+     }
+    },
+    {
+     "ruleId": "CWE-330",
+     "level": "note",
+     "message": {
+      "text": "[bandit] Standard pseudo-random generators are not suitable for security/cryptographic purposes."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout2/vuln/g14_random_session.py",
+         "uriBaseId": "BENCHROOT"
+        },
+        "region": {
+         "startLine": 8
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "fileLineCwe/v1": "holdout2/vuln/g14_random_session.py:8:CWE-330"
+     },
+     "properties": {
+      "tools": [
+       "bandit"
+      ],
+      "rules": [
+       "bandit:B311"
+      ],
+      "candidateCwes": [
+       "CWE-330"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

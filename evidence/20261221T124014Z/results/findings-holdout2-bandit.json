@@ -1,0 +1,316 @@
+[
+ {
+  "tool": "bandit",
+  "rule_id": "B404",
+  "file": "holdout2/safe/g15_subprocess_fixed.py",
+  "line": 1,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Consider possible security implications associated with the subprocess module.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B607",
+  "file": "holdout2/safe/g15_subprocess_fixed.py",
+  "line": 5,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Starting a process with a partial executable path",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B603",
+  "file": "holdout2/safe/g15_subprocess_fixed.py",
+  "line": 5,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "subprocess call - check for execution of untrusted input.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B404",
+  "file": "holdout2/safe/g16_shell_constant.py",
+  "line": 1,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Consider possible security implications associated with the subprocess module.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B607",
+  "file": "holdout2/safe/g16_shell_constant.py",
+  "line": 5,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Starting a process with a partial executable path",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B602",
+  "file": "holdout2/safe/g16_shell_constant.py",
+  "line": 5,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "subprocess call with shell=True seems safe, but may be changed in the future, consider rewriting without shell",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B608",
+  "file": "holdout2/safe/g17_sql_column_allowlist.py",
+  "line": 9,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "Possible SQL injection vector through string-based query construction.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B324",
+  "file": "holdout2/safe/g19_sha1_etag.py",
+  "line": 12,
+  "severity": "HIGH",
+  "cwes": [
+   "CWE-327"
+  ],
+  "message": "Use of weak SHA1 hash for security. Consider usedforsecurity=False",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B311",
+  "file": "holdout2/safe/g20_random_backoff.py",
+  "line": 10,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-330"
+  ],
+  "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B105",
+  "file": "holdout2/safe/g21_password_field_name.py",
+  "line": 5,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-259"
+  ],
+  "message": "Possible hardcoded password: 'password'",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B103",
+  "file": "holdout2/safe/g22_chmod_hook.py",
+  "line": 7,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-732"
+  ],
+  "message": "Chmod setting a permissive mask 0o755 on file (path).",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B404",
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 2,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Consider possible security implications associated with the subprocess module.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B602",
+  "file": "holdout2/safe/g30_shlex_quote.py",
+  "line": 7,
+  "severity": "HIGH",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "subprocess call with shell=True identified, security issue.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B608",
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 8,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "Possible SQL injection vector through string-based query construction.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B605",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "severity": "HIGH",
+  "cwes": [
+   "CWE-78"
+  ],
+  "message": "Starting a process with a shell, possible injection detected, security issue.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B403",
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 2,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Consider possible security implications associated with pickle module.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B301",
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 11,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B310",
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-22"
+  ],
+  "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B324",
+  "file": "holdout2/vuln/g06_md5_password.py",
+  "line": 5,
+  "severity": "HIGH",
+  "cwes": [
+   "CWE-327"
+  ],
+  "message": "Use of weak MD5 hash for security. Consider usedforsecurity=False",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B105",
+  "file": "holdout2/vuln/g07_hardcoded_db_password.py",
+  "line": 3,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-259"
+  ],
+  "message": "Possible hardcoded password: 'Wint3r-Pr0d-2026!'",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B704",
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 10,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-79"
+  ],
+  "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B323",
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 6,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-295"
+  ],
+  "message": "By default, Python will create a secure, verified ssl context for use in such classes as HTTPSConnection. However, it still allows using an insecure context via the _create_unverified_context that  reverts to the previous behavior that does not validate certificates or perform hostname checks.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B310",
+  "file": "holdout2/vuln/g10_unverified_ssl.py",
+  "line": 7,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-22"
+  ],
+  "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B202",
+  "file": "holdout2/vuln/g11_tarfile_extract.py",
+  "line": 11,
+  "severity": "HIGH",
+  "cwes": [
+   "CWE-22"
+  ],
+  "message": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+  "cwes_original": null
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B307",
+  "file": "holdout2/vuln/g13_eval_calc.py",
+  "line": 10,
+  "severity": "MEDIUM",
+  "cwes": [
+   "CWE-95"
+  ],
+  "message": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+  "cwes_original": [
+   "CWE-78"
+  ]
+ },
+ {
+  "tool": "bandit",
+  "rule_id": "B311",
+  "file": "holdout2/vuln/g14_random_session.py",
+  "line": 8,
+  "severity": "LOW",
+  "cwes": [
+   "CWE-330"
+  ],
+  "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+  "cwes_original": null
+ }
+]

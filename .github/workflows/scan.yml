@@ -3,7 +3,7 @@
 #  - scan:     Bandit + Semgrep (curated, pinned) + CodeQL 2.27.4 on the project's own code and on the
 #              holdout2 demo set; merged SARIF 2.1.0 uploaded to GitHub code scanning; summary in the run page
 #  - llm-live: started by hand (Actions -> vulnreview -> Run workflow): installs Ollama on the runner,
-#              pulls the model and triages findings LIVE on the runner CPU (no GPU, no hosted API)
+#              pulls the model and triages findings of the chosen scan LIVE on the runner CPU (no GPU, no hosted API)
 name: vulnreview
 
 on:
@@ -20,8 +20,13 @@ on:
         description: "Ollama model"
         default: "qwen2.5-coder:7b"
       findings:
-        description: "Number of holdout2 findings to triage live"
+        description: "Number of findings to triage live"
         default: "6"
+      target:
+        description: "Findings to triage live: own-code (the project's code) or holdout2-demo"
+        type: choice
+        options: [own-code, holdout2-demo]
+        default: own-code
 
 permissions:
   contents: read
@@ -102,7 +107,7 @@ jobs:
       - run: pip install -r requirements-lock.txt
       - uses: actions/download-artifact@v4
         with:
-          name: scan-holdout2-demo
+          name: scan-${{ inputs.target }}
           path: scan-out
       - name: Install Ollama and pull the model
         env:

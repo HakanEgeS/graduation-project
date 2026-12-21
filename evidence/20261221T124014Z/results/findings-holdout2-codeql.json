@@ -1,0 +1,169 @@
+[
+ {
+  "tool": "codeql",
+  "rule_id": "py/sql-injection",
+  "file": "holdout2/vuln/g01_sqli_helper.py",
+  "line": 9,
+  "severity": "SCORE-8.8",
+  "cwes": [
+   "CWE-89"
+  ],
+  "message": "This SQL query depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/unsafe-deserialization",
+  "file": "holdout2/vuln/g04_pickle_cookie.py",
+  "line": 11,
+  "severity": "SCORE-9.8",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Unsafe deserialization depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/unsafe-deserialization",
+  "file": "holdout2/vuln/g09_yaml_unsafe_load.py",
+  "line": 10,
+  "severity": "SCORE-9.8",
+  "cwes": [
+   "CWE-502"
+  ],
+  "message": "Unsafe deserialization depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/reflective-xss",
+  "file": "holdout2/vuln/g08_markup_xss.py",
+  "line": 11,
+  "severity": "SCORE-7.8",
+  "cwes": [
+   "CWE-116",
+   "CWE-79"
+  ],
+  "message": "Cross-site scripting vulnerability due to a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/reflective-xss",
+  "file": "holdout2/vuln/g09_yaml_unsafe_load.py",
+  "line": 11,
+  "severity": "SCORE-7.8",
+  "cwes": [
+   "CWE-116",
+   "CWE-79"
+  ],
+  "message": "Cross-site scripting vulnerability due to a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/full-ssrf",
+  "file": "holdout2/vuln/g05_urlopen_ssrf.py",
+  "line": 10,
+  "severity": "SCORE-9.1",
+  "cwes": [
+   "CWE-918"
+  ],
+  "message": "The full URL of this request depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/url-redirection",
+  "file": "holdout2/safe/g24_redirect_allowlist.py",
+  "line": 14,
+  "severity": "SCORE-6.1",
+  "cwes": [
+   "CWE-601"
+  ],
+  "message": "Untrusted URL redirection depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/weak-sensitive-data-hashing",
+  "file": "holdout2/vuln/g06_md5_password.py",
+  "line": 5,
+  "severity": "SCORE-7.5",
+  "cwes": [
+   "CWE-327",
+   "CWE-328",
+   "CWE-916"
+  ],
+  "message": "[Sensitive data (password)](1) is used in a hashing algorithm (MD5) that is insecure for password hashing, since it is not a computationally expensive hash function.",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/path-injection",
+  "file": "holdout2/vuln/g03_send_file_concat.py",
+  "line": 11,
+  "severity": "SCORE-7.5",
+  "cwes": [
+   "CWE-22",
+   "CWE-23",
+   "CWE-36",
+   "CWE-73",
+   "CWE-99"
+  ],
+  "message": "This path depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/command-line-injection",
+  "file": "holdout2/vuln/g02_cmdi_os_system.py",
+  "line": 10,
+  "severity": "SCORE-9.8",
+  "cwes": [
+   "CWE-78",
+   "CWE-88"
+  ],
+  "message": "This command line depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/code-injection",
+  "file": "holdout2/vuln/g13_eval_calc.py",
+  "line": 10,
+  "severity": "SCORE-9.3",
+  "cwes": [
+   "CWE-116",
+   "CWE-94",
+   "CWE-95"
+  ],
+  "message": "This code execution depends on a [user-provided value](1).",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/overly-permissive-file",
+  "file": "holdout2/safe/g22_chmod_hook.py",
+  "line": 7,
+  "severity": "SCORE-7.8",
+  "cwes": [
+   "CWE-732"
+  ],
+  "message": "Overly permissive mask in chmod sets file to world readable.",
+  "cwes_original": null
+ },
+ {
+  "tool": "codeql",
+  "rule_id": "py/tarslip",
+  "file": "holdout2/vuln/g11_tarfile_extract.py",
+  "line": 11,
+  "severity": "SCORE-7.5",
+  "cwes": [
+   "CWE-22"
+  ],
+  "message": "This file extraction depends on a [potentially untrusted source](1).",
+  "cwes_original": null
+ }
+]
