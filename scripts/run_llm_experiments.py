@@ -6,6 +6,8 @@ Run from the repository root, with Ollama running and the model pulled:
     python scripts/run_llm_experiments.py            # full experiment (about 30-60 min on a 8 GB GPU)
     python scripts/run_llm_experiments.py --quick    # 2 findings per run, to check the set-up first
     python scripts/run_llm_experiments.py --prompt v2   # second, pre-registered prompt (about 10 min)
+    ollama pull qwen2.5-coder:14b
+    python scripts/run_llm_experiments.py --prompt v3   # cycle 4: pre-registered prompt v3, 7B then 14B
 
 If it is interrupted, continue with:  python scripts/run_llm_experiments.py --resume evidence/llm-<id>
 
@@ -39,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 INPUTS = ROOT / "experiments" / "llm_inputs"
+INPUTS_C4 = ROOT / "experiments" / "llm_inputs_c4"     # cycle 4 (prompt v3): adds holdout2
 
 #        name                     input split        temperature seed
 PLAN = [("dev_t0_s42",             "dev",             0.0, 42),   # development split (reported separately)
@@ -54,6 +57,22 @@ PLAN_V2 = [("dev_v2_t0_s42",             "dev",             0.0, 42),
            ("holdout_v2_t0_s42",         "holdout",         0.0, 42),
            ("holdout_renamed_v2_t0_s42", "holdout_renamed", 0.0, 42),
            ("securityeval_v2_t0_s42",    "securityeval",    0.0, 42)]
+
+
+def plan_v3(tag: str, first: bool) -> list[tuple[str, str, float, int]]:
+    """Prompt v3 (docs/llm_prompt_v3.md). holdout2 is the main split; the repeat run (determinism)
+    is done for the first model only."""
+    plan = [(f"dev_v3_{tag}", "dev", 0.0, 42),                 # design check (few-shot examples come from dev)
+            (f"holdout2_v3_{tag}", "holdout2", 0.0, 42),       # MAIN result
+            (f"holdout_v3_{tag}", "holdout", 0.0, 42),         # secondary, not blind for v3
+            (f"securityeval_v3_{tag}", "securityeval", 0.0, 42)]   # recall loss on public data
+    if first:
+        plan.insert(2, (f"holdout2_v3_{tag}_repeat", "holdout2", 0.0, 42))
+    return plan
+
+
+def model_tag(model: str) -> str:
+    return model.split(":")[-1].replace(".", "_") if ":" in model else model.replace(".", "_")
 
 
 def say(log, *parts):
@@ -94,9 +113,10 @@ def preflight(a, log) -> dict:
         models = [m.get("name") for m in _get(f"{base}/api/tags", timeout=10).get("models", [])]
     except Exception as e:  # noqa: BLE001
         fail(f"Ollama is not reachable at {base} ({e}). Start the Ollama app (or run 'ollama serve') and retry.")
-    if a.model not in models and f"{a.model}:latest" not in models:
-        fail(f"Model {a.model} is not installed in Ollama (installed: {models}). Run:  ollama pull {a.model}")
-    say(log, f"OK  Ollama at {base}, model {a.model} installed")
+    for m in a.models:
+        if m not in models and f"{m}:latest" not in models:
+            fail(f"Model {m} is not installed in Ollama (installed: {models}). Run:  ollama pull {m}")
+    say(log, f"OK  Ollama at {base}, model(s) {', '.join(a.models)} installed")
 
     if not (ROOT / "datasets/securityeval/cases").exists() and not a.skip_securityeval:
         say(log, "..  SecurityEval cases missing: fetching the pinned commit with git (one-off) ...")
@@ -107,7 +127,7 @@ def preflight(a, log) -> dict:
             fail("Could not fetch SecurityEval (is git installed?). Retry, or add --skip-securityeval.")
 
     bad, n = [], 0
-    for line in (INPUTS / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+    for line in (a.inputs / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
         h, rel = line.split("  ", 1)
         if a.skip_securityeval and rel.startswith("datasets/securityeval"):
             continue
@@ -118,7 +138,7 @@ def preflight(a, log) -> dict:
     if bad:
         fail(f"{len(bad)} input file(s) differ from the manifest, e.g. {bad[:3]}. Run 'git pull' and "
              "make sure the repository is not modified.")
-    say(log, f"OK  {n} input files match experiments/llm_inputs/MANIFEST.sha256")
+    say(log, f"OK  {n} input files match {a.inputs.relative_to(ROOT).as_posix()}/MANIFEST.sha256")
 
     from vulnreview.llm_triage import environment
     env = environment(a.endpoint, a.model)
@@ -154,54 +174,86 @@ def main() -> int:
     ap.add_argument("--resume", type=Path, help="evidence/llm-<id> folder of an interrupted run")
     ap.add_argument("--skip-securityeval", action="store_true")
     ap.add_argument("--skip-label-opinion", action="store_true")
-    ap.add_argument("--prompt", choices=["v1", "v2"], default="v1",
-                    help="v2 = pre-registered second prompt (docs/llm_prompt_v2.md); runs PLAN_V2 only")
+    ap.add_argument("--prompt", choices=["v1", "v2", "v3"], default="v1",
+                    help="v2 = pre-registered second prompt (docs/llm_prompt_v2.md); runs PLAN_V2 only; "
+                         "v3 = cycle-4 prompt (docs/llm_prompt_v3.md) on every model in --models")
+    ap.add_argument("--models", nargs="+", help="prompt v3 only (default: qwen2.5-coder:7b qwen2.5-coder:14b)")
     a = ap.parse_args()
+    if a.prompt == "v3":
+        a.models = a.models or ["qwen2.5-coder:7b", "qwen2.5-coder:14b"]
+        a.inputs = INPUTS_C4
+        a.skip_label_opinion = True
+    else:
+        a.models = [a.model]
+        a.inputs = INPUTS
 
     from vulnreview import llm_label_opinion, llm_triage
 
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = (ROOT / a.resume).resolve() if a.resume else \
-        ROOT / "evidence" / f"llm-{run_id}{'-v2' if a.prompt == 'v2' else ''}{'-quick' if a.quick else ''}"
+        ROOT / "evidence" / f"llm-{run_id}{'-' + a.prompt if a.prompt != 'v1' else ''}{'-quick' if a.quick else ''}"
     logs = out / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     console = (out / "console.log").open("a", encoding="utf-8")
     say(console, f"\n=== vulnreview LLM experiment {out.name}  ({dt.datetime.now().isoformat(timespec='seconds')})")
+    a.model = a.models[0]
     env = preflight(a, console)
     env_file = out / ("env.json" if not a.resume else f"env-resume-{run_id}.json")
     env_file.write_text(json.dumps(env, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    say(console, "..  warm-up call (loads the model into GPU memory; not part of the results)")
-    t = time.perf_counter()
-    try:
-        llm_triage.call_openai_compatible(a.endpoint, a.model, "Reply with {}", "{}", {"temperature": 0, "seed": 0}, None)
-    except Exception as e:  # noqa: BLE001
-        fail(f"warm-up call failed: {e}")
-    say(console, f"OK  warm-up {time.perf_counter() - t:.1f}s")
-
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {"runs": {}}
-    plan = [p for p in (PLAN_V2 if a.prompt == "v2" else PLAN) if not (a.skip_securityeval and p[1] == "securityeval")]
     if a.prompt == "v2":
         a.skip_label_opinion = True
     try:
-        for name, split, temp, seed in plan:
-            if (logs / f"{name}.done").exists():
-                say(console, f"--  {name}: already done, skipped")
+        for mi, model in enumerate(a.models):
+            if a.prompt == "v3":
+                plan = plan_v3(model_tag(model), first=(mi == 0))
+                tag_env = llm_triage.environment(a.endpoint, model)
+                (out / f"env-{model_tag(model)}.json").write_text(json.dumps(tag_env, indent=1, ensure_ascii=False),
+                                                                encoding="utf-8")
+            else:
+                plan = PLAN_V2 if a.prompt == "v2" else PLAN
+            plan = [p for p in plan if not (a.skip_securityeval and p[1] == "securityeval")]
+            if all((logs / f"{p[0]}.done").exists() for p in plan):
+                say(console, f"--  {model}: all runs already done, skipped")
                 continue
-            records = json.loads((INPUTS / f"merged-{split}.json").read_text(encoding="utf-8"))
-            if a.quick:
-                records = records[:2]
-            say(console, f"\n>>> {name}: {len(records)} findings, temperature {temp}, seed {seed}")
+            say(console, f"..  warm-up call for {model} (loads the model into memory; not part of the results)")
             t = time.perf_counter()
-            s = llm_triage.run_triage(records, logs / f"{name}.jsonl", endpoint=a.endpoint, model=a.model,
-                                      params={"temperature": temp, "seed": seed}, run_label=name,
-                                      progress=lambda m: say(console, m), prompt_version=a.prompt)
-            s.update({"split": split, "wall_seconds": round(time.perf_counter() - t, 1)})
-            summary["runs"][name] = s
-            summary_path.write_text(json.dumps(summary, indent=1), encoding="utf-8")
-            (logs / f"{name}.done").write_text("ok\n")
-            say(console, f"OK  {name}: {s['valid']}/{s['records']} valid in {s['wall_seconds'] / 60:.1f} min")
+            try:
+                llm_triage.call_openai_compatible(a.endpoint, model, "Reply with {}", "{}", {"temperature": 0, "seed": 0}, None)
+            except Exception as e:  # noqa: BLE001
+                fail(f"warm-up call failed: {e}")
+            say(console, f"OK  warm-up {time.perf_counter() - t:.1f}s")
+            if a.prompt == "v3":    # schema-constrained decoding must be supported by this Ollama version
+                rec0 = json.loads((a.inputs / "merged-dev.json").read_text(encoding="utf-8"))[0]
+                try:
+                    text, _ = llm_triage.call_openai_compatible(
+                        a.endpoint, model, llm_triage.SYSTEM_PROMPT_V3, llm_triage.build_prompt(rec0),
+                        {"temperature": 0, "seed": 0}, None, None, llm_triage.VERDICT_SCHEMA_V3)
+                    obj, err = llm_triage.parse(text, llm_triage.VERDICT_SCHEMA_V3)
+                except Exception as e:  # noqa: BLE001
+                    obj, err = None, str(e)
+                if obj is None:
+                    fail(f"structured-output check failed for {model} ({err[:200]}). Update Ollama and retry.")
+                say(console, "OK  structured output (json_schema) supported")
+            for name, split, temp, seed in plan:
+                if (logs / f"{name}.done").exists():
+                    say(console, f"--  {name}: already done, skipped")
+                    continue
+                records = json.loads((a.inputs / f"merged-{split}.json").read_text(encoding="utf-8"))
+                if a.quick:
+                    records = records[:2]
+                say(console, f"\n>>> {name}: {len(records)} findings, model {model}, temperature {temp}, seed {seed}")
+                t = time.perf_counter()
+                s = llm_triage.run_triage(records, logs / f"{name}.jsonl", endpoint=a.endpoint, model=model,
+                                          params={"temperature": temp, "seed": seed}, run_label=name,
+                                          progress=lambda m: say(console, m), prompt_version=a.prompt)
+                s.update({"split": split, "model": model, "wall_seconds": round(time.perf_counter() - t, 1)})
+                summary["runs"][name] = s
+                summary_path.write_text(json.dumps(summary, indent=1), encoding="utf-8")
+                (logs / f"{name}.done").write_text("ok\n")
+                say(console, f"OK  {name}: {s['valid']}/{s['records']} valid in {s['wall_seconds'] / 60:.1f} min")
         if not a.skip_label_opinion and not (logs / "label_opinion.done").exists():
             say(console, "\n>>> label_opinion: blind model labels for the 44 benchmark files (supplementary)")
             t = time.perf_counter()
@@ -219,7 +271,7 @@ def main() -> int:
 
     summary["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     summary_path.write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    shutil.copy2(INPUTS / "MANIFEST.sha256", out / "inputs-MANIFEST.sha256")
+    shutil.copy2(a.inputs / "MANIFEST.sha256", out / "inputs-MANIFEST.sha256")
     console.close()
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (out / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  "

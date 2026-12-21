@@ -48,6 +48,8 @@ SPLITS = {
     # cycle 3: holdout with identifiers renamed (scripts/make_renamed_variants.py), for LLM stability tests
     "holdout_renamed": (ROOT / "bench/holdout_renamed", ROOT / "bench/holdout_renamed/labels_holdout_renamed.csv",
                         "holdout_renamed"),
+    # cycle 4: second held-out set, frozen in commit 165ddc1 before any scan (docs/holdout2.md)
+    "holdout2": (ROOT / "bench/holdout2", ROOT / "bench/holdout2/labels_holdout2.csv", "holdout2"),
 }
 PRIMARY = ("bandit", "semgrep", "codeql")
 
