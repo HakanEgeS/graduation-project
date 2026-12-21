@@ -229,10 +229,10 @@ fill_rows(T[4], [["#4", SUBMIT, "4.0",
                   "a 14B model; patch behaviour checks; GitHub Actions with SARIF upload to code scanning and a live LLM job "
                   "on the runner CPU; scan CLI for any folder; real-world check on 3 fixed CVEs.",
                   "Yes – 6 required improvements of the Report #3 evaluation (Section 10)"],
-                 ["#5", "^^End of Fall semester (Blackboard date)^^", "–", "To be completed.", "–"]], start=i4)
+                 ["#5", "–", "–", "To be completed.", "–"]], start=i4)
 
 # ================================================================ at a glance / milestones / workstreams
-fill_rows(T[5], [["^^45 %^^", f"On schedule; O3 {O3_TXT}",
+fill_rows(T[5], [["45 %", f"On schedule; O3 {O3_TXT}",
                   "v0.4.0: detection, normalisation, LLM triage and fix evaluated on a second frozen holdout; CI with "
                   "SARIF upload and a live LLM job",
                   "Graduation Project I final report and demonstration video (M6) – end of Fall semester"]])
@@ -253,7 +253,7 @@ fill_rows(T[7], [
 
 # ================================================================ progress summary
 prepend(T[8].rows[0].cells[0], [
-    f"**Cumulative status.** About ^^45 %^^ of the two-semester plan is complete. Milestones M1–M5 are complete; M6 (final "
+    f"**Cumulative status.** About 45 % of the two-semester plan is complete. Milestones M1–M5 are complete; M6 (final "
     f"report and video of Graduation Project I) is next. The false-positive target O3 is **{O3_TXT}** on the new "
     "held-out set; the patch target O4 is **" + O4_TXT + "**.",
     "**New in this cycle:**",
@@ -487,13 +487,13 @@ fill_rows(T[27], [
 ], start=len(T[27].rows))
 fill_rows(T[28], [
     ["Explanation rating of the v3 answers (single rater) and error analysis of v3 verdicts", "H. E. Sarıçayır",
-     "scored sheet + docs", "Mean ≥ 1.5 of 2", "^^Blackboard date^^", "–"],
+     "scored sheet + docs", "Mean ≥ 1.5 of 2", "–", "–"],
     ["Extend the real-world check (≥ 10 CVEs, whole repositories)", "H. E. Sarıçayır", "evidence run",
-     "Recall on fix lines reported", "^^Blackboard date^^", "–"],
+     "Recall on fix lines reported", "–", "–"],
     ["Pull-request comment from the CI summary", "H. E. Sarıçayır", "workflow step", "Comment on a test PR",
-     "^^Blackboard date^^", "–"],
+     "–", "–"],
     ["Graduation Project I final report and demonstration video (M6)", "H. E. Sarıçayır", "Final report + video",
-     "Submitted on Blackboard", "^^Blackboard date^^", "All of the above"],
+     "Submitted on Blackboard", "–", "All of the above"],
 ], start=1)
 for row in T[28].rows[5:]:
     row._tr.getparent().remove(row._tr)
@@ -535,8 +535,8 @@ items = [
      f"Workflow with tests, scan, SARIF upload to code scanning; manual llm-live job runs the model on the runner CPU "
      f"(run {CI_RUN}: 6 of 6 valid).", "Done", "Fig. 2; T34–T36"),
     ("Submit the report in the required Word (.docx) format", "Compliance",
-     "^^This report is uploaded as SE401-Report#4-220706031.HakanEge.Saricayir.docx. Report #3 was also uploaded as .docx; "
-     "the PDF in the evaluation was most likely produced by Blackboard's conversion (as for Report #1).^^", "Done", "File name"),
+     "This report is uploaded as SE401-Report#4-220706031.HakanEge.Saricayir.docx. Report #3 was also uploaded as .docx; "
+     "the PDF in the evaluation was most likely produced by Blackboard's conversion (as for Report #1).", "Done", "File name"),
     ("Record this evaluation in the Supervisor Feedback section", "This table", "7 rows", "Done", "Sec. 10"),
 ]
 fill_rows(T[30], [[EVAL_DATE, a, b, c, s, e] for a, b, c, s, e in items], start=len(T[30].rows))
