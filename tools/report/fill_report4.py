@@ -506,7 +506,7 @@ prepend(T[29].rows[0].cells[0], [
     "(about 40 s each). All 4 vulnerable cases were kept; 3 of the 4 safe look-alikes were wrongly kept (5 of 8 correct). "
     "7 of the 8 verdicts equal the formal 7B run on the student's GPU; g22 differs, most likely because CPU and GPU "
     "arithmetic differ slightly at temperature 0.",
-    "**Upload:** ^^where the video is uploaded (Blackboard / link) – to be added by the student^^",
+    "**Link:** https://drive.google.com/file/d/1Jyw1JOsU7uC_xKfXg3rv9O9Z0BQKv8DR/view?usp=sharing",
 ])
 
 # ================================================================ supervisor feedback (6 items)
