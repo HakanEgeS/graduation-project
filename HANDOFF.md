@@ -163,3 +163,12 @@ unzip into `evidence/`, `python scripts/analyse_llm_results.py evidence/llm-<id>
 student → `SRC=r3.docx L3=llm-<id>-v3 CI_LOG=<gh run view 50803915755 --log> python tools/report/charts4.py` then
 `python tools/report/fill_report4.py`; yellow items are for the student (progress %, label-review reason, Report #5
 date, demo video link, .docx note). Fixed only: no AI trailers in commits; fake-server plumbing tests must never be committed.
+
+### Update 22.12.2026 (after LLM run 3)
+LLM run 3 `evidence/llm-20261221T193800Z-v3` (a273cae): 472/472 valid. holdout2 flow-level FP: 7B 19→12 (37 %),
+14B 19→6 (68 %), import filter 19→15, recall loss 0 pp; SecurityEval loss 7B 1.6 pp, 14B 0.8 pp → **O3 met by 14B
+only**. Patches (1)–(3): 7B 11/21, 14B 14/21; with behaviour step (4): 6/21, 7/21 → **O4 not met**. CI CPU verdicts
+= PC verdicts on the 6 CI records. Report #4 built (`tools/report/fill_report4.py`, 62 pages); yellow items left for
+the student: progress %, label-review reason, Report #5 date, .docx note, demo video link. The explanation rating of
+v3 answers was NOT done (moved to Report #5). The demo video must be a screen recording of a live CI run (the
+supervisor asked for live, not replayed results).
